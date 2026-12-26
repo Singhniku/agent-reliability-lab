@@ -220,8 +220,20 @@ PYTHONPATH=src python -m arlab run --agent stub-careful --trials 5
 ```
 
 > The second command prints `executed 0  skipped 465`. Nothing was redone and
-> nothing was counted twice. Interrupt the first command with Ctrl-C partway and
-> run it again: it picks up where it stopped.
+> nothing was counted twice.
+
+Ctrl-C is the easy case. The real test is `kill -9`, which gives the process no
+chance to tidy up:
+
+```bash
+PYTHONPATH=src python -m arlab --db runs/kill.sqlite3 run --agent stub-stubborn --trials 5 &
+sleep 0.5 && kill -9 $!                       # no cleanup, no final write
+PYTHONPATH=src python -m arlab --db runs/kill.sqlite3 run --agent stub-stubborn --trials 5
+```
+
+> Run on 2026-12-26: the kill left **86 completed and 1 half-written**. The
+> resume recovered the interrupted run, reported `executed 379  skipped 86`,
+> and finished with **465 runs, 465 unique ids, none with missing steps**.
 
 ---
 
