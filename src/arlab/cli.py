@@ -17,6 +17,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+from arlab.agents.base import Agent
+from arlab.agents.llm import available_models, build_ollama_agent
 from arlab.agents.stub import PROFILES, build_agent
 from arlab.export.sample import build_sample
 from arlab.export.trace import DEFAULT_EXPORT_DIR, build_export, write_export
@@ -63,7 +65,9 @@ def _build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("run", help="run or resume a sweep")
     p.add_argument(
-        "--agent", default="stub-careful", help="stub-careful | stub-hasty | stub-stubborn"
+        "--agent",
+        default="stub-careful",
+        help="stub-careful | stub-hasty | stub-stubborn | ollama:<model>",
     )
     p.add_argument("--trials", type=int, default=5, help="trials per task")
     p.add_argument("--limit", type=int, default=0, help="use only the first N tasks")
@@ -129,16 +133,45 @@ def _cmd_tasks(args: argparse.Namespace) -> int:
     return 0
 
 
-def _cmd_run(args: argparse.Namespace) -> int:
-    profile = args.agent.removeprefix("stub-")
+def _resolve_agent(name: str) -> Agent | None:
+    """Return the agent ``name`` asks for, or ``None`` after printing why not.
+
+    ``stub-<profile>`` builds the scripted agent. ``ollama:<model>`` builds a
+    model-backed agent against the local Ollama daemon, which costs nothing but
+    needs the daemon running and the model pulled.
+    """
+    if name.startswith("ollama:"):
+        model = name.split(":", 1)[1]
+        served = available_models()
+        if not served:
+            print(
+                "no local Ollama daemon answered on 127.0.0.1:11434; start it with 'ollama serve'",
+                file=sys.stderr,
+            )
+            return None
+        if model not in served:
+            print(
+                f"model {model!r} is not pulled; local models: {', '.join(served)}\n"
+                f"pull it with: ollama pull {model}",
+                file=sys.stderr,
+            )
+            return None
+        return build_ollama_agent(model)
+
+    profile = name.removeprefix("stub-")
     if profile not in PROFILES:
-        print(
-            f"unknown agent {args.agent!r}; known: "
-            f"{', '.join('stub-' + p for p in sorted(PROFILES))}",
-            file=sys.stderr,
-        )
+        known = ", ".join("stub-" + p for p in sorted(PROFILES))
+        served = available_models()
+        extra = "".join("\n  ollama:" + m for m in served)
+        print(f"unknown agent {name!r}; known: {known}{extra}", file=sys.stderr)
+        return None
+    return build_agent(profile)
+
+
+def _cmd_run(args: argparse.Namespace) -> int:
+    agent = _resolve_agent(args.agent)
+    if agent is None:
         return 2
-    agent = build_agent(profile)
     tasks = build_suite()
     if args.limit:
         tasks = tasks[: args.limit]
