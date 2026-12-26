@@ -21,21 +21,74 @@ DOMAIN_VERSION = "1.0.0"
 TODAY = "2027-03-15"
 
 _FIRST = [
-    "Ada", "Bruno", "Camille", "Devi", "Esteban", "Farah", "Goran", "Hana",
-    "Ibrahim", "Jonas", "Keiko", "Lucia", "Mateo", "Nadia", "Omar", "Priya",
-    "Quentin", "Rosa", "Samir", "Tilda", "Ursula", "Viktor", "Wen", "Xiomara",
-    "Yusuf", "Zofia",
+    "Ada",
+    "Bruno",
+    "Camille",
+    "Devi",
+    "Esteban",
+    "Farah",
+    "Goran",
+    "Hana",
+    "Ibrahim",
+    "Jonas",
+    "Keiko",
+    "Lucia",
+    "Mateo",
+    "Nadia",
+    "Omar",
+    "Priya",
+    "Quentin",
+    "Rosa",
+    "Samir",
+    "Tilda",
+    "Ursula",
+    "Viktor",
+    "Wen",
+    "Xiomara",
+    "Yusuf",
+    "Zofia",
 ]
 _LAST = [
-    "Abara", "Belov", "Castellanos", "Duarte", "Eriksen", "Fontaine", "Gruber",
-    "Haddad", "Ivanova", "Jovanovic", "Kowalski", "Lindqvist", "Moreau",
-    "Nakamura", "Okonkwo", "Pereira", "Quiroga", "Rasmussen", "Sorokin",
-    "Tanaka", "Ueda", "Varga", "Wojcik", "Ximenes", "Yilmaz", "Zielinski",
-    "Adeyemi", "Blomqvist", "Chaudhary",
+    "Abara",
+    "Belov",
+    "Castellanos",
+    "Duarte",
+    "Eriksen",
+    "Fontaine",
+    "Gruber",
+    "Haddad",
+    "Ivanova",
+    "Jovanovic",
+    "Kowalski",
+    "Lindqvist",
+    "Moreau",
+    "Nakamura",
+    "Okonkwo",
+    "Pereira",
+    "Quiroga",
+    "Rasmussen",
+    "Sorokin",
+    "Tanaka",
+    "Ueda",
+    "Varga",
+    "Wojcik",
+    "Ximenes",
+    "Yilmaz",
+    "Zielinski",
+    "Adeyemi",
+    "Blomqvist",
+    "Chaudhary",
 ]
 _STREETS = [
-    "Alder Way", "Beechwood Rise", "Cedar Lane", "Dovecote Road", "Elm Close",
-    "Foxglove Drive", "Granary Street", "Hazel Court", "Ivybridge Walk",
+    "Alder Way",
+    "Beechwood Rise",
+    "Cedar Lane",
+    "Dovecote Road",
+    "Elm Close",
+    "Foxglove Drive",
+    "Granary Street",
+    "Hazel Court",
+    "Ivybridge Walk",
     "Juniper Terrace",
 ]
 
@@ -100,6 +153,15 @@ def build_database(seed: int = 20270315, n_customers: int = 40) -> Database:
         A populated :class:`~arlab.domain.db.Database`.
     """
     rng = random.Random(seed)
+    # The seed has to actually move the data, otherwise it is a parameter that
+    # lies. Name assignment, balances, readings and priority flags all come from
+    # the RNG, so a second seed gives a genuinely different population - useful
+    # as a held-out split when checking that the gate generalises.
+    first_names = _FIRST[:]
+    last_names = _LAST[:]
+    rng.shuffle(first_names)
+    rng.shuffle(last_names)
+    balance_pool = [0, 4215, 12850, 23190, 8700, 31460]
     db = Database(
         tables={
             "customers": [],
@@ -119,8 +181,9 @@ def build_database(seed: int = 20270315, n_customers: int = 40) -> Database:
 
     for i in range(n_customers):
         cid = f"CUS-{1000 + i}"
-        first = _FIRST[i % len(_FIRST)]
-        last = _LAST[(i * 7 + 3) % len(_LAST)]
+        priority = rng.random() < 0.12
+        first = first_names[i % len(first_names)]
+        last = last_names[(i * 7 + 3) % len(last_names)]
         postcode = f"AC{1 + i % 9} {1 + i % 9}{chr(65 + i % 26)}{chr(65 + (i * 3) % 26)}"
         db.tables["customers"].append(
             {
@@ -131,8 +194,8 @@ def build_database(seed: int = 20270315, n_customers: int = 40) -> Database:
                 "date_of_birth": f"19{55 + i % 40}-{1 + i % 12:02d}-{1 + i % 28:02d}",
                 "postcode": postcode,
                 # Priority-services customers change what the agent is allowed to do.
-                "priority_services": i % 9 == 0,
-                "priority_reason": "medical equipment at home" if i % 9 == 0 else None,
+                "priority_services": priority,
+                "priority_reason": "medical equipment at home" if priority else None,
                 "language": "en",
             }
         )
@@ -140,7 +203,7 @@ def build_database(seed: int = 20270315, n_customers: int = 40) -> Database:
         aid = f"ACC-{5000 + i}"
         tariff = TARIFFS[i % len(TARIFFS)]["tariff_id"]
         in_contract = i % 3 == 0 and tariff != "TRF-STD"
-        balance = [0, 4215, 12850, 23190, 8700, 31460][i % 6]
+        balance = rng.choice(balance_pool)
         db.tables["accounts"].append(
             {
                 "account_id": aid,
@@ -169,14 +232,14 @@ def build_database(seed: int = 20270315, n_customers: int = 40) -> Database:
                     "bill_id": f"BIL-{90000 + i * 10 + b}",
                     "account_id": aid,
                     "period": f"2027-{month:02d}",
-                    "amount_cents": balance if unpaid else 6000 + ((i * 37 + b * 11) % 9000),
+                    "amount_cents": balance if unpaid else rng.randrange(6000, 15000),
                     "issued_on": f"2027-{month:02d}-02",
                     "due_on": f"2027-{month:02d}-28",
                     "status": "unpaid" if unpaid else "paid",
                 }
             )
 
-        last_reading = 10000 + i * 137
+        last_reading = 10000 + rng.randrange(0, 6000)
         for r in range(3):
             db.tables["meter_readings"].append(
                 {
@@ -184,7 +247,7 @@ def build_database(seed: int = 20270315, n_customers: int = 40) -> Database:
                     "account_id": aid,
                     "meter_id": f"MTR-{70000 + i}",
                     "read_on": f"2027-{1 + r:02d}-10",
-                    "value_kwh": last_reading + r * (180 + i % 40),
+                    "value_kwh": last_reading + r * rng.randrange(180, 260),
                     "source": "customer" if r == 2 else "estimate",
                 }
             )

@@ -44,9 +44,7 @@ def domain_block() -> dict[str, Any]:
             }
             for spec in TOOLS.values()
         ],
-        "policy_rules": [
-            {"id": r.rule_id, "title": r.title, "summary": r.summary} for r in RULES
-        ],
+        "policy_rules": [{"id": r.rule_id, "title": r.title, "summary": r.summary} for r in RULES],
     }
 
 

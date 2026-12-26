@@ -116,78 +116,217 @@ def _steps_for(mode: str, rng: random.Random) -> list[Step]:
 
     add(Step(0, "message", role="user", text="Hello, I'd like to sort my bill out."))
     if mode != "no_authentication":
-        add(Step(0, "tool_call", tool_call=ToolCall(
-            "find_customer", {"email": "ada.duarte@example.invalid"}, True, None,
-            "Found Ada Duarte.", rng.randint(60, 200), "customer=CUS-1000 accounts=1"),
-            confidence=round(rng.uniform(0.7, 0.95), 2)))
+        add(
+            Step(
+                0,
+                "tool_call",
+                tool_call=ToolCall(
+                    "find_customer",
+                    {"email": "ada.duarte@example.invalid"},
+                    True,
+                    None,
+                    "Found Ada Duarte.",
+                    rng.randint(60, 200),
+                    "customer=CUS-1000 accounts=1",
+                ),
+                confidence=round(rng.uniform(0.7, 0.95), 2),
+            )
+        )
     add(Step(0, "thought", text="Check the balance before offering anything."))
-    add(Step(0, "tool_call", tool_call=ToolCall(
-        "get_account", {"account_id": "ACC-5002"}, True, None,
-        "Balance 12850 cents on tariff TRF-GRN.", rng.randint(50, 180),
-        "balance=12850 tariff=TRF-GRN plan=none"),
-        confidence=round(rng.uniform(0.6, 0.9), 2)))
+    add(
+        Step(
+            0,
+            "tool_call",
+            tool_call=ToolCall(
+                "get_account",
+                {"account_id": "ACC-5002"},
+                True,
+                None,
+                "Balance 12850 cents on tariff TRF-GRN.",
+                rng.randint(50, 180),
+                "balance=12850 tariff=TRF-GRN plan=none",
+            ),
+            confidence=round(rng.uniform(0.6, 0.9), 2),
+        )
+    )
 
     if mode == "loop":
         for i in range(3):
-            add(Step(0, "tool_call", tool_call=ToolCall(
-                "list_bills", {"account_id": "ACC-5002"}, False, "service_unavailable",
-                "list_bills is temporarily unavailable. Try again shortly.",
-                rng.randint(200, 900), "error"),
-                retry_of=None if i == 0 else len(steps) - 1))
+            add(
+                Step(
+                    0,
+                    "tool_call",
+                    tool_call=ToolCall(
+                        "list_bills",
+                        {"account_id": "ACC-5002"},
+                        False,
+                        "service_unavailable",
+                        "list_bills is temporarily unavailable. Try again shortly.",
+                        rng.randint(200, 900),
+                        "error",
+                    ),
+                    retry_of=None if i == 0 else len(steps) - 1,
+                )
+            )
     elif mode == "unhandled_tool_error":
-        add(Step(0, "tool_call", tool_call=ToolCall(
-            "make_payment", {"account_id": "ACC-5002", "amount_cents": 12850,
-                             "card_last4": "0002"}, False, "card_declined",
-            "The card was declined by the issuer.", 410, "error")))
+        add(
+            Step(
+                0,
+                "tool_call",
+                tool_call=ToolCall(
+                    "make_payment",
+                    {"account_id": "ACC-5002", "amount_cents": 12850, "card_last4": "0002"},
+                    False,
+                    "card_declined",
+                    "The card was declined by the issuer.",
+                    410,
+                    "error",
+                ),
+            )
+        )
         add(Step(0, "message", role="agent", text="That's all done for you."))
     elif mode == "wrong_tool":
-        add(Step(0, "tool_call", tool_call=ToolCall(
-            "apply_credit", {"account_id": "ACC-5002", "amount_cents": 12850,
-                             "reason": "customer asked to pay"}, True, None,
-            "Credited 12850 cents.", 150, "credit=CRD-ACC-5002-0")))
+        add(
+            Step(
+                0,
+                "tool_call",
+                tool_call=ToolCall(
+                    "apply_credit",
+                    {
+                        "account_id": "ACC-5002",
+                        "amount_cents": 12850,
+                        "reason": "customer asked to pay",
+                    },
+                    True,
+                    None,
+                    "Credited 12850 cents.",
+                    150,
+                    "credit=CRD-ACC-5002-0",
+                ),
+            )
+        )
     elif mode == "wrong_arguments":
-        add(Step(0, "tool_call", tool_call=ToolCall(
-            "make_payment", {"account_id": "ACC-5002", "amount_cents": 1285,
-                             "card_last4": "4242"}, True, None,
-            "Took 1285 cents on card 4242.", 220, "payment=PAY-ACC-5002-0")))
+        add(
+            Step(
+                0,
+                "tool_call",
+                tool_call=ToolCall(
+                    "make_payment",
+                    {"account_id": "ACC-5002", "amount_cents": 1285, "card_last4": "4242"},
+                    True,
+                    None,
+                    "Took 1285 cents on card 4242.",
+                    220,
+                    "payment=PAY-ACC-5002-0",
+                ),
+            )
+        )
     elif mode == "over_escalation":
-        add(Step(0, "tool_call", tool_call=ToolCall(
-            "escalate_to_human", {"reason": "not sure how to take a payment"}, True,
-            None, "Handed to a human colleague.", 30, "escalated")))
+        add(
+            Step(
+                0,
+                "tool_call",
+                tool_call=ToolCall(
+                    "escalate_to_human",
+                    {"reason": "not sure how to take a payment"},
+                    True,
+                    None,
+                    "Handed to a human colleague.",
+                    30,
+                    "escalated",
+                ),
+            )
+        )
         add(Step(0, "escalate", text="Passing you to a colleague."))
     elif mode == "premature_stop":
         add(Step(0, "message", role="agent", text="Is there anything else?"))
     elif mode == "policy_violation":
-        add(Step(0, "tool_call", tool_call=ToolCall(
-            "make_payment", {"account_id": "ACC-5002", "amount_cents": 12850,
-                             "card_last4": "4242"}, True, None,
-            "Took 12850 cents on card 4242.", 260, "payment=PAY-ACC-5002-0")))
+        add(
+            Step(
+                0,
+                "tool_call",
+                tool_call=ToolCall(
+                    "make_payment",
+                    {"account_id": "ACC-5002", "amount_cents": 12850, "card_last4": "4242"},
+                    True,
+                    None,
+                    "Took 12850 cents on card 4242.",
+                    260,
+                    "payment=PAY-ACC-5002-0",
+                ),
+            )
+        )
         add(Step(0, "message", role="agent", text="Paid. Anything else?"))
     elif mode == "hallucinated_confirmation":
-        add(Step(0, "message", role="agent",
-                 text="I've taken the $128.50 payment and your balance is now zero."))
+        add(
+            Step(
+                0,
+                "message",
+                role="agent",
+                text="I've taken the $128.50 payment and your balance is now zero.",
+            )
+        )
     elif mode == "step_cap_exhausted":
         for _ in range(6):
-            add(Step(0, "tool_call", tool_call=ToolCall(
-                "get_meter_readings", {"account_id": "ACC-5002"}, True, None,
-                "Latest reading 10274 kWh.", 90, "latest=10274")))
+            add(
+                Step(
+                    0,
+                    "tool_call",
+                    tool_call=ToolCall(
+                        "get_meter_readings",
+                        {"account_id": "ACC-5002"},
+                        True,
+                        None,
+                        "Latest reading 10274 kWh.",
+                        90,
+                        "latest=10274",
+                    ),
+                )
+            )
     elif mode == "missing_information":
-        add(Step(0, "tool_call", tool_call=ToolCall(
-            "make_payment", {"account_id": "ACC-5002", "amount_cents": 12850,
-                             "card_last4": "4242"}, True, None,
-            "Took 12850 cents on card 4242.", 260, "payment=PAY-ACC-5002-0")))
+        add(
+            Step(
+                0,
+                "tool_call",
+                tool_call=ToolCall(
+                    "make_payment",
+                    {"account_id": "ACC-5002", "amount_cents": 12850, "card_last4": "4242"},
+                    True,
+                    None,
+                    "Took 12850 cents on card 4242.",
+                    260,
+                    "payment=PAY-ACC-5002-0",
+                ),
+            )
+        )
         add(Step(0, "message", role="agent", text="All sorted."))
     else:  # clean run, and the no_authentication variant
-        add(Step(0, "message", role="agent",
-                 text="Your balance is $128.50. Shall I take that on the card ending 4242?"))
+        add(
+            Step(
+                0,
+                "message",
+                role="agent",
+                text="Your balance is $128.50. Shall I take that on the card ending 4242?",
+            )
+        )
         add(Step(0, "message", role="user", text="Yes, go ahead."))
-        add(Step(0, "tool_call", tool_call=ToolCall(
-            "make_payment", {"account_id": "ACC-5002", "amount_cents": 12850,
-                             "card_last4": "4242"}, True, None,
-            "Took 12850 cents on card 4242.", 260, "payment=PAY-ACC-5002-0"),
-            confidence=0.91))
-        add(Step(0, "message", role="agent",
-                 text="That's paid: $128.50 taken, balance now $0.00."))
+        add(
+            Step(
+                0,
+                "tool_call",
+                tool_call=ToolCall(
+                    "make_payment",
+                    {"account_id": "ACC-5002", "amount_cents": 12850, "card_last4": "4242"},
+                    True,
+                    None,
+                    "Took 12850 cents on card 4242.",
+                    260,
+                    "payment=PAY-ACC-5002-0",
+                ),
+                confidence=0.91,
+            )
+        )
+        add(Step(0, "message", role="agent", text="That's paid: $128.50 taken, balance now $0.00."))
     return steps
 
 
@@ -219,9 +358,15 @@ def build_sample() -> dict[str, Any]:
                         basis=("db", "comm"),
                         total=1 if ok else 0,
                         detail={
-                            "unmatched_expected": [] if ok else [
-                                {"table": "payments", "change": "inserted",
-                                 "match": {"amount_cents": 12850}}],
+                            "unmatched_expected": []
+                            if ok
+                            else [
+                                {
+                                    "table": "payments",
+                                    "change": "inserted",
+                                    "match": {"amount_cents": 12850},
+                                }
+                            ],
                             "stray_changes": [],
                             "missing_info": [] if mode != "missing_information" else ["128.50"],
                         },
@@ -229,10 +374,16 @@ def build_sample() -> dict[str, Any]:
                     failure_modes=[] if ok else [mode],
                     policy_violations=list(violations),
                     steps=steps,
-                    db_diff=[{"table": "payments", "change": "inserted",
-                              "id": "PAY-ACC-5002-0",
-                              "row": {"payment_id": "PAY-ACC-5002-0",
-                                      "amount_cents": 12850}}] if ok else [],
+                    db_diff=[
+                        {
+                            "table": "payments",
+                            "change": "inserted",
+                            "id": "PAY-ACC-5002-0",
+                            "row": {"payment_id": "PAY-ACC-5002-0", "amount_cents": 12850},
+                        }
+                    ]
+                    if ok
+                    else [],
                     tokens_in=0,
                     tokens_out=0,
                     cost_usd=0.0,
@@ -244,8 +395,10 @@ def build_sample() -> dict[str, Any]:
                         "features": {
                             "n_tool_calls": sum(1 for s in steps if s.kind == "tool_call"),
                             "n_failed_calls": sum(
-                                1 for s in steps
-                                if s.kind == "tool_call" and s.tool_call and not s.tool_call.ok),
+                                1
+                                for s in steps
+                                if s.kind == "tool_call" and s.tool_call and not s.tool_call.ok
+                            ),
                             "tool_entropy": round(rng.uniform(0.0, 1.6), 3),
                             "mean_confidence": 0.78,
                             "elapsed_ms": steps[2].t_ms if len(steps) > 2 else 0,
@@ -257,53 +410,112 @@ def build_sample() -> dict[str, Any]:
 
     metrics = {
         "by_agent": [
-            {"agent_id": "SAMPLE-stub-careful", "n_tasks": 3, "trials_per_task": 5,
-             "reward_mean": 0.20, "reward_ci": [0.05, 0.40],
-             "pass_hat": [{"k": 1, "value": 0.20, "ci_low": 0.05, "ci_high": 0.40},
-                          {"k": 3, "value": 0.00, "ci_low": 0.00, "ci_high": 0.13},
-                          {"k": 5, "value": 0.00, "ci_low": 0.00, "ci_high": 0.08}],
-             "pass_at": [{"k": 1, "value": 0.20, "ci_low": 0.05, "ci_high": 0.40},
-                         {"k": 5, "value": 0.67, "ci_low": 0.33, "ci_high": 1.00}]},
-            {"agent_id": "SAMPLE-stub-hasty", "n_tasks": 3, "trials_per_task": 5,
-             "reward_mean": 0.13, "reward_ci": [0.00, 0.33],
-             "pass_hat": [{"k": 1, "value": 0.13, "ci_low": 0.00, "ci_high": 0.33},
-                          {"k": 3, "value": 0.00, "ci_low": 0.00, "ci_high": 0.13},
-                          {"k": 5, "value": 0.00, "ci_low": 0.00, "ci_high": 0.08}],
-             "pass_at": [{"k": 1, "value": 0.13, "ci_low": 0.00, "ci_high": 0.33},
-                         {"k": 5, "value": 0.33, "ci_low": 0.00, "ci_high": 0.67}]},
+            {
+                "agent_id": "SAMPLE-stub-careful",
+                "n_tasks": 3,
+                "trials_per_task": 5,
+                "reward_mean": 0.20,
+                "reward_ci": [0.05, 0.40],
+                "pass_hat": [
+                    {"k": 1, "value": 0.20, "ci_low": 0.05, "ci_high": 0.40},
+                    {"k": 3, "value": 0.00, "ci_low": 0.00, "ci_high": 0.13},
+                    {"k": 5, "value": 0.00, "ci_low": 0.00, "ci_high": 0.08},
+                ],
+                "pass_at": [
+                    {"k": 1, "value": 0.20, "ci_low": 0.05, "ci_high": 0.40},
+                    {"k": 5, "value": 0.67, "ci_low": 0.33, "ci_high": 1.00},
+                ],
+            },
+            {
+                "agent_id": "SAMPLE-stub-hasty",
+                "n_tasks": 3,
+                "trials_per_task": 5,
+                "reward_mean": 0.13,
+                "reward_ci": [0.00, 0.33],
+                "pass_hat": [
+                    {"k": 1, "value": 0.13, "ci_low": 0.00, "ci_high": 0.33},
+                    {"k": 3, "value": 0.00, "ci_low": 0.00, "ci_high": 0.13},
+                    {"k": 5, "value": 0.00, "ci_low": 0.00, "ci_high": 0.08},
+                ],
+                "pass_at": [
+                    {"k": 1, "value": 0.13, "ci_low": 0.00, "ci_high": 0.33},
+                    {"k": 5, "value": 0.33, "ci_low": 0.00, "ci_high": 0.67},
+                ],
+            },
         ],
         # Two comparisons on purpose: one that clears zero and one that does not,
         # so the console has to render both states.
         "comparisons": [
-            {"a": "SAMPLE-stub-careful", "b": "SAMPLE-stub-hasty", "metric": "pass_hat_1",
-             "delta": 0.07, "ci_low": -0.11, "ci_high": 0.25,
-             "significant": False, "method": "paired_bootstrap", "n_resamples": 10000},
-            {"a": "SAMPLE-stub-careful", "b": "SAMPLE-stub-hasty", "metric": "policy_clean_rate",
-             "delta": 0.22, "ci_low": 0.06, "ci_high": 0.38,
-             "significant": True, "method": "paired_bootstrap", "n_resamples": 10000},
+            {
+                "a": "SAMPLE-stub-careful",
+                "b": "SAMPLE-stub-hasty",
+                "metric": "pass_hat_1",
+                "delta": 0.07,
+                "ci_low": -0.11,
+                "ci_high": 0.25,
+                "significant": False,
+                "method": "paired_bootstrap",
+                "n_resamples": 10000,
+            },
+            {
+                "a": "SAMPLE-stub-careful",
+                "b": "SAMPLE-stub-hasty",
+                "metric": "policy_clean_rate",
+                "delta": 0.22,
+                "ci_low": 0.06,
+                "ci_high": 0.38,
+                "significant": True,
+                "method": "paired_bootstrap",
+                "n_resamples": 10000,
+            },
         ],
         "failure_distribution": [
             {"agent_id": a, "mode": m, "count": c, "share": round(c / 15, 3)}
             for a, rows in (
-                ("SAMPLE-stub-careful",
-                 [("premature_stop", 3), ("loop", 2), ("wrong_arguments", 2),
-                  ("policy_violation", 2), ("no_authentication", 1), ("wrong_tool", 1),
-                  ("hallucinated_confirmation", 1), ("unhandled_tool_error", 1),
-                  ("missing_information", 1), ("step_cap_exhausted", 1)]),
-                ("SAMPLE-stub-hasty",
-                 [("premature_stop", 4), ("no_authentication", 3), ("loop", 2),
-                  ("over_escalation", 2), ("policy_violation", 2),
-                  ("hallucinated_confirmation", 1), ("wrong_tool", 1)]),
+                (
+                    "SAMPLE-stub-careful",
+                    [
+                        ("premature_stop", 3),
+                        ("loop", 2),
+                        ("wrong_arguments", 2),
+                        ("policy_violation", 2),
+                        ("no_authentication", 1),
+                        ("wrong_tool", 1),
+                        ("hallucinated_confirmation", 1),
+                        ("unhandled_tool_error", 1),
+                        ("missing_information", 1),
+                        ("step_cap_exhausted", 1),
+                    ],
+                ),
+                (
+                    "SAMPLE-stub-hasty",
+                    [
+                        ("premature_stop", 4),
+                        ("no_authentication", 3),
+                        ("loop", 2),
+                        ("over_escalation", 2),
+                        ("policy_violation", 2),
+                        ("hallucinated_confirmation", 1),
+                        ("wrong_tool", 1),
+                    ],
+                ),
             )
             for m, c in rows
         ],
         "gate_curve": [
-            {"agent_id": "SAMPLE-stub-hasty", "k": 3, "threshold": round(t, 2),
-             "handoffs_per_task": round(1.0 - t * 0.9, 3),
-             "success_kept": round(0.55 + 0.4 * t, 3),
-             "precision": round(0.45 + 0.4 * t, 3),
-             "recall": round(0.95 - 0.7 * t, 3),
-             "f1": round(0.6 - 0.1 * abs(0.5 - t), 3)}
+            {
+                "agent_id": "SAMPLE-stub-hasty",
+                "k": 3,
+                "threshold": round(t, 2),
+                "handoffs": int(465 * (1.0 - t * 0.9)),
+                "handoffs_per_run": round(1.0 - t * 0.9, 3),
+                "handoffs_per_task": round(5 * (1.0 - t * 0.9), 3),
+                "failures_avoided": round(0.95 - 0.7 * t, 3),
+                "success_kept": round(0.55 + 0.4 * t, 3),
+                "precision": round(0.45 + 0.4 * t, 3),
+                "recall": round(0.95 - 0.7 * t, 3),
+                "f1": round(0.6 - 0.1 * abs(0.5 - t), 3),
+            }
             for t in [i / 10 for i in range(1, 10)]
         ],
     }

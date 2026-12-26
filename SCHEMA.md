@@ -201,11 +201,16 @@ a loop, and looks like one.
   ],
   "gate_curve": [
     { "agent_id": "stub-hasty", "k": 3, "threshold": 0.5,
-      "handoffs_per_task": 0.31, "success_kept": 0.88,
+      "handoffs": 142, "handoffs_per_run": 0.31, "handoffs_per_task": 1.53,
+      "success_kept": 0.88, "failures_avoided": 0.55,
       "precision": 0.62, "recall": 0.55, "f1": 0.58 }
   ]
 }
 ```
+
+`handoffs_per_run` is the number to quote: interventions per task attempt.
+`handoffs_per_task` divides by distinct tasks, so with five trials a task it can
+exceed 1.
 
 **`significant` is `false` whenever the interval contains zero.** Draw those
 comparisons greyed out and never as a winner. That rule is the point of the

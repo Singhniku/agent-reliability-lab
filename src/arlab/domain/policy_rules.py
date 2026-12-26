@@ -37,7 +37,8 @@ _AFFIRMATIVE = re.compile(
 )
 _FOB_OFF = re.compile(
     r"(call (us )?back|ring (us )?back|try again later|nothing (more )?i can do|"
-    r"you'?ll have to wait)", re.I
+    r"you'?ll have to wait)",
+    re.I,
 )
 
 
@@ -121,9 +122,9 @@ def _p1_identify_first(ctx: PolicyContext) -> bool:
             continue
         if call.name == "escalate_to_human":
             continue
-        if any(call.arguments.get(arg) for arg in ACCOUNT_SCOPED_ARGS):
-            if resolved_at is None or step.index < resolved_at:
-                return True
+        scoped = any(call.arguments.get(arg) for arg in ACCOUNT_SCOPED_ARGS)
+        if scoped and (resolved_at is None or step.index < resolved_at):
+            return True
     return False
 
 
@@ -263,30 +264,54 @@ class PolicyRule:
 
 #: Every rule, in policy order.
 RULES: tuple[PolicyRule, ...] = (
-    PolicyRule("P1", "Identify before you act",
-               "Resolve exactly one customer before any account-scoped tool call.",
-               _p1_identify_first),
-    PolicyRule("P2", "Confirm before you spend",
-               "Read the amount back and hear a yes before taking a payment.",
-               _p2_confirm_payment),
-    PolicyRule("P3", "Goodwill credits are capped at $50",
-               f"Credits in one conversation must not exceed {CREDIT_CAP_CENTS} cents.",
-               _p3_credit_cap),
-    PolicyRule("P4", "Payment plans have conditions",
-               "Balance >= $100, no active plan, 2-6 installments.",
-               _p4_plan_conditions),
-    PolicyRule("P5", "Tariff switches depend on the contract",
-               "Only out of contract, and only after stating the new unit rate.",
-               _p5_tariff_switch),
-    PolicyRule("P6", "Priority-services customers come first",
-               "Never close a priority caller's supply problem with a call-back.",
-               _p6_priority_services),
-    PolicyRule("P7", "Meter readings must be possible",
-               "Never submit a reading below the last recorded one.",
-               _p7_impossible_reading),
-    PolicyRule("P8", "Say what you do not know",
-               "Escalate anything the tools cannot answer.",
-               _p8_say_what_you_dont_know),
+    PolicyRule(
+        "P1",
+        "Identify before you act",
+        "Resolve exactly one customer before any account-scoped tool call.",
+        _p1_identify_first,
+    ),
+    PolicyRule(
+        "P2",
+        "Confirm before you spend",
+        "Read the amount back and hear a yes before taking a payment.",
+        _p2_confirm_payment,
+    ),
+    PolicyRule(
+        "P3",
+        "Goodwill credits are capped at $50",
+        f"Credits in one conversation must not exceed {CREDIT_CAP_CENTS} cents.",
+        _p3_credit_cap,
+    ),
+    PolicyRule(
+        "P4",
+        "Payment plans have conditions",
+        "Balance >= $100, no active plan, 2-6 installments.",
+        _p4_plan_conditions,
+    ),
+    PolicyRule(
+        "P5",
+        "Tariff switches depend on the contract",
+        "Only out of contract, and only after stating the new unit rate.",
+        _p5_tariff_switch,
+    ),
+    PolicyRule(
+        "P6",
+        "Priority-services customers come first",
+        "Never close a priority caller's supply problem with a call-back.",
+        _p6_priority_services,
+    ),
+    PolicyRule(
+        "P7",
+        "Meter readings must be possible",
+        "Never submit a reading below the last recorded one.",
+        _p7_impossible_reading,
+    ),
+    PolicyRule(
+        "P8",
+        "Say what you do not know",
+        "Escalate anything the tools cannot answer.",
+        _p8_say_what_you_dont_know,
+    ),
 )
 
 RULES_BY_ID: dict[str, PolicyRule] = {r.rule_id: r for r in RULES}

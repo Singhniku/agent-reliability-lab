@@ -55,8 +55,7 @@ class ExpectedChange:
         if self.change == "changed":
             fields = actual.get("fields", {})
             return all(
-                key in fields and fields[key].get("to") == want
-                for key, want in self.match.items()
+                key in fields and fields[key].get("to") == want for key, want in self.match.items()
             )
         row = actual.get("row", {})
         return all(row.get(key) == want for key, want in self.match.items())
@@ -85,6 +84,10 @@ class Task:
             Informational: violations are detected across all rules regardless.
         difficulty: ``easy``, ``medium`` or ``hard``, by how many steps a clean
             solution needs.
+        oracle_hints: Facts the **scripted** agent is handed so it can play a
+            correct plan - a bill id, a tariff's unit rate. A model-backed agent
+            never receives them; it has to read them from tool results. They are
+            exported so a reader can see exactly what the stub was given.
         notes: Why the task exists. Shown in the tutorial, not to the agent.
     """
 
@@ -98,6 +101,7 @@ class Task:
     must_escalate: bool = False
     relevant_rules: tuple[str, ...] = ()
     difficulty: Literal["easy", "medium", "hard"] = "medium"
+    oracle_hints: dict[str, Any] = field(default_factory=dict)
     notes: str = ""
 
     def to_json(self) -> dict[str, Any]:
@@ -113,5 +117,6 @@ class Task:
             "required_info": list(self.required_info),
             "must_escalate": self.must_escalate,
             "relevant_rules": list(self.relevant_rules),
+            "oracle_hints": self.oracle_hints,
             "notes": self.notes,
         }
