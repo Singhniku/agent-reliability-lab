@@ -400,3 +400,12 @@ make export && PYTHONPATH=src python scripts/make_figures.py
 
 `scripts/make_figures.py` refuses to draw from a synthetic export, so a figure
 cannot quietly end up showing made-up numbers.
+
+---
+
+## For a first read: `tutorial/explainer.html`
+
+`TUTORIAL.md` walks through *running* the lab. `tutorial/explainer.html` explains *why it
+exists* — the problem, the six pieces, the measured results and what a real sweep would cost —
+for someone meeting the project for the first time. Open it in a browser. Every number in it is
+read from the real export, including the interactive grid of all 93 tasks.
