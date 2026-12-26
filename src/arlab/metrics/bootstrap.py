@@ -87,10 +87,17 @@ class Comparison:
                 f"{self.delta:+.3f} [{self.ci_low:+.3f}, {self.ci_high:+.3f}], "
                 f"interval includes zero."
             )
-        better, worse = (self.a, self.b) if self.delta > 0 else (self.b, self.a)
+        # Quote the interval in the winner's direction, so the sign of the
+        # bound always agrees with the sign of the claim.
+        if self.delta > 0:
+            better, worse = self.a, self.b
+            low, high = self.ci_low, self.ci_high
+        else:
+            better, worse = self.b, self.a
+            low, high = -self.ci_high, -self.ci_low
         return (
             f"{better} beats {worse} on {self.metric} by {abs(self.delta):.3f} "
-            f"[{self.ci_low:+.3f}, {self.ci_high:+.3f}]."
+            f"[{low:+.3f}, {high:+.3f}]."
         )
 
 

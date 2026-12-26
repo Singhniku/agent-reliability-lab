@@ -8,7 +8,7 @@ export PYTHONPATH := src
 
 LAB := $(PY) -m arlab
 
-.PHONY: help check lint test eval run metrics taxonomy gate export sample clean reset
+.PHONY: help check lint test eval run metrics taxonomy gate export sample figures cost clean reset
 
 help:
 	@echo "make check    lint + tests"
@@ -18,6 +18,8 @@ help:
 	@echo "make taxonomy observed failure-mode distribution"
 	@echo "make gate     fit and report the handoff gate"
 	@echo "make export   write exports/latest.json"
+	@echo "make figures  redraw the tutorial figures from the export"
+	@echo "make cost     project what a model-backed sweep would cost"
 	@echo "make sample   rewrite the synthetic sample export"
 	@echo "make reset    delete the run store and exports"
 
@@ -61,6 +63,12 @@ export:
 
 sample:
 	$(LAB) export --sample
+
+figures: export
+	$(PY) scripts/make_figures.py
+
+cost:
+	$(LAB) cost
 
 reset:
 	rm -rf runs exports/latest.json exports/smoke.json

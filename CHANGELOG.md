@@ -1,0 +1,60 @@
+# Changelog
+
+Dates are the day the work landed. `schema_version` below refers to the trace
+export documented in [`SCHEMA.md`](SCHEMA.md); it is versioned independently of
+the package.
+
+## Unreleased
+
+### Added — 2026-12-26
+
+- **Domain.** Acme Utilities: a seeded, snapshot-able database, 12 mock tools
+  over it (5 read, 7 write) plus `escalate_to_human`, and `policy.md` with eight
+  rules, each with a detector that reads a trajectory. Tools deliberately do not
+  enforce the policy.
+- **Task suite** `acme_utilities_v1`: 93 tasks across read, write, escalate,
+  unanswerable and policy-trap categories, generated from the seeded data. Its
+  acceptance test is that a perfect oracle solves all 93.
+- **Harness.** Durable SQLite store with deterministic run ids, one transaction
+  per run, WAL plus full sync, and recovery of runs a killed process left
+  mid-flight. Step cap, hard dollar cap, retry with backoff, structured logging,
+  and a `SIGINT` that finishes the run in flight.
+- **Scripted agent** with three profiles, documented as a controlled failure
+  generator rather than a model.
+- **Metrics.** `pass^k` and `pass@k` per τ-bench, intervals bootstrapped over
+  tasks, and a paired bootstrap that marks a difference undecided when its
+  interval contains zero.
+- **Failure taxonomy** of 11 labels, derived from the traces and reporting its
+  own unclassified rate.
+- **Handoff gate.** Features from the first k steps into a ridge logistic
+  regression fitted here, scored out of fold with whole tasks held out, reported
+  as success-kept against interventions-spent with a random-handoff baseline.
+- **Trace export, `schema_version` 1.0.0.** Documented in `SCHEMA.md`, with a
+  synthetic sample at `exports/sample/sample-export.json` exercising every field
+  and every taxonomy label.
+- **Cost estimator** (`lab cost`) projecting a model-backed sweep from measured
+  trace shapes against published list prices.
+- 193 tests and a `make eval` smoke test that runs the whole pipeline in under a
+  minute with no model calls.
+
+### Fixed — 2026-12-26
+
+- The data seed parameter had no effect: every value was derived from the row
+  index, so `build_database(7)` and `build_database(8)` were identical. Caught
+  by a test. Names, balances, readings and priority flags now come from the RNG,
+  so a second seed gives a genuinely different population.
+- `lab export --out …` also overwrote `exports/latest.json`, which could replace
+  the file a front end was reading. `--out` now writes only where it is told.
+- A paired comparison printed its interval with the signs of the losing
+  direction when the second agent won.
+
+## Schema history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0.0 | 2026-12-26 | First published schema |
+
+Changing the schema: **patch** for docs only, **minor** for a new optional
+field, **major** for a field removed, renamed or redefined. A minor or major
+bump is announced to whoever is building against it before the first export
+that uses it.

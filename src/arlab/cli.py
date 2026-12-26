@@ -94,6 +94,10 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--write", action="store_true", help="store each run's decision back on the run")
     p.set_defaults(handler=_cmd_gate)
 
+    p = sub.add_parser("cost", help="project what a model-backed sweep would cost")
+    p.add_argument("--agent", default="stub-careful", help="whose trace shapes to project from")
+    p.set_defaults(handler=_cmd_cost)
+
     p = sub.add_parser("export", help="write the JSON trace export")
     p.add_argument("--out", type=Path, default=None)
     p.add_argument("--sample", action="store_true", help="write the synthetic sample instead")
@@ -298,6 +302,19 @@ def _cmd_gate(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_cost(args: argparse.Namespace) -> int:
+    from arlab.cost import table
+
+    with RunStore(args.db) as store:
+        grouped = _runs_by_agent(store, with_steps=True)
+    runs = grouped.get(args.agent)
+    if not runs:
+        print(f"no runs for {args.agent}; try: lab run --agent {args.agent}", file=sys.stderr)
+        return 1
+    print(table(runs))
+    return 0
+
+
 def _cmd_export(args: argparse.Namespace) -> int:
     if args.sample:
         out = args.out or (DEFAULT_EXPORT_DIR / "sample" / "sample-export.json")
@@ -332,8 +349,10 @@ def _cmd_export(args: argparse.Namespace) -> int:
             notes=STUB_NOTE,
             include_steps=not args.no_steps,
         )
+        # Only the default output updates latest.json. A named --out must never
+        # silently replace the file a front end is reading.
         out = args.out or (DEFAULT_EXPORT_DIR / "latest.json")
-        path = write_export(doc, out)
+        path = write_export(doc, out, also_latest=args.out is None)
         print(f"wrote {path}  ({path.stat().st_size // 1024} KiB, {len(all_runs)} runs)")
     return 0
 
