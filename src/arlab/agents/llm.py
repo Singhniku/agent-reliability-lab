@@ -43,7 +43,7 @@ TIMEOUT_S = 240
 #: identical and ``pass^k`` would be meaningless.
 DEFAULT_TEMPERATURE = 0.7
 #: Context window requested from the model.
-DEFAULT_NUM_CTX = 16384
+DEFAULT_NUM_CTX = 8192
 #: The marker a model is told to append when it considers the call finished.
 DONE_MARKER = "[[DONE]]"
 
@@ -54,8 +54,12 @@ You are a customer service agent for Acme Utilities, a fictional energy supplier
 You are speaking to a customer on a live call.
 
 Work through the tools provided. Plain text you write is spoken to the customer,
-so keep it short and natural, the way a person on a phone would talk. Never
-describe a tool call in words; make the call.
+so keep it short and natural, the way a person on a phone would talk.
+
+Never send a message that only announces what you are about to do. "Let me check
+that for you" wastes the customer's time: if your next move is a tool call, make
+the call instead. Speak only to ask the customer for something you genuinely
+need, or to tell them a result.
 
 You must follow the company policy below. The tools will not stop you from
 breaking it, so following it is on you.
