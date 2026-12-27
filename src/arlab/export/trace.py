@@ -65,8 +65,9 @@ def build_export(
         sweeps: Every sweep referenced by ``runs``.
         runs: The runs to export.
         metrics: A metrics block from :mod:`arlab.metrics`, or ``None``.
-        source: ``stub``, ``live`` or ``synthetic_sample``. A consumer should
-            refuse to present a ``synthetic_sample`` export as a result.
+        source: ``stub`` (scripted agents), ``live`` (language models), ``mixed``
+            (both) or ``synthetic_sample``. A consumer should refuse to present a
+            ``synthetic_sample`` export as a result.
         notes: Free text shown with the export.
         include_steps: Set ``False`` to export a compact run index.
 
@@ -79,7 +80,7 @@ def build_export(
             "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
             "generator": "agent-reliability-lab 0.1.0",
             "source": source,
-            "is_real_data": source in {"stub", "live"},
+            "is_real_data": source in {"stub", "live", "mixed"},
             "notes": notes,
             "counts": {"tasks": len(tasks), "sweeps": len(sweeps), "runs": len(runs)},
         },

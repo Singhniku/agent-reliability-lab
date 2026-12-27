@@ -333,6 +333,23 @@ class TestExport:
         assert doc["export"]["is_real_data"] is False
         assert "SYNTHETIC" in doc["export"]["notes"]
 
+    @pytest.mark.parametrize(
+        ("agents", "source"),
+        [
+            (["stub-careful", "stub-hasty"], "stub"),
+            (["ollama-qwen2.5-7b"], "live"),
+            (["ollama-qwen2.5-7b", "stub-careful"], "mixed"),
+        ],
+    )
+    def test_an_export_says_which_kind_of_agent_produced_it(self, agents, source):
+        from arlab.cli import STUB_NOTE, _provenance
+
+        got, note = _provenance(agents)
+        assert got == source
+        assert (note == STUB_NOTE) is (source == "stub")
+        assert all(a in note for a in agents) or source == "stub"
+        assert build_export(tasks=[], sweeps=[], runs=[], source=got)["export"]["is_real_data"]
+
     def test_the_sample_carries_the_current_schema_version(self):
         assert build_sample()["schema_version"] == SCHEMA_VERSION
 

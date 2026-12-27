@@ -38,6 +38,26 @@ STUB_NOTE = (
 )
 
 
+def _is_stub(agent_id: str) -> bool:
+    return agent_id.startswith("stub-")
+
+
+def _provenance(agent_ids: list[str]) -> tuple[str, str]:
+    """Say where a set of runs came from: the export ``source`` and its note.
+
+    A model's results must never be published under the scripted agent's label,
+    and the scripted agent's must never pass for a model's.
+    """
+    models = [a for a in agent_ids if not _is_stub(a)]
+    stubs = [a for a in agent_ids if _is_stub(a)]
+    if not models:
+        return "stub", STUB_NOTE
+    note = f"Produced by real language models: {', '.join(models)}."
+    if stubs:
+        return "mixed", f"{note} Also holds scripted agents, not models: {', '.join(stubs)}."
+    return "live", note
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the CLI. Returns a process exit code."""
     parser = _build_parser()
@@ -293,7 +313,7 @@ def _cmd_gate(args: argparse.Namespace) -> int:
                     agent_id=agent_id,
                     k=args.k,
                     use_task_features=not args.no_task_features,
-                    note=STUB_NOTE,
+                    note=_provenance([agent_id])[1],
                 )
             except ValueError as exc:
                 print(f"{agent_id}: {exc}")
@@ -367,19 +387,26 @@ def _cmd_export(args: argparse.Namespace) -> int:
         for agent_id, runs in sorted(grouped.items()):
             try:
                 reports.append(
-                    evaluate_gate(runs, task_map, agent_id=agent_id, k=args.gate_k, note=STUB_NOTE)
+                    evaluate_gate(
+                        runs,
+                        task_map,
+                        agent_id=agent_id,
+                        k=args.gate_k,
+                        note=_provenance([agent_id])[1],
+                    )
                 )
             except ValueError:
                 continue
         all_runs = [r for runs in grouped.values() for r in runs]
+        source, notes = _provenance(sorted(grouped))
         metrics: dict[str, Any] = build_metrics(grouped, reports)
         doc = build_export(
             tasks=tasks,
             sweeps=sweeps,
             runs=all_runs,
             metrics=metrics,
-            source="stub",
-            notes=STUB_NOTE,
+            source=source,
+            notes=notes,
             include_steps=not args.no_steps,
         )
         # Only the default output updates latest.json. A named --out must never
