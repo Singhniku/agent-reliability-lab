@@ -34,7 +34,7 @@ flowchart LR
     end
 
     subgraph HARNESS["Harness"]
-        A["Agent<br/>(scripted today,<br/>model-backed behind<br/>the same interface)"]
+        A["Agent<br/>(scripted, or a local<br/>open-weight model)"]
         U["scripted user"]
         R["runner<br/>step cap · cost cap<br/>retry · resume"]
         S[("run store<br/>SQLite, WAL")]
@@ -150,11 +150,13 @@ when the failure is at the end. That is the result.
 
 ## Honest limits
 
-- **The agent is scripted, not a model.** It derives a correct plan from the
-  annotated goal state — which no real agent can see — and deviates at
-  configured rates. Every number above describes **the pipeline**, not any
-  agent's ability. A model-backed agent fits behind the same interface and has
-  not been run; see *Cost* below.
+- **The numbers above come from scripted agents, not a model.** Each derives a
+  correct plan from the annotated goal state — which no real agent can see — and
+  deviates at configured rates. They describe **the pipeline**, not any agent's
+  ability.
+- **A real model is running now.** Qwen 2.5 7B, through Ollama on the same
+  laptop, is working through all 465 runs. Its results go here once every run is
+  in: a partial sweep covers only some of the tasks, so its scores would mislead.
 - **The gate's ceiling is set by the stub's design.** Deviations are drawn once
   before the first step; some surface early, some do not. That is deliberate, so
   the gate cannot score 1.0 by construction, but it also means the curve's
@@ -172,7 +174,8 @@ when the failure is at the end. That is the result.
 
 ## Cost
 
-**Zero so far. No model has been called**, and nothing will call one without an
+**Zero so far.** The only model run so far is a local one through Ollama, which
+costs nothing but electricity. Nothing will call a paid provider without an
 explicit `--cost-cap`, which the runner enforces itself.
 
 A full sweep is **93 tasks × 5 trials = 465 runs**, which the scripted agent
@@ -192,15 +195,14 @@ PYTHONPATH=src python -m arlab cost --agent stub-careful
 ```
 
 Treat these as a **floor**: a real agent is more verbose and takes more turns
-when it gets lost. No provider has been chosen, and a local model through
-MLX would cost nothing but electricity — that decision is open.
+when it gets lost. No paid provider has been chosen.
 
 ## Run it
 
 No install needed — every target runs from `src/` via `PYTHONPATH`.
 
 ```bash
-make check     # ruff + 193 tests
+make check     # ruff + 216 tests
 make eval      # whole pipeline on a slice of the suite, under a minute, no model calls
 ```
 

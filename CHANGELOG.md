@@ -6,6 +6,12 @@ the package.
 
 ## Unreleased
 
+### Fixed — 2026-12-27
+
+- **An export now says which kind of agent produced it.** A model's runs were
+  exported as `source: "stub"` with the scripted agent's note. The source and
+  note come from the agent ids: `stub`, `live`, or `mixed` when both are present.
+
 ### Added — 2026-12-26
 
 - **Domain.** Acme Utilities: a seeded, snapshot-able database, 12 mock tools
