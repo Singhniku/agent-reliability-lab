@@ -6,6 +6,11 @@ the package.
 
 ## Unreleased
 
+### Added — 2026-12-28
+
+- **First results from a real model.** Qwen 2.5 7B through Ollama, all 465 runs:
+  pass^1 0.116, pass^5 0.000. See *A real model* in the README.
+
 ### Fixed — 2026-12-27
 
 - **An export now says which kind of agent produced it.** A model's runs were

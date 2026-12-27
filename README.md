@@ -148,15 +148,51 @@ when the failure is at the end. That is the result.
 
 ---
 
+## A real model: Qwen 2.5 7B
+
+The same suite, run by a small open-weight model through Ollama on the same
+laptop, 26–27 December 2026: 93 tasks × 5 trials = 465 runs, temperature 0.7,
+12 agent turns per run, no cost. **54 of 465 runs were right, and no task was
+right all five times.**
+
+| k | pass^k | 95% CI |
+|---|---|---|
+| 1 | 0.116 | [0.075, 0.161] |
+| 2 | 0.042 | [0.017, 0.071] |
+| 3 | 0.020 | [0.005, 0.039] |
+| 4 | 0.009 | [0.002, 0.017] |
+| 5 | **0.000** | [0.000, 0.000] |
+
+30 of the 93 tasks were right at least once. By kind of task: read 17 of 85 runs,
+policy trap 12 of 75, write 21 of 170, unanswerable 4 of 50, and escalate
+**0 of 85**. On those 85 it should have handed over to a person. It ran out of
+turns in 39 and ended the chat without handing over in 45. The one time it did
+hand over, it gave the wrong reason.
+
+Of its 411 failures, 46% ran out of turns, 35% broke a policy rule, 24% never
+recovered from a tool error, 24% left out a fact the customer needed, and 4%
+claimed something was done that was not. A run can carry several labels.
+
+**The gate does not work on this model.** From the first three steps alone its
+AUC is 0.397, and from the first five 0.523, so it is no better than chance. Adding the
+kind of task lifts it to 0.808, which again only says which tasks are hard.
+
+Three things to keep in mind. The turn limit is tight. The scripted customer is
+sometimes unhelpful, and a more capable model would get past it more often. And
+this is one small model at one setting, so it says nothing about larger ones.
+
+```bash
+make check && PYTHONPATH=src python -m arlab run --agent ollama:qwen2.5:7b --trials 5 --step-cap 12
+```
+
+---
+
 ## Honest limits
 
-- **The numbers above come from scripted agents, not a model.** Each derives a
-  correct plan from the annotated goal state — which no real agent can see — and
+- **Every other number here comes from scripted agents, not a model.** Each
+  derives a correct plan from the annotated goal state — which no real agent can see — and
   deviates at configured rates. They describe **the pipeline**, not any agent's
   ability.
-- **A real model is running now.** Qwen 2.5 7B, through Ollama on the same
-  laptop, is working through all 465 runs. Its results go here once every run is
-  in: a partial sweep covers only some of the tasks, so its scores would mislead.
 - **The gate's ceiling is set by the stub's design.** Deviations are drawn once
   before the first step; some surface early, some do not. That is deliberate, so
   the gate cannot score 1.0 by construction, but it also means the curve's
