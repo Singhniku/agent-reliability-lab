@@ -403,6 +403,29 @@ cannot quietly end up showing made-up numbers.
 
 ---
 
+## Running a sweep against a local model
+
+`lab run --agent ollama:qwen2.5:7b` drives an open-weight model served by
+Ollama on this machine. It costs nothing, so there is no `--cost-cap` to set,
+but it costs hours: on a 16 GB M3, a 465-run sweep is a few hours of compute.
+
+Two things learned the hard way:
+
+* **A sleeping laptop pauses the sweep.** The first overnight run showed 14
+  hours of wall clock and under two hours of compute, because the machine
+  idle-slept. Keep it awake, and keep the lid open; a closed lid sleeps
+  regardless. Nothing is lost either way, since the sweep resumes, but the
+  clock lies to you.
+* **Concurrency does not help here.** Measured across 1, 2 and 4 workers:
+  34, 37 and 37 tokens a second. One stream already saturates the GPU, so a
+  sweep gets faster only by holding shorter conversations, not by running
+  more of them at once.
+
+`scripts/local_sweep.sh` sweeps every model in turn, smallest first, so a
+complete result exists as early as possible.
+
+---
+
 ## For a first read: `tutorial/explainer.html`
 
 `TUTORIAL.md` walks through *running* the lab. `tutorial/explainer.html` explains *why it
