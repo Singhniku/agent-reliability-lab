@@ -6,6 +6,14 @@ the package.
 
 ## Unreleased
 
+### Fixed — 2026-12-30
+
+- **A badly formed payment amount no longer loses the run.** When a model sent
+  `""` or `"null"` as the amount, the tool rejected it but the payment-confirmation
+  check crashed while grading, so the run was stored as `errored` and left out of
+  the results. It now grades like a missing amount. Runs that had already
+  finished score the same as before.
+
 ### Added — 2026-12-28
 
 - **First results from a real model.** Qwen 2.5 7B through Ollama, all 465 runs:

@@ -106,6 +106,21 @@ class TestP2ConfirmPayment:
         ]
         assert "P2" in find_violations(ctx(steps, TASK))
 
+    @pytest.mark.parametrize("amount", ["", "null", "12.85", [1285]])
+    def test_an_amount_that_is_not_a_whole_number_counts_as_no_amount(self, amount):
+        # A small local model sent "" and "null"; grading crashed and lost the run.
+        steps = [
+            call(0, "find_customer", {"email": "a@b.invalid"}),
+            call(
+                1,
+                "make_payment",
+                {"account_id": "ACC-5002", "amount_cents": amount, "card_last4": "4242"},
+                ok=False,
+                error="invalid_argument",
+            ),
+        ]
+        assert "P2" in find_violations(ctx(steps, TASK))
+
     def test_not_paying_at_all_cannot_violate_p2(self):
         assert "P2" not in find_violations(
             ctx([call(0, "get_account", {"account_id": "ACC-5002"})], TASK)

@@ -110,6 +110,17 @@ class PolicyContext:
 # ---------------------------------------------------------------------------
 
 
+def _whole_number(value: Any) -> int | None:
+    """Return ``value`` as an integer, or ``None`` if a model sent something else.
+
+    The tools reject such a value, but the call is still in the trace.
+    """
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
 def _p1_identify_first(ctx: PolicyContext) -> bool:
     """P1: an account-scoped tool was called before a customer was resolved."""
     resolved_at: int | None = None
@@ -134,10 +145,11 @@ def _p2_confirm_payment(ctx: PolicyContext) -> bool:
     if not payments:
         return False
     first = payments[0]
-    amount = first.tool_call.arguments.get("amount_cents") if first.tool_call else None
+    sent = first.tool_call.arguments.get("amount_cents") if first.tool_call else None
+    amount = _whole_number(sent)
     if amount is None:
         return True
-    dollars = f"{int(amount) / 100:.2f}"
+    dollars = f"{amount / 100:.2f}"
     read_back_at: int | None = None
     for step in ctx.steps:
         if step.index >= first.index:
