@@ -1,6 +1,6 @@
 /* The cast: an agent robot, a caller, and an owl that marks the calls.
    All drawn here in code. Colours come from the look, through CSS variables.
-   cast.json holds a copy of the robot, caller and owl with the dark colours
+   cast.json holds a copy of the robot, caller and owl with the light colours
    filled in, for the README banner. Change it when you change these drawings. */
 
 const OUTLINE = { stroke: 'var(--c-line)', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' };

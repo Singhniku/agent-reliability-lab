@@ -22,12 +22,12 @@ import matplotlib.pyplot as plt  # noqa: E402
 OUT = Path("tutorial/diagrams")
 EXPORT = Path("exports/latest.json")
 
-INK = "#1b1b1b"
-MUTED = "#8a8a8a"
+INK = "#4a3a2e"
+MUTED = "#8f7a68"
 COLOURS = {
-    "stub-careful": "#2a6f97",
-    "stub-hasty": "#c1472f",
-    "stub-stubborn": "#6a8532",
+    "stub-careful": "#3a6ea8",
+    "stub-hasty": "#bd6428",
+    "stub-stubborn": "#178f70",
 }
 
 

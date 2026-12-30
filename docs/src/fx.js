@@ -1,5 +1,4 @@
-/* The living background, the light under the pointer, the reading bar,
-   arrow keys, a hint on every page and the guided tour. */
+/* The reading bar, arrow keys, a hint on every page and the guided tour. */
 
 const HINTS = {
   overview: 'Watch the five lamps, then press “Try another job”. Every character is a button.',
@@ -22,88 +21,6 @@ const HINTS = {
   diary: 'Read from the top, oldest entry first.',
   glossary: 'Type a word to find it.',
 };
-
-function backdrop() {
-  const canvas = document.getElementById('backdrop');
-  const g = canvas.getContext('2d');
-  const mouse = { x: -999, y: -999 };
-  let dots = [];
-  let width = 0;
-  let height = 0;
-  let colour = '';
-  const tint = () => { colour = getComputedStyle(document.documentElement).getPropertyValue('--flow').trim(); };
-  const size = () => {
-    const ratio = Math.min(2, window.devicePixelRatio || 1);
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = width * ratio;
-    canvas.height = height * ratio;
-    g.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const count = Math.min(80, Math.round((width * height) / 18000));
-    dots = Array.from({ length: count }, () => ({ x: Math.random() * width, y: Math.random() * height, vx: (Math.random() - 0.5) * 0.28, vy: (Math.random() - 0.5) * 0.28 }));
-  };
-  const line = (a, b, alpha) => {
-    g.globalAlpha = alpha;
-    g.beginPath();
-    g.moveTo(a.x, a.y);
-    g.lineTo(b.x, b.y);
-    g.stroke();
-  };
-  const paint = () => {
-    g.clearRect(0, 0, width, height);
-    g.strokeStyle = colour;
-    g.fillStyle = colour;
-    g.lineWidth = 1;
-    for (let i = 0; i < dots.length; i += 1) {
-      const a = dots[i];
-      for (let j = i + 1; j < dots.length; j += 1) {
-        const d = Math.hypot(a.x - dots[j].x, a.y - dots[j].y);
-        if (d < 130) line(a, dots[j], (1 - d / 130) * 0.16);
-      }
-      const near = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-      if (near < 190) line(a, mouse, (1 - near / 190) * 0.45);
-      g.globalAlpha = 0.5;
-      g.beginPath();
-      g.arc(a.x, a.y, 1.6, 0, 6.283);
-      g.fill();
-    }
-    g.globalAlpha = 1;
-  };
-  const tick = () => {
-    if (!document.hidden) {
-      for (const d of dots) {
-        d.x = (d.x + d.vx + width) % width;
-        d.y = (d.y + d.vy + height) % height;
-      }
-      paint();
-    }
-    requestAnimationFrame(tick);
-  };
-  tint();
-  size();
-  window.addEventListener('resize', size);
-  window.addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
-  document.addEventListener('themechange', () => { tint(); if (STILL) paint(); });
-  if (STILL) paint();
-  else requestAnimationFrame(tick);
-}
-
-function spotlight() {
-  const glowing = '.board, .stat, .door, .check, .limit, .fuse, .tool, .cmd, .gloss div, .dbcell, .questions li, .pager a';
-  let last = null;
-  document.addEventListener('pointermove', (e) => {
-    const box = e.target.closest ? e.target.closest(glowing) : null;
-    if (last && last !== box) {
-      last.style.removeProperty('--mx');
-      last.style.removeProperty('--my');
-    }
-    last = box;
-    if (!box) return;
-    const r = box.getBoundingClientRect();
-    box.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    box.style.setProperty('--my', `${e.clientY - r.top}px`);
-  });
-}
 
 function readingBar() {
   const bar = document.getElementById('readbar');
@@ -173,8 +90,6 @@ function guide() {
 }
 
 function extras() {
-  backdrop();
-  spotlight();
   readingBar();
   guide();
 }

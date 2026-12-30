@@ -41,9 +41,9 @@ COUNTED = (
 )
 
 # The README pictures carry their own background, so they read on light and dark.
-BACK, PANEL, INK, SOFT = "#0d1334", "#17204f", "#eef2ff", "#abb6e2"
-WIRE, FLOW, PASS, FAIL = "#3d4b90", "#3fe0ff", "#43e37b", "#ff5a6e"
-MODEL_COLOURS = ("#3b9cf5", "#e8702a", "#00a888")
+BACK, PANEL, INK, SOFT = "#fbf5ec", "#ffffff", "#4a3a2e", "#66523f"
+WIRE, FLOW, PASS, FAIL = "#cdb8a1", "#a9625c", "#0a7659", "#bd3826"
+MODEL_COLOURS = ("#3a6ea8", "#bd6428", "#178f70")
 FONT = "'Cabin', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 
 
@@ -99,17 +99,8 @@ def banner(data: dict) -> str:
     cast = json.loads((SRC / "cast.json").read_text("utf-8"))
     task = next(t for t in data["tasks"] if t["id"] == "reading-submit-ACC-5002")
     outcomes = task["outcomes"][data["models"][-1]["id"]]
-    body = (
-        '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">'
-        '<stop offset="0" stop-color="#101a4a"/><stop offset="1" stop-color="#1c1650"/></linearGradient></defs>\n'
-        '<rect width="1000" height="400" rx="22" fill="url(#sky)"/>\n'
-    )
-    for i in range(48):
-        x, y = (i * 211) % 991 + 5, (i * 97) % 250 + 8
-        body += f'<circle class="star" style="animation-delay:{(i % 8) / 2}s" cx="{x}" cy="{y}" r="{0.8 + (i % 3) * 0.5}" fill="{INK}"/>\n'
-    floor = "".join(f'<path d="M{500 + i * 36} 318L{500 + i * 150} 400"/>' for i in range(-8, 9))
-    floor += "".join(f'<path d="M0 {y}H1000"/>' for y in (318, 332, 352, 382))
-    body += f'<g stroke="#2a3890" stroke-width="1.4" fill="none">{floor}</g>\n'
+    body = f'<rect width="1000" height="400" rx="16" fill="{BACK}"/>\n'
+    body += '<rect x="16" y="330" width="968" height="58" rx="16" fill="#eaddcc" opacity="0.6"/>\n'
     body += text(36, 62, "Agent Reliability Lab", 40, INK, 700)
     body += text(36, 94, "Will an AI agent get it right every time?", 19, SOFT)
 
@@ -121,7 +112,7 @@ def banner(data: dict) -> str:
             f'<animateMotion dur="2.2s" begin="{i * 1.1}s" repeatCount="indefinite" path="{path}"/></rect>\n'
         )
     for x, name in ((120, "Caller"), (482, "AI agent"), (850, "Marker")):
-        body += f'<ellipse class="flow" cx="{x}" cy="342" rx="62" ry="13" fill="none" stroke="{FLOW}" stroke-width="2" stroke-dasharray="9 7"/>\n'
+        body += f'<ellipse cx="{x}" cy="342" rx="48" ry="9" fill="#a58a74" opacity="0.28"/>\n'
         body += text(x, 383, name, 15, INK, 700, "middle")
     body += f'<g transform="translate(120 264)"><g class="bob">{cast["caller"]}</g></g>\n'
     body += f'<g transform="translate(482 258)"><g class="bob" style="animation-delay:.6s">{cast["robot"]}</g></g>\n'
@@ -130,7 +121,6 @@ def banner(data: dict) -> str:
     body += f'<path d="M576 30Q772 78 968 30" stroke="{SOFT}" stroke-width="2.5" fill="none"/>\n'
     style = (
         ".flow{animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-32}}"
-        ".star{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.8}}"
         ".bob{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}"
         ".blink{transform-box:fill-box;transform-origin:center;animation:eyes 4.4s infinite}"
         "@keyframes eyes{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}"
@@ -143,11 +133,11 @@ def banner(data: dict) -> str:
         glass = f"M{x - 8} {y + 17}C{x - 25} {y + 30} {x - 16} {y + 55} {x} {y + 55}C{x + 16} {y + 55} {x + 25} {y + 30} {x + 8} {y + 17}Z"
         mark = "M-7 0l5 5 9-10" if ok else "M-6 -6l12 12M6 -6l-12 12"
         body += f'<path d="M{x} {y}v10" stroke="{SOFT}" stroke-width="2.5"/>\n'
-        body += f'<rect x="{x - 7}" y="{y + 8}" width="14" height="9" rx="2" fill="#6b7cf0"/>\n'
-        body += f'<path d="{glass}" fill="#273264" stroke="{WIRE}" stroke-width="2.5"/>\n'
+        body += f'<rect x="{x - 7}" y="{y + 8}" width="14" height="9" rx="2" fill="#a9bfa0"/>\n'
+        body += f'<path d="{glass}" fill="#efe4d4" stroke="{WIRE}" stroke-width="2.5"/>\n'
         body += (
-            f'<g class="l{i}"><path d="{glass}" fill="{colour}" style="filter:drop-shadow(0 0 9px {colour})"/>'
-            f'<path transform="translate({x} {y + 37})" d="{mark}" stroke="#04180d" stroke-width="4" '
+            f'<g class="l{i}"><path d="{glass}" fill="{colour}"/>'
+            f'<path transform="translate({x} {y + 37})" d="{mark}" stroke="#ffffff" stroke-width="4" '
             'stroke-linecap="round" fill="none"/></g>\n'
         )
         start = 8 + i * 13
@@ -198,12 +188,12 @@ def results_picture(data: dict) -> str:
 
 def heatmap_picture(data: dict) -> str:
     """Every job for every model, coloured by tries that were right."""
-    shades = [PANEL, "#1a6245", "#228b55", "#2fb968", "#43e37b", "#a5ffc9"]
+    shades = ["#efe4d4", "#d6e1c7", "#c5d4b6", "#8fab7d", "#587d4c", "#3f6638"]
     body = text(32, 44, "All 93 jobs, three models", 22, INK, 800)
     body += text(
         32,
         68,
-        "One square per job. Brighter green means more of its five tries were right.",
+        "One square per job. Darker green means more of its five tries were right.",
         14,
         SOFT,
     )
@@ -228,7 +218,7 @@ def heatmap_picture(data: dict) -> str:
     return svg(
         880,
         y + 36,
-        "A grid of 93 jobs for each model, most of them dark: never done right",
+        "A grid of 93 jobs for each model, most of them pale: never done right",
         body,
         style,
     )

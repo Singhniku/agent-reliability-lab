@@ -53,11 +53,6 @@ function globe(getModel, getChosen, onPick) {
       const near = 1 / (1 - z2 * 0.22);
       return { sx: cx + x1 * radius * near, sy: cy - y2 * radius * near, depth: z2, near };
     };
-    const halo = g.createRadialGradient(cx, cy, radius * 0.2, cx, cy, radius * 1.5);
-    halo.addColorStop(0, 'rgba(63,224,255,.16)');
-    halo.addColorStop(1, 'rgba(63,224,255,0)');
-    g.fillStyle = halo;
-    g.fillRect(cx - radius * 1.6, cy - radius * 1.6, radius * 3.2, radius * 3.2);
     /* faint rings give the globe its shape */
     g.lineWidth = 1;
     for (const lat of [-0.66, -0.33, 0, 0.33, 0.66]) {
@@ -83,12 +78,9 @@ function globe(getModel, getChosen, onPick) {
       g.beginPath();
       g.arc(p.sx, p.sy, size, 0, 6.283);
       if (p.right) {
-        g.shadowColor = tone['--pass'];
-        g.shadowBlur = 5 + p.right * 4;
         g.fillStyle = tone['--pass'];
         g.globalAlpha = front * (0.4 + p.right * 0.15);
         g.fill();
-        g.shadowBlur = 0;
       } else {
         g.strokeStyle = tone['--ink-2'];
         g.lineWidth = 1.4;

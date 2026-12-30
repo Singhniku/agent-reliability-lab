@@ -1,33 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 348" width="880" height="348" role="img" aria-label="Three of six early warning scores beat a coin toss" font-family="'Cabin', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <style>@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
-<rect width="880" height="348" rx="18" fill="#0d1334"/>
-<text x="32" y="44" font-size="22" fill="#eef2ff" font-weight="800" text-anchor="start">Can the first steps warn of a failure?</text>
-<text x="32" y="68" font-size="14" fill="#abb6e2" font-weight="500" text-anchor="start">AUC from the steps alone, with 95% range. 0.5 is a coin toss.</text>
-<path d="M467.5 84V280" stroke="#ff5a6e" stroke-width="2.5"/>
-<text x="232" y="105" font-size="14" fill="#eef2ff" font-weight="500" text-anchor="end">Llama 3.2 3B, 3 steps</text>
-<path d="M517.5 100H720.5" stroke="#3b9cf5" stroke-width="5" stroke-linecap="round"/>
-<circle cx="626.3" cy="100" r="8" fill="#3b9cf5" stroke="#3b9cf5" stroke-width="3"/>
-<text x="734.5250000000001" y="105" font-size="14" fill="#eef2ff" font-weight="700" text-anchor="start">0.719</text>
-<text x="232" y="135" font-size="14" fill="#eef2ff" font-weight="500" text-anchor="end">Llama 3.2 3B, 5 steps</text>
-<path d="M502.3 130H728.5" stroke="#3b9cf5" stroke-width="5" stroke-linecap="round"/>
-<circle cx="633.5" cy="130" r="8" fill="#3b9cf5" stroke="#3b9cf5" stroke-width="3"/>
-<text x="742.4999999999999" y="135" font-size="14" fill="#eef2ff" font-weight="700" text-anchor="start">0.729</text>
-<text x="232" y="165" font-size="14" fill="#eef2ff" font-weight="500" text-anchor="end">Qwen 2.5 3B, 3 steps</text>
-<path d="M385.6 160H575.5" stroke="#abb6e2" stroke-width="5" stroke-linecap="round"/>
-<circle cx="476.9" cy="160" r="8" fill="#0d1334" stroke="#abb6e2" stroke-width="3"/>
-<text x="589.5250000000001" y="165" font-size="14" fill="#eef2ff" font-weight="700" text-anchor="start">0.513</text>
-<text x="232" y="195" font-size="14" fill="#eef2ff" font-weight="500" text-anchor="end">Qwen 2.5 3B, 5 steps</text>
-<path d="M518.2 190H677.0" stroke="#e8702a" stroke-width="5" stroke-linecap="round"/>
-<circle cx="595.8" cy="190" r="8" fill="#e8702a" stroke="#e8702a" stroke-width="3"/>
-<text x="691.025" y="195" font-size="14" fill="#eef2ff" font-weight="700" text-anchor="start">0.677</text>
-<text x="232" y="225" font-size="14" fill="#eef2ff" font-weight="500" text-anchor="end">Qwen 2.5 7B, 3 steps</text>
-<path d="M321.0 220H471.8" stroke="#abb6e2" stroke-width="5" stroke-linecap="round"/>
-<circle cx="392.8" cy="220" r="8" fill="#0d1334" stroke="#abb6e2" stroke-width="3"/>
-<text x="485.84999999999997" y="225" font-size="14" fill="#eef2ff" font-weight="700" text-anchor="start">0.397</text>
-<text x="232" y="255" font-size="14" fill="#eef2ff" font-weight="500" text-anchor="end">Qwen 2.5 7B, 5 steps</text>
-<path d="M413.1 250H556.7" stroke="#abb6e2" stroke-width="5" stroke-linecap="round"/>
-<circle cx="484.2" cy="250" r="8" fill="#0d1334" stroke="#abb6e2" stroke-width="3"/>
-<text x="570.675" y="255" font-size="14" fill="#eef2ff" font-weight="700" text-anchor="start">0.523</text>
-<text x="467.5" y="302" font-size="13" fill="#eef2ff" font-weight="700" text-anchor="middle">coin toss</text>
-<text x="32" y="328" font-size="13" fill="#abb6e2" font-weight="500" text-anchor="start">Filled dot: beats a coin. Hollow dot: cannot be told from one.</text>
+<rect width="880" height="348" rx="18" fill="#fbf5ec"/>
+<text x="32" y="44" font-size="22" fill="#4a3a2e" font-weight="800" text-anchor="start">Can the first steps warn of a failure?</text>
+<text x="32" y="68" font-size="14" fill="#66523f" font-weight="500" text-anchor="start">AUC from the steps alone, with 95% range. 0.5 is a coin toss.</text>
+<path d="M467.5 84V280" stroke="#bd3826" stroke-width="2.5"/>
+<text x="232" y="105" font-size="14" fill="#4a3a2e" font-weight="500" text-anchor="end">Llama 3.2 3B, 3 steps</text>
+<path d="M517.5 100H720.5" stroke="#3a6ea8" stroke-width="5" stroke-linecap="round"/>
+<circle cx="626.3" cy="100" r="8" fill="#3a6ea8" stroke="#3a6ea8" stroke-width="3"/>
+<text x="734.5250000000001" y="105" font-size="14" fill="#4a3a2e" font-weight="700" text-anchor="start">0.719</text>
+<text x="232" y="135" font-size="14" fill="#4a3a2e" font-weight="500" text-anchor="end">Llama 3.2 3B, 5 steps</text>
+<path d="M502.3 130H728.5" stroke="#3a6ea8" stroke-width="5" stroke-linecap="round"/>
+<circle cx="633.5" cy="130" r="8" fill="#3a6ea8" stroke="#3a6ea8" stroke-width="3"/>
+<text x="742.4999999999999" y="135" font-size="14" fill="#4a3a2e" font-weight="700" text-anchor="start">0.729</text>
+<text x="232" y="165" font-size="14" fill="#4a3a2e" font-weight="500" text-anchor="end">Qwen 2.5 3B, 3 steps</text>
+<path d="M385.6 160H575.5" stroke="#66523f" stroke-width="5" stroke-linecap="round"/>
+<circle cx="476.9" cy="160" r="8" fill="#fbf5ec" stroke="#66523f" stroke-width="3"/>
+<text x="589.5250000000001" y="165" font-size="14" fill="#4a3a2e" font-weight="700" text-anchor="start">0.513</text>
+<text x="232" y="195" font-size="14" fill="#4a3a2e" font-weight="500" text-anchor="end">Qwen 2.5 3B, 5 steps</text>
+<path d="M518.2 190H677.0" stroke="#bd6428" stroke-width="5" stroke-linecap="round"/>
+<circle cx="595.8" cy="190" r="8" fill="#bd6428" stroke="#bd6428" stroke-width="3"/>
+<text x="691.025" y="195" font-size="14" fill="#4a3a2e" font-weight="700" text-anchor="start">0.677</text>
+<text x="232" y="225" font-size="14" fill="#4a3a2e" font-weight="500" text-anchor="end">Qwen 2.5 7B, 3 steps</text>
+<path d="M321.0 220H471.8" stroke="#66523f" stroke-width="5" stroke-linecap="round"/>
+<circle cx="392.8" cy="220" r="8" fill="#fbf5ec" stroke="#66523f" stroke-width="3"/>
+<text x="485.84999999999997" y="225" font-size="14" fill="#4a3a2e" font-weight="700" text-anchor="start">0.397</text>
+<text x="232" y="255" font-size="14" fill="#4a3a2e" font-weight="500" text-anchor="end">Qwen 2.5 7B, 5 steps</text>
+<path d="M413.1 250H556.7" stroke="#66523f" stroke-width="5" stroke-linecap="round"/>
+<circle cx="484.2" cy="250" r="8" fill="#fbf5ec" stroke="#66523f" stroke-width="3"/>
+<text x="570.675" y="255" font-size="14" fill="#4a3a2e" font-weight="700" text-anchor="start">0.523</text>
+<text x="467.5" y="302" font-size="13" fill="#4a3a2e" font-weight="700" text-anchor="middle">coin toss</text>
+<text x="32" y="328" font-size="13" fill="#66523f" font-weight="500" text-anchor="start">Filled dot: beats a coin. Hollow dot: cannot be told from one.</text>
 </svg>

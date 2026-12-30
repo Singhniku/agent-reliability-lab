@@ -205,16 +205,33 @@ function start() {
     if (first) location.hash = first.getAttribute('href');
   });
 
+  /* Light, dark or follow the device. The choice is stored where the portfolio keeps its own. */
   const themeButtons = [...document.querySelectorAll('[data-theme-set]')];
-  const theme = (name) => {
-    document.documentElement.dataset.theme = name;
-    for (const b of themeButtons) b.setAttribute('aria-pressed', String(b.dataset.themeSet === name));
-    store.set('theme', name);
+  const device = window.matchMedia('(prefers-color-scheme: dark)');
+  let picked = null;
+  const saved = () => {
+    if (picked) return picked;
+    try { return JSON.parse(localStorage.getItem('nikita-theme') || '{}'); } catch { return {}; }
+  };
+  const shade = () => {
+    const t = saved();
+    const mode = t.mode || 'auto';
+    const custom = t.base === 'dark' ? 'dark' : 'light';
+    const dark = mode === 'dark' || (mode === 'custom' && custom === 'dark') || (mode === 'auto' && device.matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    for (const b of themeButtons) b.setAttribute('aria-pressed', String(b.dataset.themeSet === (mode === 'custom' ? custom : mode)));
     document.dispatchEvent(new Event('themechange'));
   };
-  for (const b of themeButtons) b.addEventListener('click', () => theme(b.dataset.themeSet));
-  theme(store.get('theme') || 'dark');
-  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => document.dispatchEvent(new Event('themechange')));
+  for (const b of themeButtons) {
+    b.addEventListener('click', () => {
+      picked = { ...saved(), mode: b.dataset.themeSet };
+      try { localStorage.setItem('nikita-theme', JSON.stringify(picked)); } catch { /* storage is off */ }
+      shade();
+    });
+  }
+  device.addEventListener('change', shade);
+  window.addEventListener('storage', () => { picked = null; shade(); });
+  shade();
 
   const show = () => {
     const wanted = location.hash.slice(1);

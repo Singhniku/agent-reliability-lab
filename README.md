@@ -183,7 +183,7 @@ when the failure is at the end. That is the result.
 
 ## Three real models
 
-![All 93 jobs for each model. Most squares are dark, meaning never done right](docs/img/jobs.svg)
+![All 93 jobs for each model. Most squares are pale, meaning never done right](docs/img/jobs.svg)
 
 The same suite, run by three small open-weight models through Ollama on the same
 laptop, 26–30 December 2026: 93 tasks × 5 trials = 465 runs each, temperature

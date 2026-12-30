@@ -43,7 +43,7 @@ W.hero = (root, page) => {
     return node;
   };
   const put = ([x, y], child, bob) => s('g', { transform: `translate(${x} ${y})` }, bob ? s('g', { class: 'bob' }, child) : child);
-  const ring = (x, y) => [s('ellipse', { class: 'ring', cx: x, cy: y, rx: 58, ry: 13 }), s('ellipse', { cx: x, cy: y, rx: 40, ry: 8, fill: 'var(--accent)', opacity: 0.16 })];
+  const ring = (x, y) => [s('ellipse', { cx: x, cy: y, rx: 48, ry: 9, fill: 'var(--c-line)', opacity: 0.28 })];
 
   const cabinet = () => {
     drawers = [0, 1, 2].map((i) => s('rect', { class: 'drawer', x: -32, y: -38 + i * 31, width: 64, height: 26, rx: 6 }));
@@ -56,9 +56,6 @@ W.hero = (root, page) => {
     const L = narrow() ? TALL : WIDE;
     const [W_, H_] = L.view;
     const random = seeded(5);
-    const floor = [];
-    for (let i = -8; i <= 8; i += 1) floor.push(s('line', { x1: W_ / 2 + i * 34, y1: L.floor, x2: W_ / 2 + i * 150, y2: H_ }));
-    for (const step of [0, 12, 30, 56, 92]) floor.push(s('line', { x1: 0, y1: L.floor + step, x2: W_, y2: L.floor + step }));
 
     cast = { caller: caller(), robot: robot('idle'), owl: owl('idle') };
     says = Object.fromEntries(Object.entries(L.say).map(([k, v]) => [k, bubble(...v)]));
@@ -79,11 +76,8 @@ W.hero = (root, page) => {
 
     const names = [[L.caller, 'Caller'], [L.robot, 'AI agent'], [L.cabinet, 'Company records'], [L.owl, 'Marker']];
     const svg = s('svg', { class: 'hero-svg', viewBox: `0 0 ${W_} ${H_}`, role: 'group', 'aria-label': 'A caller talks to a robot agent, which looks things up. An owl marks the call and one lamp lights for each try.' },
-      s('defs', null, s('linearGradient', { id: 'sky', x1: 0, y1: 0, x2: 0, y2: 1 },
-        s('stop', { offset: 0, style: 'stop-color:var(--sky-1)' }), s('stop', { offset: 1, style: 'stop-color:var(--sky-2)' }))),
-      s('rect', { width: W_, height: H_, rx: 22, fill: 'url(#sky)' }),
-      s('g', null, Array.from({ length: 46 }, () => s('circle', { class: 'star', cx: random() * W_, cy: random() * L.floor * 0.9, r: 0.6 + random() * 1.6, style: `animation-delay:${random() * 4}s` }))),
-      s('g', { class: 'floor' }, floor),
+      s('rect', { width: W_, height: H_, rx: 16, fill: 'var(--sky)' }),
+      s('rect', { x: 16, y: L.floor + 20, width: W_ - 32, height: H_ - L.floor - 36, rx: 16, fill: 'var(--floor)', opacity: 0.6 }),
       s('path', { d: L.string, fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': 2.5 }),
       link(s('g', null, bulbs), '#passk', 'Five lamps, one per try. Open the reliability score.'),
       names.map(([[x], ], i) => ring(x, narrow() ? [316, 478, 634, 645][i] : 330)),
@@ -290,7 +284,6 @@ W.series = (root) => {
       lit += 1;
       power(true, k);
       bulb.setAttribute('fill', 'var(--pass)');
-      bulb.style.filter = 'drop-shadow(0 0 14px var(--pass))';
     } else {
       bulb.setAttribute('fill', 'var(--fail)');
     }

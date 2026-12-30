@@ -14,6 +14,9 @@ the package.
   be spun, and a guided tour walks the pages. Dark and light looks. One file,
   no server, built by `make docs`. Every number comes from the run stores
   through `make docs-data`.
+- **The portfolio's calm colours**, light by default with an evening version,
+  replacing the dark blue look. The switch shares the portfolio's saved choice
+  (2026-12-31).
 - **One font (Cabin)**, the portfolio's corners, one spacing value and a plain-language
   pass over the page text, then a second one that removed repeated
   instructions (2026-12-31).
