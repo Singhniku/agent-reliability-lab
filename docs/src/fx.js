@@ -19,7 +19,7 @@ const HINTS = {
   export: 'Press a box to see its fields.',
   testing: 'Open the table to see the same numbers.',
   limits: 'Each card ends with what could be done next.',
-  diary: 'The whole story, in order.',
+  diary: 'Read the entries in order.',
   glossary: 'Type a word to find it.',
 };
 

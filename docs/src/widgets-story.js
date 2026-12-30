@@ -104,7 +104,7 @@ W.hero = (root, page) => {
   const again = h('button', { class: 'btn', type: 'button' }, 'Run it again');
   const other = h('button', { class: 'btn quiet', type: 'button' }, 'Try another job');
   root.append(h('div', { class: 'board hero-board' }, title, holder, status, h('div', { class: 'row' }, again, other),
-    h('p', { class: 'muted' }, 'The job and the five results are real. What the characters say is a cartoon. Press any of them to dig in.')));
+    h('p', { class: 'muted' }, 'The job and the five results are real. The characters’ lines are made up. Press a character to learn more.')));
 
   const travel = (d, ms, backwards, token) => new Promise((done) => {
     if (STILL) return done();
@@ -178,7 +178,7 @@ W.hero = (root, page) => {
     setRobot(cast.robot, right >= 4 ? 'happy' : 'sad');
     says.robot.say('');
     says.owl.say(`Right ${right} of 5.`);
-    status.textContent = `Right ${right} times out of 5. A single test could easily have shown you only the good side.`;
+    status.textContent = `Right ${right} times out of 5. One test alone would not have told you that.`;
   };
   again.addEventListener('click', play);
   other.addEventListener('click', () => { at = (at + 7) % mixed.length; play(); });
@@ -297,7 +297,7 @@ W.series = (root) => {
     report();
   };
   const report = () => {
-    tally.textContent = goes ? `The lamp lit on ${num(lit)} of ${num(goes)} goes (${pct(lit / goes)}).` : 'No goes yet.';
+    tally.textContent = goes ? `The lamp lit in ${num(lit)} of ${num(goes)} rounds (${pct(lit / goes)}).` : 'No rounds yet.';
   };
   const update = () => {
     token += 1;
@@ -329,10 +329,10 @@ W.series = (root) => {
           lit += Array.from({ length: k }, () => Math.random() < p).every(Boolean) ? 1 : 0;
         }
         report();
-      } }, 'Add 500 quick goes')),
+      } }, 'Add 500 quick rounds')),
     tally,
     h('h3', null, 'Chance the lamp lights'), chance, sentence, bars,
-    h('p', { class: 'muted' }, 'A simple picture: it assumes every try is separate and equally likely to work. The lab measures the real thing job by job.')));
+    h('p', { class: 'muted' }, 'This picture assumes every try is separate and equally likely to work. The lab measures each job for real.')));
   update();
   document.addEventListener('layoutchange', update);
 };
@@ -362,12 +362,12 @@ const icon = (name) => s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' },
 W.pipeline = (root) => {
   const parts = {
     db: ['Company records', 'invented data', 'A small database of 40 customers with their accounts, bills and meter readings. It is rebuilt from a fixed seed before every call, so each try starts from the same world.', ['domain/seed.py', 'domain/db.py']],
-    tools: ['12 tools and a hand-off', 'the only way in', 'Five tools look, seven change things, and one passes the call to a person. Some calls fail on purpose, as real systems do.', ['domain/tools.py']],
+    tools: ['12 tools and a hand-off', 'the only way in', 'Five tools look, seven change things, and one passes the call to a person. Some calls fail on purpose, as real systems sometimes do.', ['domain/tools.py']],
     rules: ['8 rules', 'what must not happen', 'The agent reads the rules as text. The tools do not enforce them. A checker for each rule reads the finished call.', ['domain/policy.md', 'domain/policy_rules.py']],
     caller: ['Scripted caller', 'answers questions', 'A simple program plays the customer. It gives a fact only when asked, says yes when an amount is read back, and hangs up after 12 replies.', ['harness/user_sim.py']],
-    agent: ['The agent', 'the thing measured', 'An open-weight model running on the laptop through Ollama, or a scripted stand-in. At each turn it either speaks, calls one tool, or ends the call.', ['agents/llm.py', 'agents/stub.py']],
-    runner: ['The runner', 'keeps order', 'Gives the agent its turns, stops at the turn limit or spending limit, retries a flaky model, and resumes after a crash without counting anything twice.', ['harness/runner.py']],
-    store: ['Run store', 'every step saved', 'A SQLite file. Each finished call is saved in one go, so killing the program loses at most the call in progress.', ['harness/store.py']],
+    agent: ['The agent', 'what gets measured', 'An open-weight model running on the laptop through Ollama, or a scripted stand-in. At each turn it either speaks, calls one tool, or ends the call.', ['agents/llm.py', 'agents/stub.py']],
+    runner: ['The runner', 'runs each call', 'Gives the agent its turns, stops at the turn limit or spending limit, retries a flaky model, and resumes after a crash without counting anything twice.', ['harness/runner.py']],
+    store: ['Run store', 'every step saved', 'A SQLite file. Each finished call is saved in one step, so if the program stops, at most the call in progress is lost.', ['harness/store.py']],
     grader: ['The marker', 'right or wrong', 'Compares the records before and after, checks what the caller was told, and checks the rules.', ['harness/grade.py']],
     labels: ['Failure labels', 'what went wrong', 'Reads a failed call and attaches one or more of 11 labels. It also reports how many it could not label.', ['taxonomy/classify.py']],
     passk: ['Reliability score', 'pass^k with a range', 'How often k tries of a job all succeed, with a 95% range from redrawing the jobs.', ['metrics/passk.py', 'metrics/bootstrap.py']],

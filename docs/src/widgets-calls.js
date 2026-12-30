@@ -106,7 +106,7 @@ function globe(getModel, getChosen, onPick) {
     g.globalAlpha = 1;
     if (labels) {
       let done = 0;
-      g.font = `600 13px ${tone['--f-body']}`;
+      g.font = `600 14px ${tone['--f-body']}`;
       g.textAlign = 'left';
       for (const [key, [name]] of Object.entries(CATEGORY)) {
         const count = D.tasks.filter((t) => t.category === key).length;
@@ -205,7 +205,7 @@ W.taskgrid = (root, page) => {
       : [h('li', null, t.must_escalate ? 'Nothing in the records. A person takes over.' : 'Nothing in the records changes.')];
     swap(detail, 
       h('h3', null, t.title),
-      h('p', { class: 'muted' }, `${CATEGORY[t.category][0]}. Marked ${t.difficulty}. Rules in play: ${t.rules.join(', ') || 'none'}.`),
+      h('p', { class: 'muted' }, `${CATEGORY[t.category][0]}. Marked ${t.difficulty}. Rules that apply: ${t.rules.join(', ') || 'none'}.`),
       h('p', { class: 'bubble' }, t.goal),
       h('p', null, h('b', null, 'What should happen')), h('ul', null, expected),
       t.required.length ? h('p', null, h('b', null, 'What the caller must be told: '), t.required.map((r) => h('code', null, r)).flatMap((c) => [c, ' '])) : null,
@@ -566,7 +566,7 @@ W.bootstrap = (root, page) => {
     if (samples.length < 100) verdict.textContent = 'Redraw a few hundred times to see the range.';
     else if (mode === 'one') verdict.textContent = `95% range: ${low.toFixed(3)} to ${high.toFixed(3)}.`;
     else verdict.textContent = low > 0 || high < 0
-      ? `The range misses zero, so these two can be told apart.`
+      ? `The range does not include zero, so these two can be told apart.`
       : `The range includes zero, so these two cannot be told apart.`;
   };
   const reset = () => {

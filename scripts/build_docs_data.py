@@ -51,7 +51,7 @@ TEXT_LIMIT = 420
 # seeded database. Keyed by task, agent and trial number.
 TRACE_NOTES = {
     ("plan-create-ACC-5003", "ollama-qwen2.5-7b", 5): (
-        "A blind spot of the marker. The agent told the caller the balance was $125, "
+        "The marker has a blind spot here. The agent told the caller the balance was $125, "
         "but the account held $231.90. The marker only looks for the monthly figure, "
         "77.30, so the call still passed."
     ),

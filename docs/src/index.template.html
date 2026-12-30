@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Interactive documentation for the Agent Reliability Lab, a project that measures whether an AI agent gets the same job right every time. Animated diagrams, real replayed calls, and charts you can operate.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Exo+2:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 {{CSS}}
 </style>
@@ -50,27 +50,27 @@
 
 <!-- ================================================================ start -->
 <section class="page" id="overview" data-group="Start here" data-title="Overview" data-keys="home summary what is this agent reliability">
-  <h1 class="hero">Will an AI agent get it right <em>every</em> time?</h1>
-  <p class="lead">This lab gives an AI agent the same customer phone call five times over and watches what happens. Then it asks how the failures happen, and whether trouble can be spotted early enough to pass the call to a person.</p>
+  <h1 class="hero">Will an AI agent get it right every time?</h1>
+  <p class="lead">This lab gives an AI agent the same customer phone call five times and records what happens. It then looks at how the calls fail, and whether trouble shows early enough to pass a call to a person.</p>
   <p class="tourrow" data-tour></p>
   <div data-w="hero"></div>
   <div data-w="stats"></div>
-  <h2>Where do you want to go?</h2>
+  <h2>Where to start</h2>
   <div class="doors">
-    <a class="door" href="#idea"><span data-art="idea"></span><b>Understand the idea</b><span>Why one good answer proves very little. Two minutes, with switches you can flip.</span></a>
-    <a class="door" href="#replay"><span data-art="replay"></span><b>Watch a real call</b><span>Step through what a model actually said and did, and see how it was marked.</span></a>
-    <a class="door" href="#results"><span data-art="results"></span><b>See what was found</b><span>Three free models, 1,395 calls, and no job done right five times out of five.</span></a>
+    <a class="door" href="#idea"><span data-art="idea"></span><b>Understand the idea</b><span>See why one good answer proves very little, using switches you can flip.</span></a>
+    <a class="door" href="#replay"><span data-art="replay"></span><b>Watch a real call</b><span>Step through what a model said and did, and how it was marked.</span></a>
+    <a class="door" href="#results"><span data-art="results"></span><b>See what was found</b><span>Three free models made 1,395 calls. None got any job right all five times.</span></a>
   </div>
-  <p class="note">Everything here is made up on purpose: the company, its customers and their bills. No real person or business is involved.</p>
+  <p class="note">The company, its customers and their bills are all made up. No real person or business is involved.</p>
 </section>
 
 <section class="page" id="idea" data-group="Start here" data-title="The idea" data-keys="why problem goal reliability series circuit probability">
-  <h1>One success is not reliability</h1>
+  <h1>Why one success is not enough</h1>
   <p class="lead">Think of switches wired one after another. The lamp lights only if every switch holds. Asking an agent to do a job several times in a row works the same way.</p>
   <div data-w="series"></div>
   <h2>The three questions this lab answers</h2>
   <ol class="questions">
-    <li><span data-art="q1"></span><div><b>How often does the agent get a job right every time it tries?</b><p>Not once. Five times in a row. See the <a href="#passk">reliability score</a>.</p></div></li>
+    <li><span data-art="q1"></span><div><b>How often does the agent get a job right every time it tries?</b><p>Here that means five tries in a row. See the <a href="#passk">reliability score</a>.</p></div></li>
     <li><span data-art="q2"></span><div><b>When it fails, what exactly goes wrong?</b><p>Every failed call gets one or more plain labels. See <a href="#failures">how calls fail</a>.</p></div></li>
     <li><span data-art="q3"></span><div><b>Can trouble be spotted early enough to hand the call to a person?</b><p>A small model watches only the first few steps. See <a href="#gate">handing to a person</a>.</p></div></li>
   </ol>
@@ -79,16 +79,16 @@
 <!-- ================================================================ experiment -->
 <section class="page" id="pipeline" data-group="The experiment" data-title="How it works" data-keys="architecture diagram pipeline flow components runner grader store">
   <h1>How it works</h1>
-  <p class="lead">A call runs from a scripted caller, through the agent and its tools, into a marked record. Press any box to see what it does.</p>
+  <p class="lead">A scripted caller talks to the agent, the agent uses its tools, and the finished call is saved and marked. Press any box to see what it does.</p>
   <div data-w="pipeline"></div>
 </section>
 
 <section class="page" id="company" data-group="The experiment" data-title="The pretend company" data-keys="domain acme utilities tools policy rules database energy">
   <h1>The pretend company</h1>
-  <p class="lead">Acme Utilities sells electricity. It has customers, bills, meters and engineers, all invented. The agent can only see and change that world through tools.</p>
+  <p class="lead">Acme Utilities sells electricity. It has customers, bills, meters and engineers, all made up. The agent can see and change that world only through tools.</p>
   <div data-w="database"></div>
   <h2>What the agent can do</h2>
-  <p>Five tools only look. Seven change something, so a mistake there costs a customer. One hands the call to a person. Bars show how often each model used a tool, with failed uses hatched.</p>
+  <p>Five tools only look. Seven change something, so a mistake with one of them affects a customer. One hands the call to a person. Bars show how often each model used a tool, with failed uses hatched.</p>
   <div data-w="tools"></div>
   <h2>The rules the agent must keep</h2>
   <p>The tools do not stop the agent from breaking a rule. Following the rules is the agent's job, and every break is recorded. Press a rule to see how often each model broke it.</p>
@@ -102,10 +102,10 @@
 
 <section class="page" id="tasks" data-group="The experiment" data-title="The 93 jobs" data-keys="tasks suite heatmap categories difficulty">
   <h1>The 93 jobs</h1>
-  <p class="lead">Every job a caller can ask for, as a dot on a globe and as a square below it. The greener and brighter, the more of its five tries the model got right. Press one to open it.</p>
+  <p class="lead">The globe has a dot for each job a caller can ask for, and the grid below has a square for each. Greener and brighter means the model got more of the five tries right. Press one to open it.</p>
   <div data-w="taskgrid"></div>
   <details class="hood"><summary>How the jobs were made and checked</summary>
-    <p>The jobs are generated from the seeded data in <code>src/arlab/tasks/suite.py</code>. A test requires that a perfect answer-key agent can solve all 93, so no job is impossible. That test found five real bugs the first time it ran.</p>
+    <p>The jobs are generated from the seeded data in <code>src/arlab/tasks/suite.py</code>. A test requires that a perfect answer-key agent can solve all 93, so no job is impossible. That test found five bugs the first time it ran.</p>
   </details>
 </section>
 
@@ -117,11 +117,11 @@
 
 <section class="page" id="grading" data-group="The experiment" data-title="Marking a call" data-keys="grading reward database communication policy success">
   <h1>How a call is marked</h1>
-  <p class="lead">Each call is checked on three lamps. A call counts as right only if the first two are lit. The third is reported beside them.</p>
+  <p class="lead">Each call gets three checks, shown as lamps. It counts as right only if the first two are lit. The third is reported beside them.</p>
   <div data-w="grading"></div>
   <details class="hood"><summary>The exact rule, and its limit</summary>
     <p>This follows <a href="https://arxiv.org/abs/2406.12045">tau-bench</a>: reward = database &times; what was said. The <code>--strict</code> option also multiplies in the rules.</p>
-    <p>"What was said" is checked by looking for the exact words. A model that says "one hundred and twenty-eight dollars fifty" in place of "128.50" is marked wrong. A language-model judge would be fairer, and would cost money.</p>
+    <p>"What was said" is checked by looking for the exact words. A model that says "one hundred and twenty-eight dollars fifty" in place of "128.50" is marked wrong. A language-model judge would be fairer but would cost money.</p>
     <p>Code: <code>src/arlab/harness/grade.py</code>.</p>
   </details>
 </section>
@@ -140,7 +140,7 @@
   <h1>How sure are we?</h1>
   <p class="lead">With only 93 jobs, luck matters. So the lab redraws the set of jobs thousands of times and sees how far the score moves. Press the button and watch the range appear.</p>
   <div data-w="bootstrap"></div>
-  <p class="note">The rule this project never breaks: if the range of a difference includes zero, the two are reported as not told apart, whatever the single number says.</p>
+  <p class="note">If the range of a difference includes zero, the two are reported as not told apart, whatever the single number says.</p>
   <details class="hood"><summary>Why whole jobs are redrawn</summary>
     <p>Five tries of one job are related to each other. Treating 465 calls as 465 separate facts would make the range far too narrow. The lab redraws whole jobs, 10,000 times, in <code>src/arlab/metrics/</code>.</p>
   </details>
@@ -149,14 +149,14 @@
 <!-- ================================================================ found -->
 <section class="page" id="results" data-group="What was found" data-title="Scoreboard" data-keys="results models llama qwen scores comparison chart">
   <h1>Scoreboard</h1>
-  <p class="lead">Three small free models, each on the same 93 jobs, five tries each, at most 12 turns a call. Run on one laptop, 26 to 30 December 2026.</p>
+  <p class="lead">Three small free models each tried the same 93 jobs five times, with at most 12 turns a call. They ran on one laptop from 26 to 30 December 2026.</p>
   <div data-w="scoreboard"></div>
   <h2>By kind of job</h2>
   <div data-w="bycategory"></div>
   <h2>Which differences are real?</h2>
   <p>Each line is the gap between two models on the same jobs. A range that crosses the middle line means the two cannot be told apart.</p>
   <div data-w="forest"></div>
-  <details class="hood"><summary>Read these with care</summary>
+  <details class="hood"><summary>Cautions</summary>
     <ul><li>The turn limit is tight. The 3B Qwen hit it in 82% of its calls, so its score partly measures the limit.</li>
     <li>The scripted caller is sometimes unhelpful, and a stronger model would get past that more often.</li>
     <li>These are three small models at one setting. They say nothing about larger ones.</li></ul>
@@ -165,7 +165,7 @@
 
 <section class="page" id="failures" data-group="What was found" data-title="How calls fail" data-keys="failure taxonomy labels errors loop hallucination">
   <h1>How calls fail</h1>
-  <p class="lead">Every failed call is read by a checker that attaches labels. One call can carry several. No failed call was left without a label.</p>
+  <p class="lead">A checker reads every failed call and labels it. A call can have several labels, and no failed call was left without one.</p>
   <div data-w="failures"></div>
 </section>
 
@@ -173,15 +173,15 @@
   <h1>Handing a call to a person</h1>
   <p class="lead">A small statistical model looks at the first few steps of a call and gives it a risk score. Above a limit you choose, a person takes over.</p>
   <div data-w="clues"></div>
-  <h2>Is the risk score any better than a coin?</h2>
-  <p>Pick one failed call and one good call. A useful score ranks the failed one as riskier. Play the game many times and the share of wins is the score, called AUC. A coin wins half.</p>
+  <h2>Is the risk score better than a coin toss?</h2>
+  <p>Pick one failed call and one good call. A useful score ranks the failed one as riskier. Play many rounds, and the share of wins is called AUC. A coin toss wins half.</p>
   <div data-w="guess"></div>
   <h2>Choose how many to hand over</h2>
-  <p>Each dot is one real call, lined up from least to most risky. Drag to hand more or fewer to a person. A useful score pushes the failed calls to the right and the good ones to the left.</p>
+  <p>Each dot is one real call, in order from least to most risky. Drag to hand more or fewer to a person. A useful score pushes the failed calls to the right and the good ones to the left.</p>
   <div data-w="threshold"></div>
   <h2>All twelve scores with their ranges</h2>
   <div data-w="aucs"></div>
-  <p class="note">The verdict: from the steps alone the score beats a coin in three of six cases, and never for Qwen 7B. It is not yet useful as a handover rule, because most calls fail, so catching most failures means handing over most calls. Telling it the kind of job raises the score, but that only says which jobs are hard.</p>
+  <p class="note">From the steps alone, the score beats a coin toss in three of six cases, and never for Qwen 7B. It is not yet useful for deciding when to hand over: most calls fail, so catching most failures means handing over most calls. Telling it the kind of job raises the score, but that only shows which jobs are hard.</p>
 </section>
 
 <!-- ================================================================ build -->
@@ -196,7 +196,7 @@
 ollama pull qwen2.5:3b
 ollama pull qwen2.5:7b
 STEP_CAP=12 ./scripts/local_sweep.sh</pre></div>
-  <p>A stopped run picks up where it left off. Start the same command again and finished calls are skipped.</p>
+  <p>If a run stops, start the same command again. It skips the calls already finished.</p>
   <h2>Rebuild these pages</h2>
   <div class="code" data-copy><pre>make docs</pre></div>
 </section>
@@ -211,27 +211,27 @@ STEP_CAP=12 ./scripts/local_sweep.sh</pre></div>
 
 <section class="page" id="export" data-group="Build and run" data-title="The data file" data-keys="schema json export api fields format console">
   <h1>The data file</h1>
-  <p class="lead">Every sweep can be saved as one JSON file that a web page reads. Press a box to see its fields.</p>
+  <p class="lead">Each sweep can be saved as one JSON file for a web page to read. Press a box to see its fields.</p>
   <div data-w="schema"></div>
   <div class="code" data-copy><pre>make export        # exports/latest.json
 python -m arlab --db runs/local.sqlite3 export --out exports/local-models.json</pre></div>
-  <p>The full description is in <a href="https://github.com/Singhniku/agent-reliability-lab/blob/main/SCHEMA.md">SCHEMA.md</a>. The file carries a version number, and a flag saying whether its numbers are real runs or a made-up sample.</p>
+  <p><a href="https://github.com/Singhniku/agent-reliability-lab/blob/main/SCHEMA.md">SCHEMA.md</a> describes it in full. The file has a version number, and a flag that says whether its numbers come from real runs or a made-up sample.</p>
 </section>
 
-<section class="page" id="testing" data-group="Build and run" data-title="Testing the tester" data-keys="tests quality pytest ruff stub scripted oracle">
-  <h1>Testing the tester</h1>
-  <p class="lead">A measuring tool has to be checked before it measures anything. It is tested in two ways.</p>
+<section class="page" id="testing" data-group="Build and run" data-title="Testing the lab" data-keys="tests quality pytest ruff stub scripted oracle">
+  <h1>Testing the lab</h1>
+  <p class="lead">The lab was tested in two ways before it measured any model.</p>
   <h2>Automatic tests</h2>
   <div data-w="tests"></div>
   <h2>Scripted agents with known flaws</h2>
-  <p>Before any real model, the lab ran three scripted agents that follow the answer key and make mistakes at set rates. The careful one scores 0.903 on a single try and 0.624 over five. These numbers check the lab, and say nothing about any real agent.</p>
+  <p>Before any real model, the lab ran three scripted agents that follow the answer key and make mistakes at set rates. The careful one scores 0.903 on a single try and 0.624 over five. These numbers test the lab and say nothing about real agents.</p>
   <div data-w="scripted"></div>
 </section>
 
 <!-- ================================================================ reference -->
 <section class="page" id="limits" data-group="Reference" data-title="Limits and next steps" data-keys="limitations caveats roadmap future cost price">
   <h1>Limits and next steps</h1>
-  <p class="lead">What the numbers can and cannot tell you.</p>
+  <p class="lead">What these numbers can and cannot show.</p>
   <div data-w="limits"></div>
   <h2>What a paid model would cost</h2>
   <p>Nothing has been spent so far. These are estimates for one full sweep of 465 calls at list prices read on 26 December 2026. Real use would likely cost more.</p>
@@ -240,20 +240,20 @@ python -m arlab --db runs/local.sqlite3 export --out exports/local-models.json</
 
 <section class="page" id="diary" data-group="Reference" data-title="Build diary" data-keys="changelog history timeline dates versions">
   <h1>Build diary</h1>
-  <p class="lead">What was built, what broke, and when.</p>
+  <p class="lead">What happened, by date.</p>
   <ol class="timeline">
-    <li><time>26 Dec 2026</time><b>The lab is built</b><p>The pretend company, 93 jobs, a resumable runner, the reliability score, failure labels, the handover model and the data file, all tested with scripted agents.</p></li>
+    <li><time>26 Dec 2026</time><b>The lab is built</b><p>The pretend company, 93 jobs, a resumable runner, the reliability score, failure labels, the hand-over model and the data file, all tested with scripted agents.</p></li>
     <li><time>26 Dec 2026</time><b>First real model starts</b><p>Qwen 2.5 7B begins its 465 calls through Ollama, at no cost.</p></li>
-    <li><time>27 Dec 2026</time><b>A labelling mistake is fixed</b><p>The data file had called a real model's calls scripted. The label now comes from the agent that made them.</p></li>
+    <li><time>27 Dec 2026</time><b>A labelling mistake is fixed</b><p>The data file had labelled a real model's calls as scripted. The label now comes from the agent that made them.</p></li>
     <li><time>28 Dec 2026</time><b>First real result</b><p>Qwen 2.5 7B finishes: right on 54 of 465 calls, and on no job five times out of five.</p></li>
     <li><time>30 Dec 2026</time><b>A crash in the marking is fixed</b><p>A model sent an empty payment amount. The marking crashed, and the call was left out. It now counts as a failed confirmation.</p></li>
-    <li><time>30 Dec 2026</time><b>All three models finish</b><p>1,395 calls in total. Ranges are added to the handover scores, so "better than a coin" is only said when the whole range is.</p></li>
+    <li><time>30 Dec 2026</time><b>All three models finish</b><p>1,395 calls in total. Ranges are added to the hand-over scores, so a score is called better than a coin toss only when its whole range is above 0.5.</p></li>
   </ol>
 </section>
 
 <section class="page" id="glossary" data-group="Reference" data-title="Glossary" data-keys="terms definitions words meaning jargon">
   <h1>Glossary</h1>
-  <p class="lead">Every unusual word on these pages, in plain language.</p>
+  <p class="lead">The unusual words on these pages, explained.</p>
   <div data-w="glossary"></div>
 </section>
 

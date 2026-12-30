@@ -69,8 +69,8 @@ const reliabilityTable = (models) => h('details', { class: 'hood' }, h('summary'
 
 W.scoreboard = (root, page) => {
   const cards = h('div', { class: 'stats' }, MODELS.map((m) => h('div', { class: 'stat', style: `border-top:7px solid ${m.color}` },
-    h('b', null, `${m.right}`, h('span', { style: 'font:500 1rem var(--f-body);color:var(--ink-2)' }, ` of ${m.runs}`)),
-    h('span', null, `calls done right by ${m.name}. ${m.tasks_once} of ${m.tasks} jobs at least once.`))));
+    h('b', null, `${m.right}`, h('span', { style: 'font:400 var(--t-text) var(--f-body);color:var(--ink-2)' }, ` of ${m.runs}`)),
+    h('span', null, `calls right for ${m.name}, which got ${m.tasks_once} of ${m.tasks} jobs right at least once.`))));
   const chart = h('div', { class: 'scroll' });
   root.append(cards, h('div', { class: 'board' },
     h('h3', null, 'The reliability score falls fast'),
@@ -83,7 +83,7 @@ W.scoreboard = (root, page) => {
 
 W.bycategory = (root) => {
   const fills = [];
-  const board = h('div', { class: 'board' }, modelLegend(), Object.entries(CATEGORY).map(([key, [name]]) => h('div', { style: 'margin-bottom:.8rem' },
+  const board = h('div', { class: 'board' }, modelLegend(), Object.entries(CATEGORY).map(([key, [name]]) => h('div', { style: 'margin-bottom:var(--space)' },
     h('h3', null, name),
     MODELS.map((m) => {
       const [right, total] = m.category[key];
@@ -164,7 +164,7 @@ W.failures = (root) => {
       const value = share(m, mode);
       return h('div', { class: 'hbar' }, h('span', { class: 'muted' }, m.name), h('span', { class: 'track' }, fill), h('span', null, value && value < 0.01 ? 'under 1%' : pct(value)));
     });
-    return h('button', { class: 'fuse', type: 'button', style: 'width:100%;margin-bottom:.5rem', onclick: () => pick(mode) }, h('span', null, FAILURE[mode][0]), bars);
+    return h('button', { class: 'fuse', type: 'button', style: 'width:100%;margin-bottom:var(--space-half)', onclick: () => pick(mode) }, h('span', null, FAILURE[mode][0]), bars);
   });
   function pick(mode) {
     rows.forEach((r, i) => r.setAttribute('aria-pressed', String(modes[i] === mode)));
@@ -286,12 +286,12 @@ W.guess = (root, page) => {
   GATE.listeners.push(reset);
   root.append(h('div', { class: 'board' }, gateControls(),
     h('div', { class: 'counters' }, cardFailed, cardGood),
-    h('div', { class: 'row', style: 'margin:.8rem 0' },
+    h('div', { class: 'row', style: 'margin:var(--space) 0' },
       h('button', { class: 'btn', type: 'button', onclick: () => play(1) }, 'Play one round'),
       h('button', { class: 'btn quiet', type: 'button', onclick: () => play(2000) }, 'Play 2,000 rounds')),
     result,
     h('div', { class: 'hbar' }, h('span', null, 'Rounds won'), h('span', { class: 'track', style: 'position:relative' }, meter, h('span', { style: 'position:absolute;left:50%;top:-4px;bottom:-4px;width:3px;background:var(--fail)' })), share),
-    h('p', { class: 'muted' }, 'The red mark is a coin: 50%.')));
+    h('p', { class: 'muted' }, 'The red mark is a coin toss, at 50%.')));
   reset();
   page.addEventListener('shown', () => { if (!rounds) play(1); });
 };
@@ -352,7 +352,7 @@ W.threshold = (root, page) => {
     g.lineTo(edge, 220);
     g.stroke();
     g.fillStyle = ink('--ink');
-    g.font = `700 12px ${ink('--f-body')}`;
+    g.font = `700 14px ${ink('--f-body')}`;
     g.textAlign = 'left';
     g.fillText(`Calls that went right (${good})`, 8, 13);
     g.fillText(`Calls that failed (${failed})`, 8, 124);
@@ -361,7 +361,7 @@ W.threshold = (root, page) => {
     g.textAlign = 'right';
     g.fillText('most risky', width - 8, 236);
     shown.textContent = pct(share);
-    cut.textContent = handed ? `That is the ${handed} riskiest calls. The least risky of them scored ${(order[first][0] / 1000).toFixed(3)}.` : 'No call is handed over.';
+    cut.textContent = handed === 1 ? 'That is the riskiest call.' : handed ? `These are the ${handed} riskiest calls. The least risky of them scored ${(order[first][0] / 1000).toFixed(3)}.` : 'No call is handed over.';
     swap(counters,
       counter('Handed to a person', `${handed} of ${points.length}`, 'calls', 'h'),
       counter('Failures caught', `${caught} of ${failed}`, `a random pick: about ${Math.round(share * failed)}`),

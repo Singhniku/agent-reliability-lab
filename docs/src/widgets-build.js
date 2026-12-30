@@ -7,7 +7,7 @@ const STEPS = [
   ['Check it', 'Style check and tests',
     ['make check'],
     'All checks passed!\n42 files already formatted\n........................................................ [100%]\n220 passed in 6.42s'],
-  ['Try it small', 'The whole pipeline, under a minute',
+  ['Small run', 'The whole process in under a minute',
     ['make eval'],
     'suite acme_utilities_v1: 93 tasks\n\nsweep    stub-careful-acme_utilities_v1-t3-2d3b2763\nexecuted 72  skipped 0  failed 0\npass^1   71/72 = 0.986\n\nsweep    stub-hasty-acme_utilities_v1-t3-727192e3\nexecuted 72  skipped 0  failed 0\npass^1   47/72 = 0.653\n\n  stub-careful beats stub-hasty on pass_hat_1 by 0.333 [+0.208, +0.458].\n\nwrote exports/smoke.json  (657 KiB, 144 runs)\n\nsmoke test passed'],
   ['Run it all', 'Three scripted agents, then the scores',
@@ -68,7 +68,7 @@ W.terminal = (root, page) => {
     setTimeout(() => { copy.textContent = 'Copy commands'; }, 1600);
   });
   root.append(h('div', { class: 'term' }, h('div', { class: 'bar' }, h('i'), h('i'), h('i'), copy), out),
-    h('p', { class: 'muted' }, 'Output shown is shortened from real runs.'));
+    h('p', { class: 'muted' }, 'The output here is shortened from real runs.'));
   TERMINAL.show = show;
   page.addEventListener('shown', () => show(current));
 };
@@ -89,7 +89,7 @@ const CODE = [
   ['src/arlab/tasks/', 'The 93 jobs.'],
   ['src/arlab/tasks/suite.py', 'Writes the jobs from the seeded data.'],
   ['src/arlab/tasks/schema.py', 'What a job is made of.'],
-  ['src/arlab/agents/', 'Whatever takes the calls.'],
+  ['src/arlab/agents/', 'The agents that take calls.'],
   ['src/arlab/agents/llm.py', 'Talks to a local model through Ollama.'],
   ['src/arlab/agents/stub.py', 'Scripted agents that make mistakes at set rates.'],
   ['src/arlab/agents/base.py', 'What every agent must be able to do.'],
@@ -98,7 +98,7 @@ const CODE = [
   ['src/arlab/harness/store.py', 'Saves every step in SQLite.'],
   ['src/arlab/harness/grade.py', 'Right or wrong, on three checks.'],
   ['src/arlab/harness/user_sim.py', 'The scripted caller.'],
-  ['src/arlab/metrics/', 'The numbers.'],
+  ['src/arlab/metrics/', 'The scores and statistics.'],
   ['src/arlab/metrics/passk.py', 'pass^k and its range.'],
   ['src/arlab/metrics/bootstrap.py', 'Compares two agents on the same jobs.'],
   ['src/arlab/metrics/report.py', 'Puts the numbers together.'],
@@ -113,7 +113,7 @@ const CODE = [
   ['src/arlab/cli.py', 'The lab command.'],
   ['src/arlab/cost.py', 'Estimates what a paid model would cost.'],
   ['src/arlab/records.py', 'The shapes of a run, a step and a mark.'],
-  ['scripts/', 'Helpers run by hand.'],
+  ['scripts/', 'Scripts you run yourself.'],
   ['scripts/local_sweep.sh', 'Runs every local model over all the jobs.'],
   ['scripts/gate_interval.py', 'Puts a range on the warning score.'],
   ['scripts/build_docs_data.py', 'Collects the numbers for these pages.'],
@@ -228,7 +228,7 @@ W.limits = (root) => {
     ['labels', 'Words are matched exactly', 'A right answer phrased differently can be marked wrong. A wrong statement can also pass, if the wanted words appear too.', 'Next: a model as judge of what was said.'],
     ['runner', 'The turn limit is tight', 'At 12 turns the 3B Qwen was cut off in 82% of calls.', 'Next: run again with a higher limit.'],
     ['agent', 'Three small models', 'One setting each, on one laptop. Larger models may behave very differently.', 'Next: add an adapter for a larger model.'],
-    ['gate', 'The warning is simple', 'A few counts from the first steps. Its ranges are, if anything, a little narrow.', 'Next: use the words the agent says as clues.'],
+    ['gate', 'The warning is simple', 'It uses a few counts from the first steps. Its ranges may be a little narrow.', 'Next: use the words the agent says as clues.'],
     ['db', 'An invented world', 'One pretend company and 93 jobs. Real customers are messier.', 'Next: more kinds of jobs.'],
   ];
   root.append(h('div', { class: 'limits' }, items.map(([shape, title, text, next]) => h('div', { class: 'limit' }, icon(shape), h('h3', null, title), h('p', null, text), h('p', { class: 'next' }, next)))));
@@ -280,6 +280,6 @@ W.glossary = (root) => {
     const q = e.target.value.toLowerCase();
     [...grid.children].forEach((c, i) => { c.hidden = !terms[i].join(' ').toLowerCase().includes(q); });
   } });
-  root.append(h('div', { class: 'search', style: 'max-width:20rem;margin-bottom:.8rem' }, box), grid);
+  root.append(h('div', { class: 'search', style: 'max-width:20rem;margin-bottom:var(--space)' }, box), grid);
 };
 
