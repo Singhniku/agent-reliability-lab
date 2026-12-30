@@ -178,7 +178,7 @@ W.hero = (root, page) => {
     setRobot(cast.robot, right >= 4 ? 'happy' : 'sad');
     says.robot.say('');
     says.owl.say(`Right ${right} of 5.`);
-    status.textContent = `Right ${right} times out of 5. One test alone would not have told you that.`;
+    status.textContent = `Right ${right} times out of 5.`;
   };
   again.addEventListener('click', play);
   other.addEventListener('click', () => { at = (at + 7) % mixed.length; play(); });
@@ -332,7 +332,7 @@ W.series = (root) => {
       } }, 'Add 500 quick rounds')),
     tally,
     h('h3', null, 'Chance the lamp lights'), chance, sentence, bars,
-    h('p', { class: 'muted' }, 'This picture assumes every try is separate and equally likely to work. The lab measures each job for real.')));
+    h('p', { class: 'muted' }, 'This picture assumes every try is separate and equally likely to work. I measure each job for real.')));
   update();
   document.addEventListener('layoutchange', update);
 };

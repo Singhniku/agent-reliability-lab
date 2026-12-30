@@ -604,7 +604,7 @@ W.bootstrap = (root, page) => {
       h('button', { class: 'btn quiet', type: 'button', onclick: once }, 'Redraw once'),
       h('button', { class: 'btn quiet', type: 'button', onclick: reset }, 'Clear')),
     chart, status, verdict,
-    h('p', { class: 'muted' }, 'This page uses 2,000 redraws of the one-try score. The lab uses 10,000, so the last digit can differ.')));
+    h('p', { class: 'muted' }, 'This page uses 2,000 redraws of the one-try score. I use 10,000 in the lab, so the last digit can differ.')));
   choosers();
   render();
   page.addEventListener('shown', () => { if (!samples.length) many(); });

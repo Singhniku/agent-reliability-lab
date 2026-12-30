@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Interactive documentation for the Agent Reliability Lab, a project that measures whether an AI agent gets the same job right every time. Animated diagrams, real replayed calls, and charts you can operate.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400..700&family=Mynerve&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 {{CSS}}
 </style>
@@ -51,7 +51,7 @@
 <!-- ================================================================ start -->
 <section class="page" id="overview" data-group="Start here" data-title="Overview" data-keys="home summary what is this agent reliability">
   <h1 class="hero">Will an AI agent get it right every time?</h1>
-  <p class="lead">This lab gives an AI agent the same customer phone call five times and records what happens. It then looks at how the calls fail, and whether trouble shows early enough to pass a call to a person.</p>
+  <p class="lead">I give an AI agent the same customer phone call five times and record what happens. Then I look at how the calls fail, and whether trouble shows early enough to pass a call to a person.</p>
   <p class="tourrow" data-tour></p>
   <div data-w="hero"></div>
   <div data-w="stats"></div>
@@ -65,10 +65,10 @@
 </section>
 
 <section class="page" id="idea" data-group="Start here" data-title="The idea" data-keys="why problem goal reliability series circuit probability">
-  <h1>Why one success is not enough</h1>
+  <h1>Why I try each job five times</h1>
   <p class="lead">Think of switches wired one after another. The lamp lights only if every switch holds. Asking an agent to do a job several times in a row works the same way.</p>
   <div data-w="series"></div>
-  <h2>The three questions this lab answers</h2>
+  <h2>The three questions I ask</h2>
   <ol class="questions">
     <li><span data-art="q1"></span><div><b>How often does the agent get a job right every time it tries?</b><p>Here that means five tries in a row. See the <a href="#passk">reliability score</a>.</p></div></li>
     <li><span data-art="q2"></span><div><b>When it fails, what exactly goes wrong?</b><p>Every failed call gets one or more plain labels. See <a href="#failures">how calls fail</a>.</p></div></li>
@@ -136,8 +136,8 @@
   <div data-w="passk-all"></div>
 </section>
 
-<section class="page" id="bootstrap" data-group="The measuring" data-title="How sure are we?" data-keys="confidence interval bootstrap uncertainty significance paired">
-  <h1>How sure are we?</h1>
+<section class="page" id="bootstrap" data-group="The measuring" data-title="How sure are the numbers?" data-keys="confidence interval bootstrap uncertainty significance paired">
+  <h1>How sure are the numbers?</h1>
   <p class="lead">With only 93 jobs, luck matters. So the lab redraws the set of jobs thousands of times and sees how far the score moves. Press the button and watch the range appear.</p>
   <div data-w="bootstrap"></div>
   <p class="note">If the range of a difference includes zero, the two are reported as not told apart, whatever the single number says.</p>
@@ -149,7 +149,7 @@
 <!-- ================================================================ found -->
 <section class="page" id="results" data-group="What was found" data-title="Scoreboard" data-keys="results models llama qwen scores comparison chart">
   <h1>Scoreboard</h1>
-  <p class="lead">Three small free models each tried the same 93 jobs five times, with at most 12 turns a call. They ran on one laptop from 26 to 30 December 2026.</p>
+  <p class="lead">Three small free models each tried the same 93 jobs five times, with at most 12 turns a call. I ran them on my laptop from 26 to 30 December 2026.</p>
   <div data-w="scoreboard"></div>
   <h2>By kind of job</h2>
   <div data-w="bycategory"></div>
@@ -191,7 +191,7 @@
   <div data-w="steps"></div>
   <div data-w="terminal"></div>
   <h2>Run it with a real model</h2>
-  <p><a href="https://ollama.com">Ollama</a> runs open-weight models on your own machine. The three used here took about 17 hours in total on a 16 GB M3 MacBook.</p>
+  <p><a href="https://ollama.com">Ollama</a> runs open-weight models on your own machine. The three I used took about 17 hours in total on my 16 GB M3 MacBook.</p>
   <div class="code" data-copy><pre>ollama pull llama3.2:3b
 ollama pull qwen2.5:3b
 ollama pull qwen2.5:7b
@@ -220,11 +220,11 @@ python -m arlab --db runs/local.sqlite3 export --out exports/local-models.json</
 
 <section class="page" id="testing" data-group="Build and run" data-title="Testing the lab" data-keys="tests quality pytest ruff stub scripted oracle">
   <h1>Testing the lab</h1>
-  <p class="lead">The lab was tested in two ways before it measured any model.</p>
+  <p class="lead">I tested the lab in two ways before it measured any model.</p>
   <h2>Automatic tests</h2>
   <div data-w="tests"></div>
   <h2>Scripted agents with known flaws</h2>
-  <p>Before any real model, the lab ran three scripted agents that follow the answer key and make mistakes at set rates. The careful one scores 0.903 on a single try and 0.624 over five. These numbers test the lab and say nothing about real agents.</p>
+  <p>Before any real model, I ran three scripted agents that follow the answer key and make mistakes at set rates. The careful one scores 0.903 on a single try and 0.624 over five. These numbers test the lab and say nothing about real agents.</p>
   <div data-w="scripted"></div>
 </section>
 
@@ -234,7 +234,7 @@ python -m arlab --db runs/local.sqlite3 export --out exports/local-models.json</
   <p class="lead">What these numbers can and cannot show.</p>
   <div data-w="limits"></div>
   <h2>What a paid model would cost</h2>
-  <p>Nothing has been spent so far. These are estimates for one full sweep of 465 calls at list prices read on 26 December 2026. Real use would likely cost more.</p>
+  <p>I have not spent anything so far. These are estimates for one full sweep of 465 calls at list prices read on 26 December 2026. Real use would likely cost more.</p>
   <div data-w="cost"></div>
 </section>
 
