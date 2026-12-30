@@ -134,7 +134,7 @@ W.hero = (root, page) => {
     const live = () => token === turn;
     const { task, model, right } = mixed[at];
     const outcomes = task.outcomes[model.id];
-    title.textContent = `A real result: ${model.name} on the job “${task.title}”, tried five times.`;
+    title.textContent = `${model.name} tried the job “${task.title}” five times.`;
     for (const b of bulbs) { b.setAttribute('class', 'bulb'); b.querySelector('.tick').setAttribute('d', ''); }
     const goal = task.goal.length > 70 ? `${task.goal.slice(0, 68)}…` : task.goal;
     says.caller.say(goal);
@@ -377,7 +377,7 @@ W.pipeline = (root) => {
   const lanes = [
     ['The pretend company', ['db', 'tools', 'rules'], ''],
     ['One phone call', ['caller', 'agent', 'runner'], 'two'],
-    ['Keep it and mark it', ['store', 'grader', 'labels'], ''],
+    ['Saving and marking', ['store', 'grader', 'labels'], ''],
     ['Measure', ['passk', 'gate', 'export'], ''],
   ];
   const buttons = {};
@@ -415,7 +415,7 @@ W.tools = (root) => {
   const kinds = { read: 'only looks', write: 'changes something', control: 'hands to a person' };
   root.append(modelLegend(), h('div', { class: 'toolgrid' }, D.tools.map((t) => h('div', { class: `tool ${t.kind}` },
     h('code', null, t.name),
-    h('p', null, `${t.what} It ${kinds[t.kind]}.`),
+    h('p', null, t.kind === 'control' ? t.what : `${t.what} It ${kinds[t.kind]}.`),
     MODELS.map((m) => {
       const [calls, errors] = m.tools[t.name] || [0, 0];
       const width = (100 * calls) / most;

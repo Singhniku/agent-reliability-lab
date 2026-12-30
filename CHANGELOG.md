@@ -14,7 +14,7 @@ the package.
   be spun, and a guided tour walks the pages. Dark and light looks. One file,
   no server, built by `make docs`. Every number comes from the run stores
   through `make docs-data`.
-- **The portfolio's fonts and corners**, one spacing value and a plain-language
+- **One font (Cabin)**, the portfolio's corners, one spacing value and a plain-language
   pass over the page text, then a second one that removed repeated
   instructions (2026-12-31).
 - **README pictures**, generated from the same numbers.

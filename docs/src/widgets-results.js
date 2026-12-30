@@ -73,8 +73,8 @@ W.scoreboard = (root, page) => {
     h('span', null, `calls right for ${m.name}, which got ${m.tasks_once} of ${m.tasks} jobs right at least once.`))));
   const chart = h('div', { class: 'scroll' });
   root.append(cards, h('div', { class: 'board' },
-    h('h3', null, 'The reliability score falls fast'),
-    h('p', { class: 'muted' }, 'Shaded bands are 95% ranges. Point at the chart for values.'),
+    h('h3', null, 'The score drops fast as more tries must be right'),
+    h('p', { class: 'muted' }, 'Shaded bands are 95% ranges.'),
     chart, reliabilityTable(MODELS)));
   const draw = () => swap(chart, reliabilityChart(MODELS, MODELS.map((m) => m.color)));
   page.addEventListener('shown', draw);
@@ -176,7 +176,7 @@ W.failures = (root) => {
       example ? h('button', { class: 'btn', type: 'button', onclick: () => { PLAYER.open = mode; location.hash = '#replay'; } }, 'Watch a real example') : null);
   }
   root.append(h('div', { class: 'board' }, modelLegend(),
-    h('p', { class: 'muted' }, 'Share of each model’s failed calls that carry the label. Press a row to read what it means.'),
+    h('p', { class: 'muted' }, 'Share of each model’s failed calls that carry the label.'),
     h('div', { class: 'stage', style: 'grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)' }, h('div', null, rows), h('div', { style: 'position:sticky;top:1rem' }, panel))));
   pick(modes[0]);
   requestAnimationFrame(() => requestAnimationFrame(() => fills.forEach(([f, w]) => { f.style.width = `${w}%`; })));
@@ -226,7 +226,7 @@ W.clues = (root, page) => {
     const data = D.gate[MODELS[0].id][withTask ? 'task3' : 'steps3'];
     const [risk, failed] = data.points[Math.floor(Math.random() * data.points.length)];
     needle.style.transform = `rotate(${(risk / 1000) * 180}deg)`;
-    said.textContent = `One real Llama call. Risk after 3 steps: ${(risk / 1000).toFixed(2)}. In the end it ${failed ? 'failed' : 'went right'}.`;
+    said.textContent = `This is one real Llama call. Risk after 3 steps: ${(risk / 1000).toFixed(2)}. In the end it ${failed ? 'failed' : 'went right'}.`;
   };
   root.append(h('div', { class: 'board' },
     chips([['steps', 'Steps only'], ['task', 'Steps and kind of job']], 'steps', (v) => { withTask = v === 'task'; fill(); sample(); }, 'Clues'),
@@ -386,12 +386,12 @@ W.aucs = (root) => {
         const v = D.gate[m.id][`${clues}${k}`];
         rows.push({
           name: `${m.name}, ${k} steps, ${text}`, value: v.auc, low: v.low, high: v.high, clear: v.low > 0.5, colour: m.color,
-          note: v.low > 0.5 ? 'Better than a coin.' : 'Cannot be told from a coin.',
+          note: v.low > 0.5 ? 'Better than a coin toss.' : 'Cannot be told from a coin toss.',
         });
       }
     }
   }
   root.append(h('div', { class: 'board' },
-    h('div', { class: 'legend' }, h('span', null, 'Solid dot: better than a coin.'), h('span', null, 'Hollow grey dot: cannot be told from a coin.')),
+    h('div', { class: 'legend' }, h('span', null, 'Solid dot: better than a coin toss.'), h('span', null, 'Hollow grey dot: cannot be told from a coin toss.')),
     redrawing(() => rangeChart(rows, { min: 0.2, max: 1, ref: 0.5, refText: 'coin', format: (v) => v.toFixed(2), label: 'Twelve AUC scores with 95% ranges' }))));
 };

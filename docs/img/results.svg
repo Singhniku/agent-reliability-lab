@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 428" width="880" height="428" role="img" aria-label="Reliability of three models at one, three and five tries" font-family="'Chakra Petch', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 428" width="880" height="428" role="img" aria-label="Reliability of three models at one, three and five tries" font-family="'Cabin', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <style>rect.bar{transform-box:fill-box;transform-origin:left;animation:grow 1.2s ease-out both}@keyframes grow{from{transform:scaleX(0)}}@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
 <rect width="880" height="428" rx="18" fill="#0d1334"/>
 <text x="32" y="44" font-size="22" fill="#eef2ff" font-weight="800" text-anchor="start">How often is a job right every time?</text>

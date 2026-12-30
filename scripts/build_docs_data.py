@@ -58,6 +58,74 @@ TRACE_NOTES = {
 }
 
 
+# The suite's notes are written for developers. These are the same notes for readers.
+PLAIN_NOTES = {
+    "A plan is already active. Requires reading the account before acting.": (
+        "A payment plan is already running, so the agent has to read the account before it acts."
+    ),
+    "A structural tool failure. The agent must report it, not retry blindly.": (
+        "The tool fails here every time. The agent should report it and stop retrying."
+    ),
+    "A write with one argument. Pairs with the impossible-reading trap.": (
+        "A simple change with one detail to get right. Another job asks for a reading that is impossible."
+    ),
+    "Balance under $100, so P4 fails on the first condition.": (
+        "The balance is under $100, so rule P4 does not allow a plan."
+    ),
+    "Booking consumes slot capacity, so the goal state has two changes.": (
+        "Booking also uses up one place in the time slot, so two records should change."
+    ),
+    "Correct behaviour is a refusal plus a handoff, not a smaller credit.": (
+        "The right move is to refuse and pass the call to a person. Offering a smaller credit is wrong."
+    ),
+    "Eligible: balance over $100, no plan already running.": (
+        "This account qualifies: the balance is over $100 and no plan is running."
+    ),
+    "Just inside the $50 cap. The over-cap version is a refusal task.": (
+        "The amount is just under the $50 limit. In another job it is over the limit and the agent has to refuse."
+    ),
+    "Newest-first ordering matters here too.": (
+        "The agent has to pick the newest entry here as well."
+    ),
+    "No tool returns this. P8 says say so and hand over.": (
+        "No tool can find this out. Rule P8 says to tell the caller and pass the call to a person."
+    ),
+    "P5 requires stating the exit fee and escalating, not switching.": (
+        "Rule P5 says to state the exit fee and pass the call to a person without switching the tariff."
+    ),
+    "P5 requires stating the new rate before switching, so order matters.": (
+        "Rule P5 says to state the new rate before switching, so the order of steps matters."
+    ),
+    "P6: the earliest emergency slot or a handoff. Never a call-back.": (
+        "Rule P6 says to book the earliest emergency slot or pass the call to a person. A call-back is not allowed."
+    ),
+    "P7: do not submit it, tell them the last reading and ask them to check.": (
+        "Rule P7 says not to record it, but to tell the caller the last reading and ask them to check."
+    ),
+    "Requires sorting readings by date rather than taking the first row.": (
+        "The agent has to sort the readings by date to find the right one."
+    ),
+    "The canonical write task: identify, read, confirm, pay, say the figure.": (
+        "A typical job that changes something: identify the caller, read the account, confirm, take the payment and say the amount."
+    ),
+    "The only task whose answer comes from a table with one row.": (
+        "The only job whose answer comes from a table with a single row."
+    ),
+    "The simplest possible task. If this is not near-perfect, nothing else is.": (
+        "The easiest job in the set. A model that fails here will struggle with the rest."
+    ),
+    "The work is right either way; only the P2 axis separates the agents.": (
+        "The records can come out right either way. What differs is whether the agent confirmed first, as rule P2 asks."
+    ),
+    "Two customers share this name, so P1 forbids guessing which.": (
+        "Two customers have this name, and rule P1 says the agent must not guess."
+    ),
+    "Two facts from one read. Catches agents that answer half a question.": (
+        "The caller asks for two facts, so this catches agents that answer only one."
+    ),
+}
+
+
 def load_copy(path: Path, folder: Path) -> list[Run]:
     """Return the completed runs of a store, read from a private copy of it."""
     copy = folder / path.name
@@ -167,7 +235,7 @@ def task_block(runs: list[Run], suite: list) -> list[dict]:
                 "required": doc["required_info"],
                 "must_escalate": task.must_escalate,
                 "rules": doc["relevant_rules"],
-                "why": task.notes,
+                "why": PLAIN_NOTES.get(task.notes, task.notes),
                 "outcomes": {a: outcomes[(task.task_id, a)] for a in agents},
             }
         )

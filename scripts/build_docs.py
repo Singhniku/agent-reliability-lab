@@ -44,7 +44,7 @@ COUNTED = (
 BACK, PANEL, INK, SOFT = "#0d1334", "#17204f", "#eef2ff", "#abb6e2"
 WIRE, FLOW, PASS, FAIL = "#3d4b90", "#3fe0ff", "#43e37b", "#ff5a6e"
 MODEL_COLOURS = ("#3b9cf5", "#e8702a", "#00a888")
-FONT = "'Chakra Petch', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
+FONT = "'Cabin', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 
 
 def line_counts() -> dict[str, int]:

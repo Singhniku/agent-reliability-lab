@@ -205,7 +205,7 @@ W.taskgrid = (root, page) => {
       : [h('li', null, t.must_escalate ? 'Nothing in the records. A person takes over.' : 'Nothing in the records changes.')];
     swap(detail, 
       h('h3', null, t.title),
-      h('p', { class: 'muted' }, `${CATEGORY[t.category][0]}. Marked ${t.difficulty}. Rules that apply: ${t.rules.join(', ') || 'none'}.`),
+      h('p', { class: 'muted' }, `Kind: ${CATEGORY[t.category][0].toLowerCase()}. Difficulty: ${t.difficulty}. Rules that apply: ${t.rules.join(', ') || 'none'}.`),
       h('p', { class: 'bubble' }, t.goal),
       h('p', null, h('b', null, 'What should happen')), h('ul', null, expected),
       t.required.length ? h('p', null, h('b', null, 'What the caller must be told: '), t.required.map((r) => h('code', null, r)).flatMap((c) => [c, ' '])) : null,
@@ -253,7 +253,7 @@ W.taskgrid = (root, page) => {
   page.addEventListener('shown', map.begin);
   root.append(
     chips(MODELS.map((m) => [m.id, m.name, m.color]), model, (v) => { model = v; draw(); map.draw(); }, 'Model'),
-    h('div', { class: 'board globe-board' }, map.el, h('p', { class: 'muted' }, 'Drag to spin. A bigger, brighter dot means more of the five tries were right. A hollow dot was never done right.')),
+    h('div', { class: 'board globe-board' }, map.el, h('p', { class: 'muted' }, 'A bigger dot means more of the five tries were right. A hollow dot was never done right.')),
     chips([['all', 'All jobs'], ...Object.entries(CATEGORY).map(([k, [n]]) => [k, n])], category, (v) => { category = v; draw(); }, 'Kind of job'),
     h('div', { class: 'legend' }, [0, 1, 2, 3, 4, 5].map((n) => h('span', null, h('i', { class: `tile p${n}`, style: 'width:16px;height:16px;animation:none' }), `${n} right`))),
     summary, groups, detail);
@@ -442,8 +442,8 @@ W.passk = (root) => {
       h('b', null, pct(allRight(right, n))),
       h('i', { style: `height:${allRight(right, n) * 130}px;opacity:${n === k ? 1 : 0.45}` }),
       h('small', null, `k = ${n}`))));
-    sentence.textContent = `${right} of 5 tries right. Pick ${k} of them at random: the chance that all ${k} are right is ${pct(allRight(right, k))}.`;
-    drawn.textContent = goes ? `All right in ${wins} of ${goes} draws (${pct(wins / goes)}).` : 'Press “Draw” to try it.';
+    sentence.textContent = `${right} of 5 tries right. Pick ${k} of them at random: the chance that ${k === 1 ? 'it is right' : k === 2 ? 'both are right' : `all ${k} are right`} is ${pct(allRight(right, k))}.`;
+    drawn.textContent = goes ? `All right in ${wins} of ${goes} draws (${pct(wins / goes)}).` : 'No draws yet.';
   };
   const draw = async () => {
     const order = [0, 1, 2, 3, 4].sort(() => Math.random() - 0.5).slice(0, k);
@@ -455,7 +455,7 @@ W.passk = (root) => {
     buttons.forEach((b) => { b.firstChild.style.opacity = 1; });
   };
   root.append(h('div', { class: 'board' },
-    h('p', null, 'One job, five tries. Press a lamp to flip it between right and wrong.'), lamps,
+    h('p', null, 'Here are five tries at one job. Press a lamp to flip it between right and wrong.'), lamps,
     h('p', null, 'How many in a row do you need?'),
     chips([1, 2, 3, 4, 5].map((n) => [n, `k = ${n}`]), k, (v) => { k = Number(v); goes = 0; wins = 0; update(); }, 'k'),
     h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: draw }, 'Draw'), drawn),

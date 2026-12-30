@@ -51,7 +51,7 @@ W.terminal = (root, page) => {
     }
     for (const text of output ? output.split('\n') : []) {
       if (mine !== token) return;
-      out.append(`${text}\n`);
+      out.append(`${text.replace(/ {2,}/g, '\t')}\n`);
       out.scrollTop = out.scrollHeight;
       await sleep(70);
     }
@@ -96,7 +96,7 @@ const CODE = [
   ['src/arlab/harness/', 'Runs the calls and marks them.'],
   ['src/arlab/harness/runner.py', 'Turns, limits, retries and resuming.'],
   ['src/arlab/harness/store.py', 'Saves every step in SQLite.'],
-  ['src/arlab/harness/grade.py', 'Right or wrong, on three checks.'],
+  ['src/arlab/harness/grade.py', 'Marks each call right or wrong.'],
   ['src/arlab/harness/user_sim.py', 'The scripted caller.'],
   ['src/arlab/metrics/', 'The scores and statistics.'],
   ['src/arlab/metrics/passk.py', 'pass^k and its range.'],
@@ -218,7 +218,7 @@ W.scripted = (root, page) => {
   const chart = h('div', { class: 'scroll' });
   const gate = D.scripted_gate;
   root.append(h('div', { class: 'board' }, chart, reliabilityTable(D.scripted),
-    h('p', null, `I checked the warning score here too. For the hasty script it reaches ${gate['stub-hasty'].steps5.auc.toFixed(3)} after 5 steps. For the careful script it is ${gate['stub-careful'].steps3.auc.toFixed(3)} after 3, no better than a coin, because that script's mistakes come at the end of a call.`)));
+    h('p', null, `I checked the warning score here too. For the hasty script it reaches ${gate['stub-hasty'].steps5.auc.toFixed(3)} after 5 steps. For the careful script it is ${gate['stub-careful'].steps3.auc.toFixed(3)} after 3, no better than a coin toss, because that script's mistakes come at the end of a call.`)));
   page.addEventListener('shown', () => swap(chart, reliabilityChart(D.scripted, ['var(--m1)', 'var(--m2)', 'var(--m3)'])));
 };
 
@@ -227,7 +227,7 @@ W.limits = (root) => {
     ['caller', 'The caller is scripted', 'A simple program plays the customer and is sometimes unhelpful.', 'Next: let a second model play the caller.'],
     ['labels', 'Words are matched exactly', 'A right answer phrased differently can be marked wrong. A wrong statement can also pass, if the wanted words appear too.', 'Next: a model as judge of what was said.'],
     ['runner', 'The turn limit is tight', 'At 12 turns the 3B Qwen was cut off in 82% of calls.', 'Next: run again with a higher limit.'],
-    ['agent', 'Three small models', 'One setting each, on one laptop. Larger models may behave very differently.', 'Next: add an adapter for a larger model.'],
+    ['agent', 'Three small models', 'One setting each, on one laptop. Larger models may behave differently.', 'Next: add an adapter for a larger model.'],
     ['gate', 'The warning is simple', 'It uses a few counts from the first steps. Its ranges may be a little narrow.', 'Next: use the words the agent says as clues.'],
     ['db', 'An invented world', 'One pretend company and 93 jobs. Real customers are messier.', 'Next: more kinds of jobs.'],
   ];
@@ -269,7 +269,7 @@ W.glossary = (root) => {
     ['Turn or step limit', 'The most moves an agent gets in one call. Here 12.'],
     ['Hand-over, or gate', 'Passing a risky call to a person before it fails.'],
     ['Logistic regression', 'A simple model that adds up weighted clues into a chance between 0 and 1.'],
-    ['AUC', 'How often a failed call is ranked riskier than a good one. 0.5 is a coin, 1 is perfect.'],
+    ['AUC', 'How often a failed call is ranked riskier than a good one. 0.5 is a coin toss and 1 is perfect.'],
     ['Open-weight model', 'A model you can download and run yourself.'],
     ['Ollama', 'A free program that runs such models on your own computer.'],
     ['Scripted agent', 'A program that follows the answer key and makes set mistakes. Used to test the lab.'],
