@@ -8,7 +8,7 @@ export PYTHONPATH := src
 
 LAB := $(PY) -m arlab
 
-.PHONY: help check lint test eval run metrics taxonomy gate export sample figures cost clean reset
+.PHONY: help check lint test eval run metrics taxonomy gate export sample figures docs docs-data cost clean reset
 
 help:
 	@echo "make check    lint + tests"
@@ -19,6 +19,8 @@ help:
 	@echo "make gate     fit and report the handoff gate"
 	@echo "make export   write exports/latest.json"
 	@echo "make figures  redraw the tutorial figures from the export"
+	@echo "make docs     rebuild the documentation site and README pictures"
+	@echo "make docs-data  refresh the numbers in the docs from the run stores"
 	@echo "make cost     project what a model-backed sweep would cost"
 	@echo "make sample   rewrite the synthetic sample export"
 	@echo "make reset    delete the run store and exports"
@@ -66,6 +68,14 @@ sample:
 
 figures: export
 	$(PY) scripts/make_figures.py
+
+docs:
+	$(PY) scripts/build_docs.py
+
+# Needs runs/local.sqlite3 and runs/lab.sqlite3, which are not in the repository.
+docs-data:
+	$(PY) scripts/build_docs_data.py
+	$(PY) scripts/build_docs.py
 
 cost:
 	$(LAB) cost

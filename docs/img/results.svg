@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 428" width="880" height="428" role="img" aria-label="Reliability of three models at one, three and five tries" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<style>rect.bar{transform-box:fill-box;transform-origin:left;animation:grow 1.2s ease-out both}@keyframes grow{from{transform:scaleX(0)}}@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
+<rect width="880" height="428" rx="18" fill="#0f2b26"/>
+<text x="32" y="44" font-size="22" fill="#eaf6f2" font-weight="800" text-anchor="start">How often is a job right every time?</text>
+<text x="32" y="68" font-size="14" fill="#a9c9c1" font-weight="500" text-anchor="start">Share of jobs, averaged, with 95% ranges. 93 jobs, five tries each.</text>
+<text x="32" y="104" font-size="16" fill="#eaf6f2" font-weight="700" text-anchor="start">Once</text>
+<text x="180" y="132" font-size="14" fill="#a9c9c1" font-weight="500" text-anchor="end">Llama 3.2 3B</text>
+<rect class="bar" x="194" y="120" width="140.6" height="16" rx="4" fill="#4da0ff"/>
+<path d="M267.7 128H408.0M267.7 123v10M408.0 123v10" stroke="#eaf6f2" stroke-width="1.5"/>
+<text x="418.0444444444445" y="133" font-size="14" fill="#eaf6f2" font-weight="700" text-anchor="start">4.5%</text>
+<text x="180" y="156" font-size="14" fill="#a9c9c1" font-weight="500" text-anchor="end">Qwen 2.5 3B</text>
+<rect class="bar" x="194" y="144" width="274.4" height="16" rx="4" fill="#e8a53a"/>
+<path d="M374.8 152H575.4M374.8 147v10M575.4 147v10" stroke="#eaf6f2" stroke-width="1.5"/>
+<text x="585.4222222222222" y="157" font-size="14" fill="#eaf6f2" font-weight="700" text-anchor="start">8.8%</text>
+<text x="180" y="180" font-size="14" fill="#a9c9c1" font-weight="500" text-anchor="end">Qwen 2.5 7B</text>
+<rect class="bar" x="194" y="168" width="361.2" height="16" rx="4" fill="#ee6aab"/>
+<path d="M428.3 176H695.8M428.3 171v10M695.8 171v10" stroke="#eaf6f2" stroke-width="1.5"/>
+<text x="705.8222222222223" y="181" font-size="14" fill="#eaf6f2" font-weight="700" text-anchor="start">11.6%</text>
+<text x="32" y="212" font-size="16" fill="#eaf6f2" font-weight="700" text-anchor="start">Three times in a row</text>
+<text x="180" y="240" font-size="14" fill="#a9c9c1" font-weight="500" text-anchor="end">Llama 3.2 3B</text>
+<rect class="bar" x="194" y="228" width="6.8" height="16" rx="4" fill="#4da0ff"/>
+<path d="M194.0 236H210.8M194.0 231v10M210.8 231v10" stroke="#eaf6f2" stroke-width="1.5"/>
+<text x="220.8" y="241" font-size="14" fill="#eaf6f2" font-weight="700" text-anchor="start">0.2%</text>
+<text x="180" y="264" font-size="14" fill="#a9c9c1" font-weight="500" text-anchor="end">Qwen 2.5 3B</text>
+<rect class="bar" x="194" y="252" width="16.8" height="16" rx="4" fill="#e8a53a"/>
+<path d="M194.0 260H244.1M194.0 255v10M244.1 255v10" stroke="#eaf6f2" stroke-width="1.5"/>
+<text x="254.0888888888889" y="265" font-size="14" fill="#eaf6f2" font-weight="700" text-anchor="start">0.5%</text>
+<text x="180" y="288" font-size="14" fill="#a9c9c1" font-weight="500" text-anchor="end">Qwen 2.5 7B</text>
+<rect class="bar" x="194" y="276" width="63.5" height="16" rx="4" fill="#ee6aab"/>
+<path d="M210.8 284H314.4M210.8 279v10M314.4 279v10" stroke="#eaf6f2" stroke-width="1.5"/>
+<text x="324.4" y="289" font-size="14" fill="#eaf6f2" font-weight="700" text-anchor="start">2.0%</text>
+<text x="32" y="320" font-size="16" fill="#eaf6f2" font-weight="700" text-anchor="start">Five times in a row</text>
+<text x="180" y="348" font-size="14" fill="#a9c9c1" font-weight="500" text-anchor="end">Llama 3.2 3B</text>
+<rect class="bar" x="194" y="336" width="2.0" height="16" rx="4" fill="#4da0ff"/>
+<text x="206" y="349" font-size="14" fill="#eaf6f2" font-weight="700" text-anchor="start">0.0%</text>
+<text x="180" y="372" font-size="14" fill="#a9c9c1" font-weight="500" text-anchor="end">Qwen 2.5 3B</text>
+<rect class="bar" x="194" y="360" width="2.0" height="16" rx="4" fill="#e8a53a"/>
+<text x="206" y="373" font-size="14" fill="#eaf6f2" font-weight="700" text-anchor="start">0.0%</text>
+<text x="180" y="396" font-size="14" fill="#a9c9c1" font-weight="500" text-anchor="end">Qwen 2.5 7B</text>
+<rect class="bar" x="194" y="384" width="2.0" height="16" rx="4" fill="#ee6aab"/>
+<text x="206" y="397" font-size="14" fill="#eaf6f2" font-weight="700" text-anchor="start">0.0%</text>
+</svg>

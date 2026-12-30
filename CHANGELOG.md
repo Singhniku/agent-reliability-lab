@@ -8,6 +8,17 @@ the package.
 
 ### Added — 2026-12-30
 
+- **Documentation site**, `docs/index.html`: 19 pages with animated diagrams,
+  replayable real calls and charts that can be operated. One file, no server,
+  built by `make docs`. Every number comes from the run stores through
+  `make docs-data`.
+- **README pictures**, generated from the same numbers.
+- **A blind spot of the grader is now written down.** One passing call told the
+  caller a wrong balance; only the monthly figure was checked. Scores are
+  unchanged.
+
+### Added — 2026-12-30
+
 - **Results for all three local models**, 1,395 runs: Llama 3.2 3B, Qwen 2.5 3B
   and Qwen 2.5 7B. See *Three real models* in the README.
 - **`scripts/gate_interval.py`** puts a range on the gate's AUC by resampling

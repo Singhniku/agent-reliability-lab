@@ -1,5 +1,8 @@
 # Tutorial
 
+> Prefer pictures? The [documentation site](docs/index.html) covers the same ground
+> with animated diagrams and replayable calls.
+
 Ten short steps. Each one is a picture, a command, and what you should see.
 Nothing here needs a model or a GPU; the whole thing runs in a few seconds.
 

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 244" width="1000" height="244" role="img" aria-label="A caller, an AI agent, its tools and a marker, with five lamps for five tries" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<style>.flow{animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-20}}.l0{animation:l0 8s infinite}@keyframes l0{0%,8%{opacity:0}10%,94%{opacity:1}100%{opacity:0}}.l1{animation:l1 8s infinite}@keyframes l1{0%,22%{opacity:0}24%,94%{opacity:1}100%{opacity:0}}.l2{animation:l2 8s infinite}@keyframes l2{0%,36%{opacity:0}38%,94%{opacity:1}100%{opacity:0}}.l3{animation:l3 8s infinite}@keyframes l3{0%,50%{opacity:0}52%,94%{opacity:1}100%{opacity:0}}.l4{animation:l4 8s infinite}@keyframes l4{0%,64%{opacity:0}66%,94%{opacity:1}100%{opacity:0}}@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
+<rect width="1000" height="244" rx="18" fill="#0f2b26"/>
+<text x="36" y="56" font-size="34" fill="#eaf6f2" font-weight="800" text-anchor="start">Agent Reliability Lab</text>
+<text x="36" y="86" font-size="18" fill="#a9c9c1" font-weight="500" text-anchor="start">Will an AI agent get it right every time?</text>
+<path d="M96 172H672C720 172 716 172 760 172" stroke="#3d6a60" stroke-width="6" fill="none"/>
+<path class="flow" d="M96 172H672C720 172 716 172 760 172" stroke="#e3a366" stroke-width="3" fill="none" stroke-dasharray="5 15"/>
+<circle r="8" fill="#e3a366"><animateMotion dur="1.6s" repeatCount="indefinite" path="M96 172H672C720 172 716 172 760 172"/></circle>
+<rect x="36" y="142" width="120" height="60" rx="13" fill="#173a33" stroke="#3d6a60" stroke-width="2"/>
+<text x="96" y="178" font-size="16" fill="#eaf6f2" font-weight="700" text-anchor="middle">Caller</text>
+<rect x="228" y="142" width="120" height="60" rx="13" fill="#173a33" stroke="#3d6a60" stroke-width="2"/>
+<text x="288" y="178" font-size="16" fill="#eaf6f2" font-weight="700" text-anchor="middle">AI agent</text>
+<rect x="420" y="142" width="120" height="60" rx="13" fill="#173a33" stroke="#3d6a60" stroke-width="2"/>
+<text x="480" y="178" font-size="16" fill="#eaf6f2" font-weight="700" text-anchor="middle">Tools</text>
+<rect x="612" y="142" width="120" height="60" rx="13" fill="#173a33" stroke="#3d6a60" stroke-width="2"/>
+<text x="672" y="178" font-size="16" fill="#eaf6f2" font-weight="700" text-anchor="middle">Marker</text>
+<circle cx="788" cy="172" r="14" fill="#173a33" stroke="#3d6a60" stroke-width="3"/>
+<g class="l0"><circle cx="788" cy="172" r="14" fill="#3ccf78"/><path transform="translate(788 172)" d="M-5 0l4 4 7-8" stroke="#fff" stroke-width="3" fill="none"/></g>
+<circle cx="824" cy="172" r="14" fill="#173a33" stroke="#3d6a60" stroke-width="3"/>
+<g class="l1"><circle cx="824" cy="172" r="14" fill="#3ccf78"/><path transform="translate(824 172)" d="M-5 0l4 4 7-8" stroke="#fff" stroke-width="3" fill="none"/></g>
+<circle cx="860" cy="172" r="14" fill="#173a33" stroke="#3d6a60" stroke-width="3"/>
+<g class="l2"><circle cx="860" cy="172" r="14" fill="#3ccf78"/><path transform="translate(860 172)" d="M-5 0l4 4 7-8" stroke="#fff" stroke-width="3" fill="none"/></g>
+<circle cx="896" cy="172" r="14" fill="#173a33" stroke="#3d6a60" stroke-width="3"/>
+<g class="l3"><circle cx="896" cy="172" r="14" fill="#3ccf78"/><path transform="translate(896 172)" d="M-5 0l4 4 7-8" stroke="#fff" stroke-width="3" fill="none"/></g>
+<circle cx="932" cy="172" r="14" fill="#173a33" stroke="#3d6a60" stroke-width="3"/>
+<g class="l4"><circle cx="932" cy="172" r="14" fill="#ff7068"/><path transform="translate(932 172)" d="M-5 -5l10 10M5 -5l-10 10" stroke="#fff" stroke-width="3" fill="none"/></g>
+<text x="968" y="224" font-size="13" fill="#a9c9c1" font-weight="500" text-anchor="end">One job, five real tries: right 4 times</text>
+</svg>

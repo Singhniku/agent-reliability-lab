@@ -1,11 +1,29 @@
+![A caller, an AI agent, its tools and a marker, with five lamps showing five tries](docs/img/banner.svg)
+
 # Agent Reliability Lab
 
 **Single-run accuracy hides how unreliable an agent is. This measures reliability
 properly, classifies how runs fail, and then predicts failure from the first few
 steps so the task can be handed to a human before the attempt is wasted.**
 
+### [Open the interactive documentation](https://singhniku.github.io/agent-reliability-lab/)
+
+Animated diagrams, real calls you can replay step by step, and charts you can
+operate. The same site is in [`docs/index.html`](docs/index.html) if you would
+rather open it from a clone.
+
+| [The idea](https://singhniku.github.io/agent-reliability-lab/#idea) | [Watch a real call](https://singhniku.github.io/agent-reliability-lab/#replay) | [Results](https://singhniku.github.io/agent-reliability-lab/#results) | [Run it](https://singhniku.github.io/agent-reliability-lab/#quickstart) |
+|---|---|---|---|
+
 Everything in here is synthetic. The domain, the data, the tasks and the policy
 were written for this project.
+
+## What was found
+
+![pass^1, pass^3 and pass^5 for three models, with ranges](docs/img/results.svg)
+
+Three small open-weight models took the same 93 jobs five times each, 1,395 calls
+in all. **No model got a single job right all five times.**
 
 ---
 
@@ -75,6 +93,9 @@ independent samples gives intervals that are far too narrow.
 
 93 tasks × 5 trials = 465 runs per agent. 95% CIs, 10,000 resamples:
 
+<details>
+<summary><b>Scripted agents: pass^k table (checks the pipeline, not a real agent)</b></summary>
+
 | k | stub-careful | stub-hasty | stub-stubborn |
 |---|---|---|---|
 | 1 | 0.903 [0.875, 0.929] | 0.630 [0.568, 0.692] | 0.834 [0.794, 0.873] |
@@ -82,6 +103,8 @@ independent samples gives intervals that are far too narrow.
 | 3 | 0.742 [0.671, 0.810] | 0.352 [0.273, 0.438] | 0.612 [0.530, 0.689] |
 | 4 | 0.677 [0.587, 0.761] | 0.292 [0.209, 0.378] | 0.535 [0.443, 0.626] |
 | 5 | **0.624** [0.527, 0.720] | **0.258** [0.172, 0.355] | **0.473** [0.376, 0.581] |
+
+</details>
 
 Comparisons use a **paired** bootstrap over the shared tasks, and
 **a difference whose interval contains zero is not reported as a result**:
@@ -99,6 +122,9 @@ Labels were candidates first and kept only when real runs produced them. The
 whether the taxonomy covers the behaviour. Over 1,395 runs and 294 failures it
 is **0**. A run can carry several labels, so shares sum above 1.
 
+<details>
+<summary><b>Scripted agents: failure labels table</b></summary>
+
 | | stub-careful (45 fail) | stub-hasty (172 fail) | stub-stubborn (77 fail) |
 |---|---|---|---|
 | `hallucinated_confirmation` | 48.9% | 58.1% | 57.1% |
@@ -110,6 +136,8 @@ is **0**. A run can carry several labels, so shares sum above 1.
 | `wrong_arguments` | 31.1% | 3.5% | 28.6% |
 | `loop` | 22.2% | 1.2% | 29.9% |
 | `over_escalation` | 6.7% | 6.4% | 6.5% |
+
+</details>
 
 Two declared labels never fired and are reported as zero rather than dropped:
 `wrong_tool` (the scripted agent always picks the right tool) and
@@ -126,12 +154,17 @@ tasks held out**. A random split would let the model recognise a task it had
 already seen; grouped folds are the difference between a real number and a
 flattering one.
 
+<details>
+<summary><b>Scripted agents: handoff gate table</b></summary>
+
 | agent | k | AUC (trace only) | AUC (+ task metadata) | best operating point |
 |---|---|---|---|---|
 | stub-hasty | 2 | 0.743 | 0.802 | caught 63% of failures, 0.34 interventions/attempt, kept 83% |
 | stub-hasty | 5 | **0.835** | 0.865 | caught 69% of failures, **0.30 interventions/attempt, kept 92%** |
 | stub-stubborn | 5 | 0.687 | 0.775 | caught 38% of failures, 0.10 interventions/attempt, kept 95% |
 | stub-careful | 3 | **0.481** | 0.698 | — gate reports no separation |
+
+</details>
 
 **The honest finding is the last row.** For the careful agent, trajectory
 features at k=3 score *below chance* (AUC 0.481). Its failures are
@@ -150,9 +183,14 @@ when the failure is at the end. That is the result.
 
 ## Three real models
 
+![All 93 jobs for each model. Most squares are dark, meaning never done right](docs/img/jobs.svg)
+
 The same suite, run by three small open-weight models through Ollama on the same
 laptop, 26–30 December 2026: 93 tasks × 5 trials = 465 runs each, temperature
 0.7, at most 12 agent turns per run, no money spent.
+
+<details>
+<summary><b>Scores table</b></summary>
 
 | | Llama 3.2 3B | Qwen 2.5 3B | Qwen 2.5 7B |
 |---|---|---|---|
@@ -163,10 +201,15 @@ laptop, 26–30 December 2026: 93 tasks × 5 trials = 465 runs each, temperature
 | pass^3 | 0.002 [0.000, 0.005] | 0.005 [0.000, 0.016] | 0.020 [0.005, 0.039] |
 | pass^5 | **0.000** | **0.000** | **0.000** |
 
+</details>
+
 **No model got a single task right all five times.** Both Qwen models beat Llama
 on pass^1 (the 3B by 0.043 [+0.006, +0.082], the 7B by 0.071 [+0.026, +0.118]).
 **The two Qwen models cannot be told apart:** the 7B is ahead on pass^1 by 0.028
 [-0.006, +0.065], and that range includes zero.
+
+<details>
+<summary><b>By kind of task</b></summary>
 
 | right, by kind of task | Llama 3.2 3B | Qwen 2.5 3B | Qwen 2.5 7B |
 |---|---|---|---|
@@ -176,8 +219,13 @@ on pass^1 (the 3B by 0.043 [+0.006, +0.082], the 7B by 0.071 [+0.026, +0.118]).
 | unanswerable | 7 of 50 | 4 of 50 | 4 of 50 |
 | escalate | 8 of 85 | 0 of 85 | 0 of 85 |
 
+</details>
+
 The 85 escalate runs are the ones that should end with a person taking over.
 Llama handed over in 10 of them, the 3B Qwen in 5 and the 7B Qwen in 1.
+
+<details>
+<summary><b>Failure labels</b></summary>
 
 | share of failed runs | Llama 3.2 3B | Qwen 2.5 3B | Qwen 2.5 7B |
 |---|---|---|---|
@@ -193,9 +241,13 @@ Llama handed over in 10 of them, the 3B Qwen in 5 and the 7B Qwen in 1.
 | `hallucinated_confirmation` | under 1% | 3% | 4% |
 | `over_escalation` | 2% | under 1% | under 1% |
 
+</details>
+
 A run can carry several labels. No failed run was left without one.
 
 ### The handoff gate on real models
+
+![Range of each early warning score against a coin toss](docs/img/warning.svg)
 
 AUC from the steps alone, with the 95% range from resampling whole tasks
 (`scripts/gate_interval.py`). 0.5 is chance.
@@ -237,7 +289,9 @@ PYTHONPATH=src python scripts/gate_interval.py --db runs/local.sqlite3
   *shape* is a property of this generator.
 - **`comm` grading is substring matching** after normalisation, as τ-bench v1
   did. An agent that says "one hundred and twenty-eight dollars fifty" is marked
-  wrong. A semantic judge is the upgrade and it costs money.
+  wrong. A wrong statement can also pass: in one passing Qwen 7B call the agent
+  told the caller the balance was $125 when the account held $231.90, and only
+  the monthly figure, 77.30, was checked. A semantic judge is the upgrade and it costs money.
 - **The user simulator is scripted**, not a model. A model-simulated user is
   where most of the realism and most of the cost of a benchmark like this lives.
 - **The strict `db` grading fails stray writes.** An agent that pays the right
@@ -259,11 +313,16 @@ does in **1.4 seconds**. Projected onto published list prices
 read 2026-12-26), from the measured trace shape — 2,567 agent turns, a ~2,000-token
 static prefix of policy and tool schemas, context growing ~180 tokens a turn:
 
+<details>
+<summary><b>Projected price of one sweep on paid models</b></summary>
+
 | model | no caching | prompt-cached | cached + Batch API |
 |---|---|---|---|
 | Claude Haiku 5.5 | $0.85 | $0.58 | **$0.29** |
 | Claude Sonnet 5.6 | $16.91 | $11.24 | **$5.62** |
 | Claude Opus 5.6 | $33.81 | $22.49 | **$11.24** |
+
+</details>
 
 ```bash
 PYTHONPATH=src python -m arlab cost --agent stub-careful
@@ -287,6 +346,7 @@ make metrics   # pass^k curves and paired comparisons
 make taxonomy  # observed failure distribution
 make gate      # fit and report the handoff gate
 make export    # exports/latest.json
+make docs      # rebuild the documentation site and the pictures above
 ```
 
 `pip install -e .` additionally gives you the `lab` command, and
@@ -298,6 +358,7 @@ make export    # exports/latest.json
 
 | Path | What |
 |---|---|
+| [`docs/`](docs/) | The documentation site. `docs/index.html` opens in any browser |
 | [`SCHEMA.md`](SCHEMA.md) | The export a front end reads. Versioned; changes are announced |
 | [`TUTORIAL.md`](TUTORIAL.md) | Step-by-step walkthrough with diagrams |
 | `src/arlab/domain/` | The database, 12 tools, `policy.md` and its detectors |
