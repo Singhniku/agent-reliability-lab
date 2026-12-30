@@ -422,7 +422,9 @@ Two things learned the hard way:
   more of them at once.
 
 `scripts/local_sweep.sh` sweeps every model in turn, smallest first, so a
-complete result exists as early as possible.
+complete result exists as early as possible. The results in the README, under
+*Three real models*, were run with `STEP_CAP=12`; `scripts/gate_interval.py`
+gives each gate score its range.
 
 ---
 

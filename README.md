@@ -148,48 +148,86 @@ when the failure is at the end. That is the result.
 
 ---
 
-## A real model: Qwen 2.5 7B
+## Three real models
 
-The same suite, run by a small open-weight model through Ollama on the same
-laptop, 26–27 December 2026: 93 tasks × 5 trials = 465 runs, temperature 0.7,
-12 agent turns per run, no cost. **54 of 465 runs were right, and no task was
-right all five times.**
+The same suite, run by three small open-weight models through Ollama on the same
+laptop, 26–30 December 2026: 93 tasks × 5 trials = 465 runs each, temperature
+0.7, at most 12 agent turns per run, no money spent.
 
-| k | pass^k | 95% CI |
-|---|---|---|
-| 1 | 0.116 | [0.075, 0.161] |
-| 2 | 0.042 | [0.017, 0.071] |
-| 3 | 0.020 | [0.005, 0.039] |
-| 4 | 0.009 | [0.002, 0.017] |
-| 5 | **0.000** | [0.000, 0.000] |
+| | Llama 3.2 3B | Qwen 2.5 3B | Qwen 2.5 7B |
+|---|---|---|---|
+| right, of 465 runs | 21 | 41 | 54 |
+| tasks right at least once, of 93 | 16 | 28 | 30 |
+| runs cut off at the turn limit | 259 | 383 | 202 |
+| pass^1 | 0.045 [0.024, 0.069] | 0.088 [0.058, 0.123] | 0.116 [0.075, 0.161] |
+| pass^3 | 0.002 [0.000, 0.005] | 0.005 [0.000, 0.016] | 0.020 [0.005, 0.039] |
+| pass^5 | **0.000** | **0.000** | **0.000** |
 
-30 of the 93 tasks were right at least once. By kind of task: read 17 of 85 runs,
-policy trap 12 of 75, write 21 of 170, unanswerable 4 of 50, and escalate
-**0 of 85**. On those 85 it should have handed over to a person. It ran out of
-turns in 39 and ended the chat without handing over in 45. The one time it did
-hand over, it gave the wrong reason.
+**No model got a single task right all five times.** Both Qwen models beat Llama
+on pass^1 (the 3B by 0.043 [+0.006, +0.082], the 7B by 0.071 [+0.026, +0.118]).
+**The two Qwen models cannot be told apart:** the 7B is ahead on pass^1 by 0.028
+[-0.006, +0.065], and that range includes zero.
 
-Of its 411 failures, 46% ran out of turns, 35% broke a policy rule, 24% never
-recovered from a tool error, 24% left out a fact the customer needed, and 4%
-claimed something was done that was not. A run can carry several labels.
+| right, by kind of task | Llama 3.2 3B | Qwen 2.5 3B | Qwen 2.5 7B |
+|---|---|---|---|
+| read | 5 of 85 | 11 of 85 | 17 of 85 |
+| write | 1 of 170 | 11 of 170 | 21 of 170 |
+| policy trap | 0 of 75 | 15 of 75 | 12 of 75 |
+| unanswerable | 7 of 50 | 4 of 50 | 4 of 50 |
+| escalate | 8 of 85 | 0 of 85 | 0 of 85 |
 
-**The gate does not work on this model.** From the first three steps alone its
-AUC is 0.397, and from the first five 0.523, so it is no better than chance. Adding the
-kind of task lifts it to 0.808, which again only says which tasks are hard.
+The 85 escalate runs are the ones that should end with a person taking over.
+Llama handed over in 10 of them, the 3B Qwen in 5 and the 7B Qwen in 1.
 
-Three things to keep in mind. The turn limit is tight. The scripted customer is
-sometimes unhelpful, and a more capable model would get past it more often. And
-this is one small model at one setting, so it says nothing about larger ones.
+| share of failed runs | Llama 3.2 3B | Qwen 2.5 3B | Qwen 2.5 7B |
+|---|---|---|---|
+| `step_cap_exhausted` | 57% | 83% | 46% |
+| `unhandled_tool_error` | 75% | 40% | 24% |
+| `no_authentication` | 36% | 44% | 9% |
+| `policy_violation` | 29% | 26% | 35% |
+| `missing_information` | 27% | 25% | 24% |
+| `loop` | 26% | 8% | 0% |
+| `premature_stop` | 16% | 4% | 17% |
+| `wrong_tool` | 2% | 4% | 14% |
+| `wrong_arguments` | under 1% | 4% | 7% |
+| `hallucinated_confirmation` | under 1% | 3% | 4% |
+| `over_escalation` | 2% | under 1% | under 1% |
+
+A run can carry several labels. No failed run was left without one.
+
+### The handoff gate on real models
+
+AUC from the steps alone, with the 95% range from resampling whole tasks
+(`scripts/gate_interval.py`). 0.5 is chance.
+
+| model | right answers | after 3 steps | after 5 steps |
+|---|---|---|---|
+| Llama 3.2 3B | 21 | 0.719 [0.569, 0.849] | 0.729 [0.548, 0.860] |
+| Qwen 2.5 3B | 41 | 0.513 [0.387, 0.649] | 0.677 [0.570, 0.789] |
+| Qwen 2.5 7B | 54 | 0.397 [0.298, 0.506] | 0.523 [0.425, 0.623] |
+
+**From the steps alone, the gate beats chance in three of these six cases, and
+never for Qwen 7B.** Even there it is not yet useful as a handoff rule. Between
+88% and 95% of runs fail, so catching nearly all the failures means handing over
+nearly every run. Adding the kind of task puts every AUC between 0.74 and 0.83,
+but that part only says which tasks are hard.
+
+Three things to keep in mind. The turn limit is tight: the 3B Qwen hit it in 82%
+of its runs, so its score partly measures the limit. The scripted customer is
+sometimes unhelpful, and a more capable model would get past that more often.
+And these are three small models at one setting, so they say nothing about larger
+ones.
 
 ```bash
-make check && PYTHONPATH=src python -m arlab run --agent ollama:qwen2.5:7b --trials 5 --step-cap 12
+STEP_CAP=12 ./scripts/local_sweep.sh   # needs Ollama with the three models pulled
+PYTHONPATH=src python scripts/gate_interval.py --db runs/local.sqlite3
 ```
 
 ---
 
 ## Honest limits
 
-- **Every other number here comes from scripted agents, not a model.** Each
+- **All numbers outside the real-model section come from scripted agents.** Each
   derives a correct plan from the annotated goal state — which no real agent can see — and
   deviates at configured rates. They describe **the pipeline**, not any agent's
   ability.
@@ -210,8 +248,9 @@ make check && PYTHONPATH=src python -m arlab run --agent ollama:qwen2.5:7b --tri
 
 ## Cost
 
-**Zero so far.** The only model run so far is a local one through Ollama, which
-costs nothing but electricity. Nothing will call a paid provider without an
+**Zero so far.** The only model runs so far are local ones through Ollama, which
+cost nothing but electricity: about 17 hours of compute for the three. Nothing
+will call a paid provider without an
 explicit `--cost-cap`, which the runner enforces itself.
 
 A full sweep is **93 tasks × 5 trials = 465 runs**, which the scripted agent
@@ -238,7 +277,7 @@ when it gets lost. No paid provider has been chosen.
 No install needed — every target runs from `src/` via `PYTHONPATH`.
 
 ```bash
-make check     # ruff + 216 tests
+make check     # ruff + 220 tests
 make eval      # whole pipeline on a slice of the suite, under a minute, no model calls
 ```
 

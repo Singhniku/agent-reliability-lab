@@ -6,6 +6,14 @@ the package.
 
 ## Unreleased
 
+### Added — 2026-12-30
+
+- **Results for all three local models**, 1,395 runs: Llama 3.2 3B, Qwen 2.5 3B
+  and Qwen 2.5 7B. See *Three real models* in the README.
+- **`scripts/gate_interval.py`** puts a range on the gate's AUC by resampling
+  whole tasks, so "better than chance" is only said when the range stays above
+  0.5.
+
 ### Fixed — 2026-12-30
 
 - **A badly formed payment amount no longer loses the run.** When a model sent
