@@ -218,7 +218,7 @@ W.scripted = (root, page) => {
   const chart = h('div', { class: 'scroll' });
   const gate = D.scripted_gate;
   root.append(h('div', { class: 'board' }, chart, reliabilityTable(D.scripted),
-    h('p', null, `The warning score was checked here too. For the hasty script it reaches ${gate['stub-hasty'].steps5.auc.toFixed(3)} after 5 steps. For the careful script it is ${gate['stub-careful'].steps3.auc.toFixed(3)} after 3, no better than a coin, because that script's mistakes come at the end of a call.`)));
+    h('p', null, `I checked the warning score here too. For the hasty script it reaches ${gate['stub-hasty'].steps5.auc.toFixed(3)} after 5 steps. For the careful script it is ${gate['stub-careful'].steps3.auc.toFixed(3)} after 3, no better than a coin, because that script's mistakes come at the end of a call.`)));
   page.addEventListener('shown', () => swap(chart, reliabilityChart(D.scripted, ['var(--m1)', 'var(--m2)', 'var(--m3)'])));
 };
 

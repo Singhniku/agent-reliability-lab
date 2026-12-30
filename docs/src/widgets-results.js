@@ -82,6 +82,7 @@ W.scoreboard = (root, page) => {
 };
 
 W.bycategory = (root) => {
+  const times = (m) => (m.handed_on_escalate[0] === 1 ? 'once' : `${m.handed_on_escalate[0]} times`);
   const fills = [];
   const board = h('div', { class: 'board' }, modelLegend(), Object.entries(CATEGORY).map(([key, [name]]) => h('div', { style: 'margin-bottom:var(--space)' },
     h('h3', null, name),
@@ -91,7 +92,7 @@ W.bycategory = (root) => {
       fills.push([fill, (100 * right) / total]);
       return h('div', { class: 'hbar' }, h('span', { class: 'muted' }, m.name), h('span', { class: 'track' }, fill), h('span', null, `${right} of ${total}`));
     }))),
-    h('p', { class: 'muted' }, `Of the jobs that need a person, Llama handed over ${MODELS[0].handed_on_escalate[0]} times in ${MODELS[0].handed_on_escalate[1]}, Qwen 3B ${MODELS[1].handed_on_escalate[0]} and Qwen 7B ${MODELS[2].handed_on_escalate[0]}.`));
+    h('p', { class: 'muted' }, `On the jobs that need a person, each model had ${MODELS[0].handed_on_escalate[1]} tries. Llama handed over ${times(MODELS[0])}, Qwen 3B ${times(MODELS[1])} and Qwen 7B ${times(MODELS[2])}.`));
   root.append(board);
   requestAnimationFrame(() => requestAnimationFrame(() => fills.forEach(([f, w]) => { f.style.width = `${w}%`; })));
 };

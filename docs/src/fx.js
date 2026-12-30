@@ -15,11 +15,11 @@ const HINTS = {
   failures: 'Press a label, then watch a real example of it.',
   gate: 'Drag the slider to hand more calls to a person.',
   quickstart: 'Press the steps to see what each command prints.',
-  code: 'Press a file to see what it is for.',
+  code: 'Press a folder or file to see what it is for.',
   export: 'Press a box to see its fields.',
   testing: 'Open the table to see the same numbers.',
   limits: 'Each card ends with what could be done next.',
-  diary: 'Read the entries in order.',
+  diary: 'Read from the top, oldest entry first.',
   glossary: 'Type a word to find it.',
 };
 

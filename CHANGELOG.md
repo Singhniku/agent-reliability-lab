@@ -15,7 +15,8 @@ the package.
   no server, built by `make docs`. Every number comes from the run stores
   through `make docs-data`.
 - **The portfolio's fonts and corners**, one spacing value and a plain-language
-  pass over the page text (2026-12-31).
+  pass over the page text, then a second one that removed repeated
+  instructions (2026-12-31).
 - **README pictures**, generated from the same numbers.
 - **A blind spot of the grader is now written down.** One passing call told the
   caller a wrong balance; only the monthly figure was checked. Scores are

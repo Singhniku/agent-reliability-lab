@@ -332,7 +332,7 @@ W.series = (root) => {
       } }, 'Add 500 quick rounds')),
     tally,
     h('h3', null, 'Chance the lamp lights'), chance, sentence, bars,
-    h('p', { class: 'muted' }, 'This picture assumes every try is separate and equally likely to work. I measure each job for real.')));
+    h('p', { class: 'muted' }, 'This picture assumes every try is separate and equally likely to work. I score each job from its own five tries.')));
   update();
   document.addEventListener('layoutchange', update);
 };

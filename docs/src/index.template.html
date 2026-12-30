@@ -51,7 +51,7 @@
 <!-- ================================================================ start -->
 <section class="page" id="overview" data-group="Start here" data-title="Overview" data-keys="home summary what is this agent reliability">
   <h1 class="hero">Will an AI agent get it right every time?</h1>
-  <p class="lead">I give an AI agent the same customer phone call five times and record what happens. Then I look at how the calls fail, and whether trouble shows early enough to pass a call to a person.</p>
+  <p class="lead">I give an AI agent the same customer phone call five times and record what happens. Then I look at how the calls fail, and whether I can spot trouble early enough to hand the call to a person.</p>
   <p class="tourrow" data-tour></p>
   <div data-w="hero"></div>
   <div data-w="stats"></div>
@@ -71,7 +71,7 @@
   <h2>The three questions I ask</h2>
   <ol class="questions">
     <li><span data-art="q1"></span><div><b>How often does the agent get a job right every time it tries?</b><p>Here that means five tries in a row. See the <a href="#passk">reliability score</a>.</p></div></li>
-    <li><span data-art="q2"></span><div><b>When it fails, what exactly goes wrong?</b><p>Every failed call gets one or more plain labels. See <a href="#failures">how calls fail</a>.</p></div></li>
+    <li><span data-art="q2"></span><div><b>When it fails, what goes wrong?</b><p>Every failed call gets one or more plain labels. See <a href="#failures">how calls fail</a>.</p></div></li>
     <li><span data-art="q3"></span><div><b>Can trouble be spotted early enough to hand the call to a person?</b><p>A small model watches only the first few steps. See <a href="#gate">handing to a person</a>.</p></div></li>
   </ol>
 </section>
@@ -79,7 +79,7 @@
 <!-- ================================================================ experiment -->
 <section class="page" id="pipeline" data-group="The experiment" data-title="How it works" data-keys="architecture diagram pipeline flow components runner grader store">
   <h1>How it works</h1>
-  <p class="lead">A scripted caller talks to the agent, the agent uses its tools, and the finished call is saved and marked. Press any box to see what it does.</p>
+  <p class="lead">A scripted caller talks to the agent, the agent uses its tools, and the finished call is saved and marked.</p>
   <div data-w="pipeline"></div>
 </section>
 
@@ -91,7 +91,7 @@
   <p>Five tools only look. Seven change something, so a mistake with one of them affects a customer. One hands the call to a person. Bars show how often each model used a tool, with failed uses hatched.</p>
   <div data-w="tools"></div>
   <h2>The rules the agent must keep</h2>
-  <p>The tools do not stop the agent from breaking a rule. Following the rules is the agent's job, and every break is recorded. Press a rule to see how often each model broke it.</p>
+  <p>The tools do not stop the agent from breaking a rule. Following the rules is the agent's job, and every break is recorded.</p>
   <div data-w="rules"></div>
   <details class="hood"><summary>Where this lives in the code</summary>
     <ul><li><code>src/arlab/domain/seed.py</code> builds the database from a fixed seed, so every run starts from the same world.</li>
@@ -102,7 +102,7 @@
 
 <section class="page" id="tasks" data-group="The experiment" data-title="The 93 jobs" data-keys="tasks suite heatmap categories difficulty">
   <h1>The 93 jobs</h1>
-  <p class="lead">The globe has a dot for each job a caller can ask for, and the grid below has a square for each. Greener and brighter means the model got more of the five tries right. Press one to open it.</p>
+  <p class="lead">The globe has a dot for each job a caller can ask for, and the grid below has a square for each. Greener and brighter means the model got more of the five tries right.</p>
   <div data-w="taskgrid"></div>
   <details class="hood"><summary>How the jobs were made and checked</summary>
     <p>The jobs are generated from the seeded data in <code>src/arlab/tasks/suite.py</code>. A test requires that a perfect answer-key agent can solve all 93, so no job is impossible. That test found five bugs the first time it ran.</p>
@@ -111,7 +111,7 @@
 
 <section class="page" id="replay" data-group="The experiment" data-title="Watch a real call" data-keys="replay trace transcript conversation steps example">
   <h1>Watch a real call</h1>
-  <p class="lead">These are real calls made by the three models, shown word for word. Pick one and press play. Long messages are cut short.</p>
+  <p class="lead">These are real calls by the three models, in their own words. Long messages are cut short.</p>
   <div data-w="replay"></div>
 </section>
 
@@ -129,7 +129,7 @@
 <!-- ================================================================ measuring -->
 <section class="page" id="passk" data-group="The measuring" data-title="The reliability score" data-keys="pass^k passk metric combinations tau-bench">
   <h1>The reliability score</h1>
-  <p class="lead">It is written <b>pass^k</b>: the chance that k tries of a job all succeed, averaged over every job. Light the lamps and watch the score change.</p>
+  <p class="lead">It is written <b>pass^k</b>: the chance that k tries of a job all succeed, averaged over every job.</p>
   <div data-w="passk"></div>
   <h2>From one job to all 93</h2>
   <p>Count how many jobs had 0, 1, 2 and so on right tries. Each group adds its share to the score.</p>
@@ -138,11 +138,11 @@
 
 <section class="page" id="bootstrap" data-group="The measuring" data-title="How sure are the numbers?" data-keys="confidence interval bootstrap uncertainty significance paired">
   <h1>How sure are the numbers?</h1>
-  <p class="lead">With only 93 jobs, luck matters. So the lab redraws the set of jobs thousands of times and sees how far the score moves. Press the button and watch the range appear.</p>
+  <p class="lead">With only 93 jobs, part of any score is luck. To see how much, I redraw the set of jobs thousands of times and watch how far the score moves.</p>
   <div data-w="bootstrap"></div>
-  <p class="note">If the range of a difference includes zero, the two are reported as not told apart, whatever the single number says.</p>
+  <p class="note">If the range of a difference includes zero, I report that the two cannot be told apart, even when one number looks higher.</p>
   <details class="hood"><summary>Why whole jobs are redrawn</summary>
-    <p>Five tries of one job are related to each other. Treating 465 calls as 465 separate facts would make the range far too narrow. The lab redraws whole jobs, 10,000 times, in <code>src/arlab/metrics/</code>.</p>
+    <p>Five tries of one job are related to each other. Treating 465 calls as 465 separate facts would make the range far too narrow. I redraw whole jobs, 10,000 times. The code is in <code>src/arlab/metrics/</code>.</p>
   </details>
 </section>
 
@@ -203,7 +203,7 @@ STEP_CAP=12 ./scripts/local_sweep.sh</pre></div>
 
 <section class="page" id="code" data-group="Build and run" data-title="Map of the code" data-keys="files folders structure source layout commands cli">
   <h1>Map of the code</h1>
-  <p class="lead">Press a folder or file to see what it is for. The bar shows its size in lines.</p>
+  <p class="lead">The bar beside each file shows its size in lines.</p>
   <div data-w="codemap"></div>
   <h2>Commands</h2>
   <div data-w="commands"></div>
@@ -211,7 +211,7 @@ STEP_CAP=12 ./scripts/local_sweep.sh</pre></div>
 
 <section class="page" id="export" data-group="Build and run" data-title="The data file" data-keys="schema json export api fields format console">
   <h1>The data file</h1>
-  <p class="lead">Each sweep can be saved as one JSON file for a web page to read. Press a box to see its fields.</p>
+  <p class="lead">Each sweep can be saved as one JSON file for a web page to read.</p>
   <div data-w="schema"></div>
   <div class="code" data-copy><pre>make export        # exports/latest.json
 python -m arlab --db runs/local.sqlite3 export --out exports/local-models.json</pre></div>
