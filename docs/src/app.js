@@ -207,15 +207,14 @@ function start() {
 
   const themeButtons = [...document.querySelectorAll('[data-theme-set]')];
   const theme = (name) => {
-    if (name === 'auto') delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = name;
+    document.documentElement.dataset.theme = name;
     for (const b of themeButtons) b.setAttribute('aria-pressed', String(b.dataset.themeSet === name));
     store.set('theme', name);
     document.dispatchEvent(new Event('themechange'));
   };
   for (const b of themeButtons) b.addEventListener('click', () => theme(b.dataset.themeSet));
-  theme(store.get('theme') || 'auto');
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => document.dispatchEvent(new Event('themechange')));
+  theme(store.get('theme') || 'dark');
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => document.dispatchEvent(new Event('themechange')));
 
   const show = () => {
     const wanted = location.hash.slice(1);
@@ -274,8 +273,8 @@ function art(name) {
   if (name === 'idea') {
     return svg('0 0 220 92',
       s('path', { d: 'M10 56h34m34 0h30m34 0h34', ...line }),
-      s('path', { d: 'M44 56l34 0M108 56l34 0', ...line, stroke: 'var(--copper)' }),
-      dot(44, 56, 'var(--copper)', 6), dot(78, 56, 'var(--copper)', 6), dot(108, 56, 'var(--copper)', 6), dot(142, 56, 'var(--copper)', 6),
+      s('path', { d: 'M44 56l34 0M108 56l34 0', ...line, stroke: 'var(--flow)' }),
+      dot(44, 56, 'var(--flow)', 6), dot(78, 56, 'var(--flow)', 6), dot(108, 56, 'var(--flow)', 6), dot(142, 56, 'var(--flow)', 6),
       dot(196, 56, 'var(--pass)', 20),
       s('path', { d: 'M196 22v-12M168 32l-8-8M224 32l-8-8', ...line, stroke: 'var(--pass)' }));
   }

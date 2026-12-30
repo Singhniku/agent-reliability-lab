@@ -283,4 +283,3 @@ W.glossary = (root) => {
   root.append(h('div', { class: 'search', style: 'max-width:20rem;margin-bottom:.8rem' }, box), grid);
 };
 
-start();

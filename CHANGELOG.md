@@ -9,9 +9,11 @@ the package.
 ### Added — 2026-12-30
 
 - **Documentation site**, `docs/index.html`: 19 pages with animated diagrams,
-  replayable real calls and charts that can be operated. One file, no server,
-  built by `make docs`. Every number comes from the run stores through
-  `make docs-data`.
+  replayable real calls and charts that can be operated. A cartoon caller,
+  robot and marker act out a real result, the 93 jobs sit on a globe that can
+  be spun, and a guided tour walks the pages. Dark and light looks. One file,
+  no server, built by `make docs`. Every number comes from the run stores
+  through `make docs-data`.
 - **README pictures**, generated from the same numbers.
 - **A blind spot of the grader is now written down.** One passing call told the
   caller a wrong balance; only the monthly figure was checked. Scores are

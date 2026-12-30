@@ -1,4 +1,4 @@
-![A caller, an AI agent, its tools and a marker, with five lamps showing five tries](docs/img/banner.svg)
+![A cartoon caller, a robot agent and an owl that marks the call, with five lamps for five tries](docs/img/banner.svg)
 
 # Agent Reliability Lab
 

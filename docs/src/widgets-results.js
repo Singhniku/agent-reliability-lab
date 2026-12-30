@@ -169,7 +169,7 @@ W.failures = (root) => {
   function pick(mode) {
     rows.forEach((r, i) => r.setAttribute('aria-pressed', String(modes[i] === mode)));
     const example = D.traces.find((t) => t.why === mode);
-    swap(panel, h('h3', null, FAILURE[mode][0]), h('p', null, FAILURE[mode][1]),
+    swap(panel, portrait('robot', 'sad', 96), h('h3', null, FAILURE[mode][0]), h('p', null, FAILURE[mode][1]),
       h('p', { class: 'muted' }, 'Label in the code: ', h('code', null, mode), '. Calls with it: ',
         MODELS.map((m) => `${m.name} ${count(m, mode)}`).join(', '), '.'),
       example ? h('button', { class: 'btn', type: 'button', onclick: () => { PLAYER.open = mode; location.hash = '#replay'; } }, 'Watch a real example') : null);

@@ -9,108 +9,181 @@ W.hero = (root, page) => {
       if (right >= 2 && right <= 4) mixed.push({ task, model: m, right });
     }
   }
-  const first = mixed.findIndex((x) => x.task.id === 'reading-submit-ACC-5002' && x.model.id === MODELS[2].id);
-  let at = Math.max(0, first);
+  let at = Math.max(0, mixed.findIndex((x) => x.task.id === 'reading-submit-ACC-5002' && x.model.id === MODELS[2].id));
   let turn = 0;
 
-  const node = (x, y, w, title, sub) => s('g', { class: 'node' },
-    s('rect', { x, y, width: w, height: 66, rx: 14 }),
-    s('text', { x: x + w / 2, y: y + 30, 'text-anchor': 'middle' }, title),
-    s('text', { x: x + w / 2, y: y + 49, 'text-anchor': 'middle', class: 'sub' }, sub));
   const WIDE = {
-    view: '0 0 990 264',
-    nodes: [[8, 100, 130], [214, 100, 150], [452, 18, 156], [452, 182, 156], [682, 100, 140]],
-    paths: { ask: 'M138 133H214', tool: 'M364 118C414 118 404 51 452 51', record: 'M530 84V182', done: 'M364 133H682' },
-    lamp: (i) => [930, 30 + i * 52],
-    feed: (i) => `M822 133C868 133 866 ${30 + i * 52} 913 ${30 + i * 52}`,
-    mark: (i) => [962, 35 + i * 52],
+    view: [990, 392], floor: 288, label: 368,
+    caller: [120, 252], robot: [388, 246], cabinet: [574, 262], owl: [800, 250],
+    say: { caller: [18, 92, 232, 120], robot: [286, 66, 204, 388], owl: [704, 132, 170, 800] },
+    ask: 'M176 236Q260 168 330 224', tool: 'M448 236Q498 190 540 232', done: 'M440 214Q610 120 752 222',
+    string: 'M560 14Q765 70 974 14', lamp: (i) => { const x = 604 + i * 82; const u = (x - 560) / 414; return [x, 14 + 112 * u * (1 - u)]; },
+    up: (x, y) => `M800 188Q${(800 + x) / 2} 150 ${x} ${y + 30}`,
   };
   const TALL = {
-    view: '0 0 360 480',
-    nodes: [[105, 4, 150], [105, 104, 150], [6, 206, 154], [6, 310, 154], [200, 206, 154]],
-    paths: { ask: 'M180 70V104', tool: 'M150 170C150 192 83 184 83 206', record: 'M83 272V310', done: 'M210 170C210 192 277 184 277 206' },
-    lamp: (i) => [60 + i * 60, 440],
-    feed: (i) => `M277 272V400H${60 + i * 60}V423`,
-    mark: (i) => [56 + i * 60, 476],
+    view: [360, 668], floor: 560, label: 660,
+    caller: [70, 238], robot: [266, 396], cabinet: [80, 566], owl: [276, 578],
+    say: { caller: [126, 134, 226, 100], robot: [14, 312, 172, 204], owl: [96, 470, 132, 256] },
+    ask: 'M124 238Q230 210 262 290', tool: 'M212 420Q110 440 92 506', done: 'M322 418Q352 480 306 524',
+    string: 'M8 12Q180 64 352 12', lamp: (i) => { const x = 40 + i * 70; const u = (x - 8) / 344; return [x, 12 + 104 * u * (1 - u)]; },
+    up: (x, y) => `M320 520C368 430 368 170 ${x} ${y + 30}`,
   };
+
   const holder = h('div', { class: 'hero-scroll' });
-  let caller; let agent; let tools; let records; let marker; let segments; let bulbs; let pulse;
+  let cast; let says; let paths; let bulbs; let packet; let drawers;
+
+  const link = (node, hash, name) => {
+    node.classList.add('tap');
+    node.setAttribute('role', 'link');
+    node.setAttribute('tabindex', 0);
+    node.setAttribute('aria-label', name);
+    node.addEventListener('click', () => { location.hash = hash; });
+    node.addEventListener('keydown', (e) => { if (e.key === 'Enter') location.hash = hash; });
+    bindTip(node, name);
+    return node;
+  };
+  const put = ([x, y], child, bob) => s('g', { transform: `translate(${x} ${y})` }, bob ? s('g', { class: 'bob' }, child) : child);
+  const ring = (x, y) => [s('ellipse', { class: 'ring', cx: x, cy: y, rx: 58, ry: 13 }), s('ellipse', { cx: x, cy: y, rx: 40, ry: 8, fill: 'var(--accent)', opacity: 0.16 })];
+
+  const cabinet = () => {
+    drawers = [0, 1, 2].map((i) => s('rect', { class: 'drawer', x: -32, y: -38 + i * 31, width: 64, height: 26, rx: 6 }));
+    return s('g', { class: 'cabinet' },
+      s('rect', { x: -40, y: -48, width: 80, height: 108, rx: 12, fill: 'var(--c-gear)', stroke: 'var(--c-line)', 'stroke-width': 3 }),
+      drawers, [0, 1, 2].map((i) => s('rect', { x: -10, y: -28 + i * 31, width: 20, height: 5, rx: 2.5, fill: 'var(--c-glow)' })));
+  };
+
   const build = () => {
     const L = narrow() ? TALL : WIDE;
-    const names = [['Caller', 'asks for a job'], ['AI agent', 'decides what to do'], ['Tools', 'look or change'], ['Company records', 'customers, bills'], ['Marker', 'right or wrong?']];
-    [caller, agent, tools, records, marker] = L.nodes.map(([x, y, w], i) => node(x, y, w, ...names[i]));
-    const wire = (d) => [s('path', { class: 'wire', d }), s('path', { class: 'flow', d })];
-    segments = Object.fromEntries(Object.entries(L.paths).map(([k, d]) => [k, s('path', { d, fill: 'none' })]));
-    bulbs = [0, 1, 2, 3, 4].map((i) => s('circle', { class: 'bulb', cx: L.lamp(i)[0], cy: L.lamp(i)[1], r: 17 }));
-    pulse = s('circle', { class: 'pulse', r: 9, cx: -20, cy: -20 });
-    swap(holder, s('svg', { class: 'hero-svg', viewBox: L.view, role: 'img', 'aria-label': 'A caller talks to an AI agent, which uses tools on the company records. A marker lights one lamp per try.' },
-      ...Object.values(L.paths).flatMap(wire),
-      ...[0, 1, 2, 3, 4].map((i) => s('path', { class: 'wire', d: L.feed(i) })),
-      ...Object.values(segments), caller, agent, tools, records, marker, ...bulbs,
-      ...[0, 1, 2, 3, 4].map((i) => s('text', { x: L.mark(i)[0], y: L.mark(i)[1], class: 'sub' }, `${i + 1}`)), pulse));
+    const [W_, H_] = L.view;
+    const random = seeded(5);
+    const floor = [];
+    for (let i = -8; i <= 8; i += 1) floor.push(s('line', { x1: W_ / 2 + i * 34, y1: L.floor, x2: W_ / 2 + i * 150, y2: H_ }));
+    for (const step of [0, 12, 30, 56, 92]) floor.push(s('line', { x1: 0, y1: L.floor + step, x2: W_, y2: L.floor + step }));
+
+    cast = { caller: caller(), robot: robot('idle'), owl: owl('idle') };
+    says = Object.fromEntries(Object.entries(L.say).map(([k, v]) => [k, bubble(...v)]));
+    paths = Object.fromEntries(['ask', 'tool', 'done'].map((k) => [k, s('path', { class: 'beam', d: L[k] })]));
+    bulbs = [0, 1, 2, 3, 4].map((i) => {
+      const [x, y] = L.lamp(i);
+      return s('g', { class: 'bulb' },
+        s('line', { x1: x, y1: y, x2: x, y2: y + 12, stroke: 'var(--ink-2)', 'stroke-width': 2.5 }),
+        s('rect', { x: x - 7, y: y + 10, width: 14, height: 9, rx: 2, fill: 'var(--c-gear)' }),
+        s('path', { class: 'glass', d: `M${x - 8} ${y + 19}C${x - 26} ${y + 32} ${x - 17} ${y + 58} ${x} ${y + 58}C${x + 17} ${y + 58} ${x + 26} ${y + 32} ${x + 8} ${y + 19}Z` }),
+        s('path', { class: 'tick', d: '', transform: `translate(${x} ${y + 40})` }),
+        s('text', { x, y: y + 76, 'text-anchor': 'middle', class: 'sub' }, `try ${i + 1}`));
+    });
+    packet = s('g', { class: 'packet' },
+      s('circle', { r: 15, fill: 'var(--accent)', opacity: 0.25 }),
+      s('rect', { x: -7, y: -7, width: 14, height: 14, rx: 3, fill: 'var(--accent)', transform: 'rotate(45)' }));
+    packet.style.display = 'none';
+
+    const names = [[L.caller, 'Caller'], [L.robot, 'AI agent'], [L.cabinet, 'Company records'], [L.owl, 'Marker']];
+    const svg = s('svg', { class: 'hero-svg', viewBox: `0 0 ${W_} ${H_}`, role: 'group', 'aria-label': 'A caller talks to a robot agent, which looks things up. An owl marks the call and one lamp lights for each try.' },
+      s('defs', null, s('linearGradient', { id: 'sky', x1: 0, y1: 0, x2: 0, y2: 1 },
+        s('stop', { offset: 0, style: 'stop-color:var(--sky-1)' }), s('stop', { offset: 1, style: 'stop-color:var(--sky-2)' }))),
+      s('rect', { width: W_, height: H_, rx: 22, fill: 'url(#sky)' }),
+      s('g', null, Array.from({ length: 46 }, () => s('circle', { class: 'star', cx: random() * W_, cy: random() * L.floor * 0.9, r: 0.6 + random() * 1.6, style: `animation-delay:${random() * 4}s` }))),
+      s('g', { class: 'floor' }, floor),
+      s('path', { d: L.string, fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': 2.5 }),
+      link(s('g', null, bulbs), '#passk', 'Five lamps, one per try. Open the reliability score.'),
+      names.map(([[x], ], i) => ring(x, narrow() ? [316, 478, 634, 645][i] : 330)),
+      Object.values(paths),
+      link(put(L.cabinet, cabinet()), '#company', 'Company records. Open the pretend company.'),
+      link(put(L.caller, cast.caller, true), '#tasks', 'The caller. Open the 93 jobs.'),
+      link(put(L.robot, cast.robot, true), '#replay', 'The AI agent. Watch a real call.'),
+      link(put(L.owl, cast.owl, true), '#grading', 'The marker. See how a call is marked.'),
+      narrow() ? null : names.map(([[x], name]) => s('text', { x, y: L.label, 'text-anchor': 'middle' }, name)),
+      Object.values(says), packet);
+    swap(holder, svg);
+    return L;
   };
-  build();
+  let layout = build();
 
   const title = h('p', { class: 'muted' });
-  const says = h('p', { class: 'says', 'aria-live': 'polite' });
+  const status = h('p', { class: 'says', 'aria-live': 'polite' });
   const again = h('button', { class: 'btn', type: 'button' }, 'Run it again');
   const other = h('button', { class: 'btn quiet', type: 'button' }, 'Try another job');
-  root.append(h('div', { class: 'board hero-board' }, title, holder, says, h('div', { class: 'row' }, again, other)));
+  root.append(h('div', { class: 'board hero-board' }, title, holder, status, h('div', { class: 'row' }, again, other),
+    h('p', { class: 'muted' }, 'The job and the five results are real. What the characters say is a cartoon. Press any of them to dig in.')));
 
-  const light = (...live) => {
-    for (const n of [caller, agent, tools, records, marker]) n.classList.toggle('live', live.includes(n));
-  };
-  const travel = (path, ms, backwards, token) => new Promise((done) => {
+  const travel = (d, ms, backwards, token) => new Promise((done) => {
     if (STILL) return done();
+    const path = s('path', { d });
     const length = path.getTotalLength();
     const began = performance.now();
+    packet.style.display = '';
     const step = (now) => {
       if (token !== turn) return done();
       const t = Math.min(1, (now - began) / ms);
-      const p = path.getPointAtLength(length * (backwards ? 1 - t : t));
-      pulse.setAttribute('cx', p.x);
-      pulse.setAttribute('cy', p.y);
+      const e = t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
+      const p = path.getPointAtLength(length * (backwards ? 1 - e : e));
+      packet.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${t * 360})`);
       if (t < 1) requestAnimationFrame(step);
-      else done();
+      else { packet.style.display = 'none'; done(); }
     };
     requestAnimationFrame(step);
   });
+  const light = (i, ok) => {
+    bulbs[i].setAttribute('class', `bulb ${ok ? 'ok' : 'bad'}`);
+    bulbs[i].querySelector('.tick').setAttribute('d', ok ? 'M-7 0l5 5 9-10' : 'M-6 -6l12 12M6 -6l-12 12');
+  };
 
   const play = async () => {
     turn += 1;
     const token = turn;
+    const live = () => token === turn;
     const { task, model, right } = mixed[at];
     const outcomes = task.outcomes[model.id];
     title.textContent = `A real result: ${model.name} on the job “${task.title}”, tried five times.`;
-    for (const b of bulbs) b.setAttribute('class', 'bulb');
-    for (let i = 0; i < 5; i += 1) {
-      if (token !== turn) return;
-      says.textContent = `Try ${i + 1} of 5.`;
-      light(caller);
-      await travel(segments.ask, 260, false, token);
-      light(agent);
-      await travel(segments.tool, 240, false, token);
-      light(tools);
-      await travel(segments.record, 220, false, token);
-      light(records);
-      await travel(segments.record, 180, true, token);
-      await travel(segments.tool, 180, true, token);
-      light(agent);
-      await travel(segments.done, 300, false, token);
-      light(marker);
-      await sleep(160);
-      if (token !== turn) return;
-      bulbs[i].setAttribute('class', `bulb ${outcomes[i] ? 'ok' : 'bad'}`);
-      says.textContent = `Try ${i + 1} of 5: ${outcomes[i] ? 'done right' : 'done wrong'}.`;
+    for (const b of bulbs) { b.setAttribute('class', 'bulb'); b.querySelector('.tick').setAttribute('d', ''); }
+    const goal = task.goal.length > 70 ? `${task.goal.slice(0, 68)}…` : task.goal;
+    says.caller.say(goal);
+    says.owl.say('');
+    for (let i = 0; i < 5 && live(); i += 1) {
+      /* The first try plays slowly enough to follow; the rest hurry. */
+      const pace = i === 0 ? 1 : 0.5;
+      status.textContent = `Try ${i + 1} of 5.`;
+      setRobot(cast.robot, 'idle');
+      setOwl(cast.owl, 'idle');
+      says.robot.say('');
+      says.owl.say('');
+      await travel(layout.ask, 420 * pace, false, token);
+      if (!live()) return;
+      setRobot(cast.robot, 'think');
+      says.robot.say('Let me check.');
+      await travel(layout.tool, 320 * pace, false, token);
+      if (!live()) return;
+      drawers[i % 3].classList.add('open');
+      await sleep(180 * pace);
+      await travel(layout.tool, 280 * pace, true, token);
+      for (const d of drawers) d.classList.remove('open');
+      if (!live()) return;
+      setRobot(cast.robot, 'talk');
+      says.robot.say('I think that is done.');
+      await travel(layout.done, 420 * pace, false, token);
+      if (!live()) return;
+      says.owl.say('Checking…');
+      await sleep(240 * pace);
+      await travel(layout.up(...layout.lamp(i)), 320 * pace, false, token);
+      if (!live()) return;
+      light(i, outcomes[i]);
+      setOwl(cast.owl, outcomes[i] ? 'happy' : 'sad');
+      setRobot(cast.robot, outcomes[i] ? 'happy' : 'sad');
+      says.owl.say(outcomes[i] ? 'Right!' : 'Wrong.');
+      status.textContent = `Try ${i + 1} of 5: ${outcomes[i] ? 'done right' : 'done wrong'}.`;
+      await sleep(520 * pace);
     }
-    light();
-    pulse.setAttribute('cx', -20);
-    says.textContent = `Right ${right} times out of 5. A single test could easily have shown you only the good side.`;
+    if (!live()) return;
+    if (STILL) outcomes.forEach((ok, i) => light(i, ok));
+    setRobot(cast.robot, right >= 4 ? 'happy' : 'sad');
+    says.robot.say('');
+    says.owl.say(`Right ${right} of 5.`);
+    status.textContent = `Right ${right} times out of 5. A single test could easily have shown you only the good side.`;
   };
   again.addEventListener('click', play);
   other.addEventListener('click', () => { at = (at + 7) % mixed.length; play(); });
   page.addEventListener('shown', play);
-  document.addEventListener('layoutchange', () => { build(); if (onScreen(root)) play(); });
+  document.addEventListener('layoutchange', () => { layout = build(); if (onScreen(root)) play(); });
 };
 
 W.stats = (root) => {
@@ -190,7 +263,7 @@ W.series = (root) => {
     sw.arm.setAttribute('y2', closed ? 75 : 48);
     sw.arm.setAttribute('stroke', closed ? 'var(--pass)' : 'var(--fail)');
   };
-  const power = (on, segment) => { for (const line of wires[segment]) line.setAttribute('stroke', on ? 'var(--copper)' : 'var(--wire)'); };
+  const power = (on, segment) => { for (const line of wires[segment]) line.setAttribute('stroke', on ? 'var(--flow)' : 'var(--wire)'); };
   const reset = () => {
     switches.forEach((sw, i) => { flip(i, false); sw.arm.setAttribute('stroke', 'var(--ink)'); });
     wires.forEach((_, i) => power(false, i));

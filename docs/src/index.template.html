@@ -7,12 +7,14 @@
 <meta name="claude:search" content="Interactive documentation for the Agent Reliability Lab, a project that measures whether an AI agent gets the same job right every time. Animated diagrams, real replayed calls, and charts you can operate.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Exo+2:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 {{CSS}}
 </style>
 </head>
 <body>
+<canvas id="backdrop" aria-hidden="true"></canvas>
+<div id="readbar" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to the page</a>
 
 <div class="topbar">
@@ -29,14 +31,15 @@
   </div>
   <nav id="nav"></nav>
   <div class="railfoot">
+    <div data-tour></div>
     <div class="meter" title="How many pages you have opened">
       <div class="meterbar"><i id="meterfill"></i></div>
       <span id="metertext"></span>
     </div>
     <div class="themes" role="group" aria-label="Colour theme">
-      <button data-theme-set="auto">Auto</button>
-      <button data-theme-set="light">Light</button>
       <button data-theme-set="dark">Dark</button>
+      <button data-theme-set="light">Light</button>
+      <button data-theme-set="auto">Auto</button>
     </div>
     <a class="repo" href="https://github.com/Singhniku/agent-reliability-lab">Code on GitHub</a>
   </div>
@@ -49,6 +52,7 @@
 <section class="page" id="overview" data-group="Start here" data-title="Overview" data-keys="home summary what is this agent reliability">
   <h1 class="hero">Will an AI agent get it right <em>every</em> time?</h1>
   <p class="lead">This lab gives an AI agent the same customer phone call five times over and watches what happens. Then it asks how the failures happen, and whether trouble can be spotted early enough to pass the call to a person.</p>
+  <p class="tourrow" data-tour></p>
   <div data-w="hero"></div>
   <div data-w="stats"></div>
   <h2>Where do you want to go?</h2>
@@ -98,7 +102,7 @@
 
 <section class="page" id="tasks" data-group="The experiment" data-title="The 93 jobs" data-keys="tasks suite heatmap categories difficulty">
   <h1>The 93 jobs</h1>
-  <p class="lead">Each square is one job a caller asks for. The greener it is, the more of its five tries the model got right. Press a square to open it.</p>
+  <p class="lead">Every job a caller can ask for, as a dot on a globe and as a square below it. The greener and brighter, the more of its five tries the model got right. Press one to open it.</p>
   <div data-w="taskgrid"></div>
   <details class="hood"><summary>How the jobs were made and checked</summary>
     <p>The jobs are generated from the seeded data in <code>src/arlab/tasks/suite.py</code>. A test requires that a perfect answer-key agent can solve all 93, so no job is impossible. That test found five real bugs the first time it ran.</p>

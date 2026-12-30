@@ -6,7 +6,190 @@ const describeChange = (c) => {
   return `${what} ${c.table.replaceAll('_', ' ')}${details ? `: ${details}` : ''}`;
 };
 
-W.taskgrid = (root) => {
+/* The 93 jobs as points on a globe. Drag to spin, press a point to open the job. */
+function globe(getModel, getChosen, onPick) {
+  const canvas = h('canvas', { class: 'globe', role: 'img', 'aria-label': 'A spinning globe with one dot for each of the 93 jobs. The squares below are the same jobs as buttons.' });
+  const order = Object.keys(CATEGORY).flatMap((key) => D.tasks.filter((t) => t.category === key));
+  const points = order.map((task, i) => {
+    /* Spread evenly over a sphere; each kind of job becomes a band from top to bottom. */
+    const y = 1 - ((i + 0.5) * 2) / order.length;
+    const r = Math.sqrt(1 - y * y);
+    return { task, x: Math.cos(i * 2.399963) * r, y, z: Math.sin(i * 2.399963) * r };
+  });
+  let yaw = 0.5;
+  let pitch = 0.22;
+  let drag = null;
+  let hover = null;
+  let running = false;
+  let shown = [];
+  let tone = {};
+  const paint = () => {
+    const css = getComputedStyle(document.documentElement);
+    tone = Object.fromEntries(['--pass', '--wire', '--accent', '--ink', '--ink-2', '--human', '--f-body'].map((n) => [n, css.getPropertyValue(n).trim()]));
+  };
+
+  function draw() {
+    if (!onScreen(canvas)) return;
+    if (!tone['--pass']) paint();
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    const ratio = Math.min(2, window.devicePixelRatio || 1);
+    if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+    }
+    const g = canvas.getContext('2d');
+    g.setTransform(ratio, 0, 0, ratio, 0, 0);
+    g.clearRect(0, 0, width, height);
+    const labels = width > 640;
+    const cx = labels ? width * 0.6 : width / 2;
+    const cy = height / 2;
+    const radius = Math.min(labels ? width * 0.3 : width * 0.4, height * 0.4);
+    const turnPoint = (x, y, z) => {
+      const x1 = x * Math.cos(yaw) - z * Math.sin(yaw);
+      const z1 = x * Math.sin(yaw) + z * Math.cos(yaw);
+      const y2 = y * Math.cos(pitch) - z1 * Math.sin(pitch);
+      const z2 = y * Math.sin(pitch) + z1 * Math.cos(pitch);
+      const near = 1 / (1 - z2 * 0.22);
+      return { sx: cx + x1 * radius * near, sy: cy - y2 * radius * near, depth: z2, near };
+    };
+    const halo = g.createRadialGradient(cx, cy, radius * 0.2, cx, cy, radius * 1.5);
+    halo.addColorStop(0, 'rgba(63,224,255,.16)');
+    halo.addColorStop(1, 'rgba(63,224,255,0)');
+    g.fillStyle = halo;
+    g.fillRect(cx - radius * 1.6, cy - radius * 1.6, radius * 3.2, radius * 3.2);
+    /* faint rings give the globe its shape */
+    g.lineWidth = 1;
+    for (const lat of [-0.66, -0.33, 0, 0.33, 0.66]) {
+      const r = Math.sqrt(1 - lat * lat);
+      for (let step = 0; step < 72; step += 1) {
+        const a = turnPoint(Math.cos((step / 72) * 6.283) * r, lat, Math.sin((step / 72) * 6.283) * r);
+        const b = turnPoint(Math.cos(((step + 1) / 72) * 6.283) * r, lat, Math.sin(((step + 1) / 72) * 6.283) * r);
+        g.strokeStyle = tone['--wire'];
+        g.globalAlpha = a.depth > 0 ? 0.55 : 0.18;
+        g.beginPath();
+        g.moveTo(a.sx, a.sy);
+        g.lineTo(b.sx, b.sy);
+        g.stroke();
+      }
+    }
+    const model = getModel();
+    shown = points.map((p) => ({ ...turnPoint(p.x, p.y, p.z), task: p.task, right: p.task.outcomes[model].reduce((a, b) => a + b, 0) }))
+      .sort((a, b) => a.depth - b.depth);
+    for (const p of shown) {
+      const front = 0.3 + 0.7 * ((p.depth + 1) / 2);
+      const size = (3.4 + p.right * 1.5) * p.near;
+      g.globalAlpha = front;
+      g.beginPath();
+      g.arc(p.sx, p.sy, size, 0, 6.283);
+      if (p.right) {
+        g.shadowColor = tone['--pass'];
+        g.shadowBlur = 5 + p.right * 4;
+        g.fillStyle = tone['--pass'];
+        g.globalAlpha = front * (0.4 + p.right * 0.15);
+        g.fill();
+        g.shadowBlur = 0;
+      } else {
+        g.strokeStyle = tone['--ink-2'];
+        g.lineWidth = 1.4;
+        g.stroke();
+      }
+      if (p.task === getChosen() || p === hover || (hover && p.task === hover.task)) {
+        g.globalAlpha = 1;
+        g.strokeStyle = tone['--accent'];
+        g.lineWidth = 2.5;
+        g.beginPath();
+        g.arc(p.sx, p.sy, size + 6, 0, 6.283);
+        g.stroke();
+      }
+    }
+    g.globalAlpha = 1;
+    if (labels) {
+      let done = 0;
+      g.font = `600 13px ${tone['--f-body']}`;
+      g.textAlign = 'left';
+      for (const [key, [name]] of Object.entries(CATEGORY)) {
+        const count = D.tasks.filter((t) => t.category === key).length;
+        const mid = 1 - ((done + count / 2) * 2) / order.length;
+        done += count;
+        const y = cy - mid * radius * 0.98;
+        g.fillStyle = tone['--ink'];
+        g.fillText(name, 18, y + 4);
+        const from = 26 + g.measureText(name).width;
+        g.strokeStyle = tone['--wire'];
+        g.lineWidth = 1;
+        g.setLineDash([3, 4]);
+        g.beginPath();
+        g.moveTo(from, y);
+        g.lineTo(cx - radius * Math.sqrt(1 - mid * mid) - 16, y);
+        g.stroke();
+        g.setLineDash([]);
+      }
+    }
+  }
+
+  const loop = () => {
+    if (!onScreen(canvas)) { running = false; return; }
+    if (!drag && !hover) yaw += 0.0032;
+    draw();
+    requestAnimationFrame(loop);
+  };
+  const begin = () => {
+    paint();
+    if (STILL) { draw(); return; }
+    if (running) return;
+    running = true;
+    requestAnimationFrame(loop);
+  };
+  const find = (e) => {
+    const box = canvas.getBoundingClientRect();
+    const x = e.clientX - box.left;
+    const y = e.clientY - box.top;
+    let best = null;
+    let near = 18;
+    for (const p of shown) {
+      const d = Math.hypot(p.sx - x, p.sy - y) - (p.depth > 0 ? 3 : 0);
+      if (d < near) { near = d; best = p; }
+    }
+    return best;
+  };
+  canvas.addEventListener('pointerdown', (e) => {
+    drag = { x: e.clientX, y: e.clientY, moved: 0 };
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (drag) {
+      const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      drag.moved += Math.abs(dx) + Math.abs(dy);
+      drag.x = e.clientX;
+      drag.y = e.clientY;
+      yaw += dx * 0.008;
+      pitch = Math.min(1.1, Math.max(-1.1, pitch + dy * 0.006));
+      hideTip();
+    } else {
+      hover = find(e);
+      canvas.style.cursor = hover ? 'pointer' : 'grab';
+      if (hover) showTip(e.clientX, e.clientY, `${hover.task.title}. ${hover.right} of 5 right. Press to open.`);
+      else hideTip();
+    }
+    if (STILL) draw();
+  });
+  canvas.addEventListener('pointerup', (e) => {
+    const tap = drag && drag.moved < 6;
+    drag = null;
+    const hit = tap ? find(e) : null;
+    if (hit) onPick(hit.task);
+    if (STILL) draw();
+  });
+  canvas.addEventListener('pointercancel', () => { drag = null; });
+  canvas.addEventListener('pointerleave', () => { hover = null; hideTip(); if (STILL) draw(); });
+  document.addEventListener('themechange', () => { paint(); draw(); });
+  window.addEventListener('resize', draw);
+  return { el: canvas, begin, draw };
+}
+
+W.taskgrid = (root, page) => {
   let model = MODELS[2].id;
   let category = 'all';
   let chosen = D.tasks.find((t) => t.id === 'reading-submit-ACC-5002') || D.tasks[0];
@@ -44,7 +227,7 @@ W.taskgrid = (root) => {
         const n = score(t, model);
         order += 1;
         const tile = h('button', {
-          class: `tile p${n}`, type: 'button', style: `animation-delay:${order * 6}ms`,
+          class: `tile p${n}`, type: 'button', style: `animation-delay:${order * 6}ms`, 'data-task': t.id,
           'aria-label': `${t.title}: ${n} of 5 right`, 'aria-pressed': String(t === chosen),
           onclick: () => {
             chosen = t;
@@ -60,8 +243,17 @@ W.taskgrid = (root) => {
     }));
   };
 
+  const map = globe(() => model, () => chosen, (task) => {
+    chosen = task;
+    for (const other of groups.querySelectorAll('.tile')) other.setAttribute('aria-pressed', String(other.dataset.task === task.id));
+    openTask();
+    map.draw();
+    detail.scrollIntoView({ block: 'nearest', behavior: STILL ? 'auto' : 'smooth' });
+  });
+  page.addEventListener('shown', map.begin);
   root.append(
-    chips(MODELS.map((m) => [m.id, m.name, m.color]), model, (v) => { model = v; draw(); }, 'Model'),
+    chips(MODELS.map((m) => [m.id, m.name, m.color]), model, (v) => { model = v; draw(); map.draw(); }, 'Model'),
+    h('div', { class: 'board globe-board' }, map.el, h('p', { class: 'muted' }, 'Drag to spin. A bigger, brighter dot means more of the five tries were right. A hollow dot was never done right.')),
     chips([['all', 'All jobs'], ...Object.entries(CATEGORY).map(([k, [n]]) => [k, n])], category, (v) => { category = v; draw(); }, 'Kind of job'),
     h('div', { class: 'legend' }, [0, 1, 2, 3, 4, 5].map((n) => h('span', null, h('i', { class: `tile p${n}`, style: 'width:16px;height:16px;animation:none' }), `${n} right`))),
     summary, groups, detail);
@@ -85,11 +277,14 @@ W.replay = (root, page) => {
   const about = h('div', null);
   const verdict = h('div', { class: 'verdict', 'aria-live': 'polite' });
   const playButton = h('button', { class: 'btn', type: 'button' }, 'Play');
+  const aside = h('div', null);
 
   const bubble = (step) => {
     if (step.kind === 'message') {
       const who = step.role === 'user' ? 'Caller' : 'Agent';
-      return h('div', { class: `msg ${step.role === 'user' ? 'user' : 'agent'}` }, h('small', null, who), step.text || '(said nothing)');
+      const role = step.role === 'user' ? 'user' : 'agent';
+      return h('div', { class: `turn ${role}` }, role === 'user' ? portrait('caller', 'idle', 42) : portrait('head', 'talk', 46),
+        h('div', { class: `msg ${role}` }, h('small', null, who), step.text || '(said nothing)'));
     }
     if (step.kind === 'tool_call') {
       const args = Object.entries(step.args).map(([k, v]) => `${k}: ${v}`).join(', ');
@@ -102,19 +297,26 @@ W.replay = (root, page) => {
     return h('div', { class: 'msg agent' }, h('small', null, 'Agent thinks'), step.text);
   };
 
+  /* The robot beside the call shows what is happening. */
+  const face = robot('idle');
+  const stage = s('svg', { class: 'replayface', viewBox: '-66 -102 132 180', 'aria-hidden': 'true' }, s('g', { class: 'bob' }, face));
+  const moodFor = (step) => (step.kind === 'tool_call' ? (step.ok ? 'think' : 'sad') : step.kind === 'message' && step.role !== 'user' ? 'talk' : 'idle');
+
   const finish = () => {
+    setRobot(face, trace.success ? 'happy' : 'sad');
     const rows = [['db', 'Records came out right'], ['comm', 'Caller was told what was needed'], ['policy', 'No rule broken']];
     swap(verdict, 
       h('div', { class: `stamp ${trace.success ? 'ok' : 'bad'}` }, trace.success ? 'Done right' : 'Done wrong'),
       ...rows.map(([key, text]) => h('div', { class: 'row' }, lamp(trace[key] ? 'ok' : 'bad', `${text}: ${trace[key] ? 'yes' : 'no'}`), h('span', null, text))),
       h('div', { class: 'muted' }, STOP[trace.stop] || trace.stop, '.'),
-      trace.failures.length ? h('div', { class: 'row', style: 'flex-wrap:wrap' }, trace.failures.map((f) => h('span', { class: 'tag' }, (FAILURE[f] || [f])[0]))) : null,
-      trace.note ? h('p', { class: 'note' }, trace.note) : null);
+      trace.failures.length ? h('div', { class: 'row', style: 'flex-wrap:wrap' }, trace.failures.map((f) => h('span', { class: 'tag' }, (FAILURE[f] || [f])[0]))) : null);
+    if (trace.note) swap(aside, h('p', { class: 'note' }, trace.note));
   };
 
   const progress = () => { scrub.style.width = pct(at / trace.steps.length); };
   const add = () => {
     if (at >= trace.steps.length) return false;
+    setRobot(face, moodFor(trace.steps[at]));
     feed.append(bubble(trace.steps[at]));
     feed.scrollTop = feed.scrollHeight;
     at += 1;
@@ -126,7 +328,9 @@ W.replay = (root, page) => {
   const reset = () => {
     stop();
     at = 0;
+    setRobot(face, 'idle');
     swap(feed);
+    swap(aside);
     swap(verdict, h('p', { class: 'muted' }, 'The mark appears when the call ends.'));
     progress();
     playButton.textContent = 'Play';
@@ -161,7 +365,8 @@ W.replay = (root, page) => {
           h('button', { class: 'btn quiet', type: 'button', onclick: () => { stop(); add(); } }, 'One step'),
           h('button', { class: 'btn quiet', type: 'button', onclick: () => { stop(); while (add()); playButton.textContent = 'Play again'; } }, 'Show it all'),
           chips([['1', 'Normal'], ['3', 'Fast']], '1', (v) => { speed = Number(v); }, 'Speed'))),
-      h('div', null, about, verdict))));
+      h('div', null, stage, about, verdict)),
+    aside));
   select(trace.why);
   page.addEventListener('shown', () => {
     if (PLAYER.open) { select(PLAYER.open); PLAYER.open = null; play(); }
@@ -199,6 +404,7 @@ W.grading = (root) => {
         card(t.comm, 'What was said', said),
         card(t.policy, 'The rules', broken)),
       h('div', { class: 'equation' },
+        portrait('owl', t.success ? 'happy' : 'sad', 92),
         lamp(t.db ? 'ok' : 'bad'), h('span', null, 'records'), h('span', null, '×'), lamp(t.comm ? 'ok' : 'bad'), h('span', null, 'said'), h('span', null, '='),
         h('span', { class: `stamp ${t.success ? 'ok' : 'bad'}` }, t.success ? 'Right' : 'Wrong')),
       t.note ? h('p', { class: 'note' }, t.note) : null,
@@ -390,7 +596,8 @@ W.bootstrap = (root, page) => {
   root.append(h('div', { class: 'board' },
     chips([['one', 'One model'], ['two', 'Difference between two']], mode, (v) => { mode = v; choosers(); restart(); }, 'What to redraw'),
     pickers,
-    h('p', { class: 'muted' }, 'Each dot is one job. After a redraw: grey was left out, teal picked once, copper twice, red three times or more.'),
+    h('p', { class: 'muted' }, 'Each dot is one job. After a redraw, its colour and size show how often it was picked.'),
+    h('ul', { class: 'dotkey' }, [['', 'left out'], ['hit1', 'once'], ['hit2', 'twice'], ['hit3', 'three times or more']].map(([cls, words]) => h('li', null, h('i', { class: cls }), words))),
     dots,
     h('div', { class: 'row' },
       h('button', { class: 'btn', type: 'button', onclick: many }, 'Redraw 2,000 times'),
