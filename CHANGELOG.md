@@ -21,6 +21,8 @@ the package.
   corrected against the code and data: how much narrower run-level ranges are,
   which model scores the early warning table's last column, the tool count, the
   graphics note and the export sizes (2026-12-31).
+- **Removed `tutorial/explainer.html`.** The documentation site and the README
+  cover the same ground (2026-12-31).
 - **One font (Cabin)**, the portfolio's corners, one spacing value and a plain-language
   pass over the page text, then a second one that removed repeated
   instructions (2026-12-31).

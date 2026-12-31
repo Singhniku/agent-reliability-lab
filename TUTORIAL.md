@@ -432,13 +432,3 @@ Two things I learned the hard way:
 complete result as early as possible. The runs behind *Three real models* in the
 README used `STEP_CAP=12`, and `scripts/gate_interval.py` gives
 each early warning score its range.
-
----
-
-## For a first read: `tutorial/explainer.html`
-
-This file shows how to run the lab. `tutorial/explainer.html` explains why the
-lab exists. It covers the problem, the six pieces, the measured results and what
-a bigger run would cost, for someone meeting the project for the first time.
-Open it in a browser. Its numbers come from the lab's own runs, and it has a grid
-of all 93 jobs.
