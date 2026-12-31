@@ -17,6 +17,10 @@ the package.
 - **The portfolio's calm colours**, light by default with an evening version,
   replacing the dark blue look. The switch shares the portfolio's saved choice
   (2026-12-31).
+- **README and tutorial rewritten** in plain first person. Some claims were
+  corrected against the code and data: how much narrower run-level ranges are,
+  which model scores the early warning table's last column, the tool count, the
+  graphics note and the export sizes (2026-12-31).
 - **One font (Cabin)**, the portfolio's corners, one spacing value and a plain-language
   pass over the page text, then a second one that removed repeated
   instructions (2026-12-31).
