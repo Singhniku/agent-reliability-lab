@@ -264,7 +264,7 @@ make metrics
 ```
 
 > Three `pass^k` tables with 95% ranges, then the agents compared in pairs. If
-> the range of a difference includes zero, it prints *"indistinguishable"* and
+> the range of a difference includes zero, the command prints *"indistinguishable"* and
 > names no winner.
 
 ---
@@ -330,9 +330,9 @@ better than they are.
 | stub-stubborn | 5 | 0.687 | 0.775 |
 | stub-careful | 3 | 0.481 | 0.698 |
 
-For the careful agent after three steps, the steps alone do no better than a coin
+For the careful agent, the first three steps alone do no better than a coin
 toss (AUC 0.481). Its two most common failures, saying something was done when it
-wasn't and stopping too early, happen at the end of a run, so the first three
+wasn't and stopping too early, happen at the end of a run, so those
 steps say little about them. The 0.698 in the last column comes from knowing the
 kind of job. It has learned which jobs are hard, and nothing about whether this
 run is going wrong.
@@ -421,16 +421,16 @@ Two things I learned the hard way:
 
 * A sleeping laptop pauses the sweep. My first overnight run showed 14 hours on
   the clock and under two hours of computing, because the machine went to sleep
-  when idle. Keep it awake and keep the lid open, since a closed lid sleeps
-  anyway. Nothing is lost, because the sweep resumes, but the clock is
+  when idle. Keep it awake and keep the lid open, since closing the lid puts it to
+  sleep anyway. Nothing is lost, because the sweep resumes, but the clock is
   misleading.
 * Running several at once doesn't help on this machine. With 1, 2 and 4 workers I
   measured 34, 37 and 37 tokens a second. One stream already fills the graphics
   chip, so a sweep only gets faster with shorter conversations.
 
 `scripts/local_sweep.sh` runs each model in turn, smallest first, so there is one
-complete result as early as possible. The results under *Three real models* in
-the README were run with `STEP_CAP=12`, and `scripts/gate_interval.py` gives
+complete result as early as possible. The runs behind *Three real models* in the
+README used `STEP_CAP=12`, and `scripts/gate_interval.py` gives
 each early warning score its range.
 
 ---
@@ -438,7 +438,7 @@ each early warning score its range.
 ## For a first read: `tutorial/explainer.html`
 
 This file shows how to run the lab. `tutorial/explainer.html` explains why the
-lab exists: the problem, the six pieces, the measured results and what a bigger
-run would cost. It is written for someone meeting the project for the first time.
+lab exists. It covers the problem, the six pieces, the measured results and what
+a bigger run would cost, for someone meeting the project for the first time.
 Open it in a browser. Its numbers come from the lab's own runs, and it has a grid
 of all 93 jobs.

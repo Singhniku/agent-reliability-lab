@@ -75,7 +75,7 @@ laptop, so the runner has to cope with three things:
 
 - Being killed at any moment, even with `kill -9`. Runs that were half done are
   reset and tried again, and nothing is counted twice.
-- A model provider that fails. The runner waits longer between each retry, and if
+- A model provider that fails. The runner waits longer before each retry, and if
   the call still fails, the run is handed to a person and recorded.
 - Runaway spending. The runner enforces a dollar cap and a step cap itself, so it
   doesn't have to trust the agent.
@@ -108,7 +108,7 @@ Each agent does 93 jobs × 5 tries = 465 runs. The ranges use 10,000 resamples.
 
 </details>
 
-To compare two agents, I compare them job by job on the jobs they share (a paired
+I compare two agents job by job, on the jobs they share (a paired
 bootstrap). If the range of a difference includes zero, I don't report it as a
 difference.
 
@@ -369,7 +369,7 @@ everything.
 | `src/arlab/gate/` | The early warning: its inputs and classifier |
 | `exports/sample/` | A made-up export that fills in every field |
 
-The suite checks itself: a test requires that a perfect solver passes all 93 jobs
+The suite checks itself: a test requires a perfect solver to pass all 93 jobs
 (`tests/test_harness.py::TestSuite`). The first time it ran, it found five real
 bugs. It also means that a job nobody could pass never gets into a sweep.
 
