@@ -455,3 +455,16 @@ h2 { font-size: var(--t-big); }
 /* Columns in the printed output line up on tab stops, since the letters vary in width. */
 pre { tab-size: 72px; font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) { pre { tab-size: 48px; } }
+
+/* ---------- fingers ---------- */
+@font-face { font-family: "Cabin stand-in"; src: local("Helvetica Neue"), local("Arial"), local("Roboto"); size-adjust: 94%; ascent-override: 103%; descent-override: 27%; line-gap-override: 0%; }
+:root { --f-body: "Cabin", "Cabin stand-in", -apple-system, "Segoe UI", Roboto, sans-serif; }
+.page { scroll-margin-top: 72px; }
+@media (pointer: coarse) {
+  .topbar .brand { min-height: 2.5rem; padding-right: var(--space); }
+  input[type="range"] { min-height: 2.5rem; }
+  .navlink, .themes button, .railfoot a, .tree button, .tree summary, .chip, .copy, details.hood summary { min-height: 2.5rem; }
+  .railfoot a { display: inline-flex; align-items: center; }
+  .chip, .copy { display: inline-flex; align-items: center; }
+}
+@media (pointer: coarse) { .tree li button { min-height: 2.25rem; } .term .bar button, .code .copy { min-height: 2.5rem; } }
