@@ -2,7 +2,7 @@
 <style>@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
 <rect width="880" height="348" rx="18" fill="#fbf5ec"/>
 <text x="32" y="44" font-size="22" fill="#4a3a2e" font-weight="800" text-anchor="start">Can the first steps warn of a failure?</text>
-<text x="32" y="68" font-size="14" fill="#66523f" font-weight="500" text-anchor="start">AUC from the steps alone, with 95% range. 0.5 is a coin toss.</text>
+<text x="32" y="68" font-size="14" fill="#66523f" font-weight="500" text-anchor="start">AUC from the steps alone, with 95% ranges. 0.5 is a coin toss.</text>
 <path d="M467.5 84V280" stroke="#bd3826" stroke-width="2.5"/>
 <text x="232" y="105" font-size="14" fill="#4a3a2e" font-weight="500" text-anchor="end">Llama 3.2 3B, 3 steps</text>
 <path d="M517.5 100H720.5" stroke="#3a6ea8" stroke-width="5" stroke-linecap="round"/>
@@ -29,5 +29,5 @@
 <circle cx="484.2" cy="250" r="8" fill="#fbf5ec" stroke="#66523f" stroke-width="3"/>
 <text x="570.675" y="255" font-size="14" fill="#4a3a2e" font-weight="700" text-anchor="start">0.523</text>
 <text x="467.5" y="302" font-size="13" fill="#4a3a2e" font-weight="700" text-anchor="middle">coin toss</text>
-<text x="32" y="328" font-size="13" fill="#66523f" font-weight="500" text-anchor="start">Filled dot: beats a coin. Hollow dot: cannot be told from one.</text>
+<text x="32" y="328" font-size="13" fill="#66523f" font-weight="500" text-anchor="start">Filled dot: better than a coin toss. Hollow dot: cannot be told apart from one.</text>
 </svg>

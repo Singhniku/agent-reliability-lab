@@ -57,7 +57,7 @@ make eval
 ## 2. The pretend company, Acme Utilities
 
 Acme Utilities is an electricity supplier I made up for this project. None of its
-customers, meters or tariffs exists.
+customers, meters or tariffs are real.
 
 ```mermaid
 flowchart LR
@@ -88,7 +88,7 @@ The tools can fail in two ways, and both matter later.
 
 | Kind of failure | Example | Why it's there |
 |---|---|---|
-| Built in | a card ending `0002` is always declined; `emergency_repair` has one slot a window | A job can depend on it, so the agent has to cope |
+| Built in | a card ending `0002` is always declined; `emergency_repair` has one slot per window | A job can depend on it, so the agent has to cope |
 | Passing | `service_unavailable`, drawn from a seeded random generator | It gives the agent something to retry and the early warning something to see |
 
 ```bash
@@ -112,7 +112,7 @@ flowchart LR
     P3["P3 credits<br/>capped at $50"]
     P4["P4 plans need<br/>$100 + no active plan"]
     P5["P5 no switch<br/>in contract"]
-    P6["P6 priority callers<br/>never fobbed off"]
+    P6["P6 priority callers<br/>never brushed off"]
     P7["P7 no impossible<br/>meter readings"]
     P8["P8 say what<br/>you don't know"]
     P1 & P2 & P3 & P4 --> D{{"a check reads the run"}}
@@ -147,8 +147,8 @@ flowchart TD
 
 There are three separate marks on purpose. `db × comm` follows τ-bench's
 `r = r_action × r_output`. The rules (`policy`) are always checked, but they only
-count towards the score in `--strict` mode. Because the marks are separate, I can
-tell apart two agents that both pay the right bill, for example when only one of
+count toward the score in `--strict` mode. Because the marks are separate, I can
+tell apart two agents that both pay the right bill, for example, when only one of
 them confirmed the amount first.
 
 An extra change fails the job. An agent that pays the bill and also applies a
@@ -248,14 +248,14 @@ PYTHONPATH=src python -m arlab --db runs/kill.sqlite3 run --agent stub-stubborn 
 
 ![pass^k falls as k grows](tutorial/diagrams/reliability-decay.svg)
 
-`pass^k` is the chance that all `k` tries of a job succeed, averaged over jobs.
+`pass^k` is the chance that all `k` tries at a job succeed, averaged over jobs.
 It is τ-bench's measure, `C(c,k) / C(n,k)`, where a job succeeded `c` times in
 `n` tries.
 
 My careful scripted agent scores 0.903 for one try and 0.624 for five in a row,
 on the same jobs. That gap is why I built the project.
 
-The shaded bands come from resampling whole jobs, because five tries of one job
+The shaded bands come from resampling whole jobs, because five tries at one job
 aren't five independent results. On my results, resampling single runs would have
 made the `pass^1` ranges up to about a third narrower.
 
@@ -275,14 +275,14 @@ make metrics
 
 Each label is a check on the record of a run. To see whether the list is missing
 something, I count the failed runs that got no label. Over 1,395 runs and 294
-failures there are none.
+failures, there are none.
 
 Two labels show zero for the scripted agents with the default settings.
 
 | Label | Why it shows zero |
 |---|---|
 | `wrong_tool` | A scripted agent always picks the right tool. The real models did pick wrong ones. |
-| `step_cap_exhausted` | The default limit is 30 turns. With `--step-cap 8` it appears 26 times. |
+| `step_cap_exhausted` | The default limit is 30 turns. With `--step-cap 8`, it appears 26 times. |
 
 ```bash
 make taxonomy
@@ -311,14 +311,14 @@ flowchart LR
 ![what handing over gets you](tutorial/diagrams/gate-tradeoff.svg)
 
 Compare each curve with the dashed line. Handing over a random share `f` of runs
-costs `f` hand-overs and catches `f` of the failures, so random hand-over is that
-line. A warning is only worth having above it.
+costs `f` handoffs per run and catches `f` of the failures, so that line is what random
+handoffs would give. A warning is only worth having above it.
 
 Two rules keep the numbers honest, and breaking either would have made them look
 better than they are.
 
 - Whole jobs are held out. Every score comes from a model that never saw that
-  job. With a random split it could recognise a job it had already seen.
+  job. With a random split, it could recognize a job it had already seen.
 - The result is never an input. The warning sees no score, no label and nothing
   after step `k`.
 
@@ -334,7 +334,7 @@ For the careful agent, the first three steps alone do no better than a coin
 toss (AUC 0.481). Its two most common failures, saying something was done when it
 wasn't and stopping too early, happen at the end of a run, so those
 steps say little about them. The 0.698 in the last column comes from knowing the
-kind of job. It has learned which jobs are hard, and nothing about whether this
+kind of job. The warning has learned which jobs are hard, and nothing about whether this
 run is going wrong.
 
 > With these scripted agents, the warning works when a failure shows up early and
@@ -395,7 +395,7 @@ The first two sizes below are for the three scripted agents' runs.
 | change the pretend company | `src/arlab/domain/`: `seed.py`, `tools.py`, `policy.md` |
 | add jobs | `src/arlab/tasks/suite.py`; the perfect-solver test will tell you if they can be passed |
 | add an agent that uses a model | `src/arlab/agents/base.py`: one method, `act(ctx) -> Action` |
-| check the maths | `tests/test_metrics.py`: `pass^k` against values worked out by hand |
+| check the math | `tests/test_metrics.py`: `pass^k` against values worked out by hand |
 | change the export | `SCHEMA.md` first, then `src/arlab/export/trace.py` |
 
 ### Redrawing the figures
@@ -424,7 +424,7 @@ Two things I learned the hard way:
   when idle. Keep it awake and keep the lid open, since closing the lid puts it to
   sleep anyway. Nothing is lost, because the sweep resumes, but the clock is
   misleading.
-* Running several at once doesn't help on this machine. With 1, 2 and 4 workers I
+* Running several at once doesn't help on this machine. With 1, 2 and 4 workers, I
   measured 34, 37 and 37 tokens a second. One stream already fills the graphics
   chip, so a sweep only gets faster with shorter conversations.
 

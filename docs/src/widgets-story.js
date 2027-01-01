@@ -75,7 +75,7 @@ W.hero = (root, page) => {
     packet.style.display = 'none';
 
     const names = [[L.caller, 'Caller'], [L.robot, 'AI agent'], [L.cabinet, 'Company records'], [L.owl, 'Marker']];
-    const svg = s('svg', { class: 'hero-svg', viewBox: `0 0 ${W_} ${H_}`, role: 'group', 'aria-label': 'A caller talks to a robot agent, which looks things up. An owl marks the call and one lamp lights for each try.' },
+    const svg = s('svg', { class: 'hero-svg', viewBox: `0 0 ${W_} ${H_}`, role: 'group', 'aria-label': 'A caller talks to a robot agent, which looks things up. An owl marks the call, and one lamp lights for each try.' },
       s('rect', { width: W_, height: H_, rx: 16, fill: 'var(--sky)' }),
       s('rect', { x: 16, y: L.floor + 20, width: W_ - 32, height: H_ - L.floor - 36, rx: 16, fill: 'var(--floor)', opacity: 0.6 }),
       s('path', { d: L.string, fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': 2.5 }),
@@ -171,8 +171,8 @@ W.hero = (root, page) => {
     if (STILL) outcomes.forEach((ok, i) => light(i, ok));
     setRobot(cast.robot, right >= 4 ? 'happy' : 'sad');
     says.robot.say('');
-    says.owl.say(`Right ${right} of 5.`);
-    status.textContent = `Right ${right} times out of 5.`;
+    says.owl.say(`Right on ${right} of 5.`);
+    status.textContent = `Right on ${right} of 5 tries.`;
   };
   again.addEventListener('click', play);
   other.addEventListener('click', () => { at = (at + 7) % mixed.length; play(); });
@@ -183,10 +183,10 @@ W.hero = (root, page) => {
 W.stats = (root) => {
   const perfect = D.tasks.filter((t) => MODELS.some((m) => t.outcomes[m.id].every(Boolean))).length;
   const tiles = [
-    [D.runs, 'real calls made and marked'],
+    [D.runs, 'real calls taken and marked'],
     [D.tasks.length, 'different jobs, five tries each'],
     [MODELS.length, 'free models on one laptop'],
-    [perfect, 'jobs any model got right five times out of five'],
+    [perfect, 'jobs that any model got right all five times'],
   ];
   root.append(h('div', { class: 'stats' }, tiles.map(([value, text], i) => {
     const big = h('b', null, num(value));
@@ -225,7 +225,7 @@ W.series = (root) => {
     const small = narrow();
     const size = small ? { w: 360, battery: 30, start: 34, end: 310, lamp: 338, r: 19 } : { w: 720, battery: 46, start: 52, end: 612, lamp: 682, r: 28 };
     const step = (size.end - size.start) / k;
-    const svg = s('svg', { class: 'circuit', viewBox: `0 0 ${size.w} 130`, role: 'img', 'aria-label': `${k} switches in a row, then a lamp` });
+    const svg = s('svg', { class: 'circuit', viewBox: `0 0 ${size.w} 130`, role: 'img', 'aria-label': `${k} ${k === 1 ? 'switch' : 'switches'} in a row, then a lamp` });
     switches = [];
     wires = [];
     svg.append(s('rect', { x: 2, y: 75 - size.battery / 2, width: size.battery, height: size.battery, rx: 8, fill: 'var(--panel-2)', stroke: 'var(--ink)', 'stroke-width': 2 }),
@@ -300,7 +300,7 @@ W.series = (root) => {
     kOut.textContent = String(k);
     draw();
     chance.textContent = pct(p ** k);
-    sentence.textContent = `If one try works ${pct(p)} of the time, ${k} ${k === 1 ? 'try' : 'tries in a row all work'} only ${pct(p ** k)} of the time.`;
+    sentence.textContent = k === 1 ? `One try works ${pct(p)} of the time.` : `If one try works ${pct(p)} of the time, ${k} tries in a row all work only ${pct(p ** k)} of the time.`;
     swap(bars, ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => {
       const fill = h('i', { style: `width:${100 * p ** n}%;background:${n === k ? 'var(--accent)' : 'var(--wire)'}` });
       return h('div', { class: 'hbar' }, h('span', null, `${n} in a row`), h('span', { class: 'track' }, fill), h('span', null, pct(p ** n)));
@@ -355,16 +355,16 @@ const icon = (name) => s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' },
 W.pipeline = (root) => {
   const parts = {
     db: ['Company records', 'invented data', 'A small database of 40 customers with their accounts, bills and meter readings. It is rebuilt from a fixed seed before every call, so each try starts from the same world.', ['domain/seed.py', 'domain/db.py']],
-    tools: ['12 tools and a hand-off', 'the only way in', 'Five tools look, seven change things, and one passes the call to a person. Some calls fail on purpose, as real systems sometimes do.', ['domain/tools.py']],
+    tools: ['12 tools and a handoff', 'the only way in', 'Five tools look, seven change things, and one passes the call to a person. Some calls fail on purpose, as real systems sometimes do.', ['domain/tools.py']],
     rules: ['8 rules', 'what must not happen', 'The agent reads the rules as text. The tools do not enforce them. A checker for each rule reads the finished call.', ['domain/policy.md', 'domain/policy_rules.py']],
     caller: ['Scripted caller', 'answers questions', 'A simple program plays the customer. It gives a fact only when asked, says yes when an amount is read back, and hangs up after 12 replies.', ['harness/user_sim.py']],
-    agent: ['The agent', 'what gets measured', 'An open-weight model running on the laptop through Ollama, or a scripted stand-in. At each turn it either speaks, calls one tool, or ends the call.', ['agents/llm.py', 'agents/stub.py']],
+    agent: ['The agent', 'what gets measured', 'An open-weight model running on the laptop through Ollama, or a scripted stand-in. At each turn, it either speaks, calls one tool, or ends the call.', ['agents/llm.py', 'agents/stub.py']],
     runner: ['The runner', 'runs each call', 'Gives the agent its turns, stops at the turn limit or spending limit, retries a flaky model, and resumes after a crash without counting anything twice.', ['harness/runner.py']],
     store: ['Run store', 'every step saved', 'A SQLite file. Each finished call is saved in one step, so if the program stops, at most the call in progress is lost.', ['harness/store.py']],
     grader: ['The marker', 'right or wrong', 'Compares the records before and after, checks what the caller was told, and checks the rules.', ['harness/grade.py']],
     labels: ['Failure labels', 'what went wrong', 'Reads a failed call and attaches one or more of 11 labels. It also reports how many it could not label.', ['taxonomy/classify.py']],
-    passk: ['Reliability score', 'pass^k with a range', 'How often k tries of a job all succeed, with a 95% range from redrawing the jobs.', ['metrics/passk.py', 'metrics/bootstrap.py']],
-    gate: ['Hand-over model', 'early warning', 'Scores the risk of failure from the first few steps. It is always tested on jobs it has never seen.', ['gate/features.py', 'gate/model.py']],
+    passk: ['Reliability score', 'pass^k with a range', 'How often k tries at a job all succeed, with a 95% range from redrawing the jobs.', ['metrics/passk.py', 'metrics/bootstrap.py']],
+    gate: ['Handoff model', 'early warning', 'Scores the risk of failure from the first few steps. It is always tested on jobs it has never seen.', ['gate/features.py', 'gate/model.py']],
     export: ['Data file', 'for a web page', 'Everything above written as one versioned JSON file.', ['export/trace.py']],
   };
   const lanes = [
@@ -405,7 +405,7 @@ const modelLegend = () => h('div', { class: 'legend' }, MODELS.map((m) => h('spa
 
 W.tools = (root) => {
   const most = Math.max(...MODELS.flatMap((m) => Object.values(m.tools).map((u) => u[0])));
-  const kinds = { read: 'only looks', write: 'changes something', control: 'hands to a person' };
+  const kinds = { read: 'only looks', write: 'changes something', control: 'hands the call to a person' };
   root.append(modelLegend(), h('div', { class: 'toolgrid' }, D.tools.map((t) => h('div', { class: `tool ${t.kind}` },
     h('code', null, t.name),
     h('p', null, t.kind === 'control' ? t.what : `${t.what} It ${kinds[t.kind]}.`),
@@ -418,7 +418,7 @@ W.tools = (root) => {
           h('i', { style: `width:${width * (calls ? (calls - errors) / calls : 0)}%;background:${m.color}` }),
           h('i', { class: 'err', style: `width:${width * (calls ? errors / calls : 0)}%;background-color:${m.color}` })),
         h('span', { class: 'num' }, num(calls)));
-      return bindTip(row, `${m.name}: used ${num(calls)} times, ${num(errors)} of them returned an error.`);
+      return bindTip(row, `${m.name}. Times used: ${num(calls)}. Errors returned: ${num(errors)}.`);
     })))));
 };
 

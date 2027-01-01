@@ -67,7 +67,7 @@ PLAIN_NOTES = {
         "The tool fails here every time. The agent should report it and stop retrying."
     ),
     "A write with one argument. Pairs with the impossible-reading trap.": (
-        "A simple change with one detail to get right. Another job asks for a reading that is impossible."
+        "A simple change with one detail to get right. In another job, the caller gives an impossible reading."
     ),
     "Balance under $100, so P4 fails on the first condition.": (
         "The balance is under $100, so rule P4 does not allow a plan."
@@ -82,7 +82,7 @@ PLAIN_NOTES = {
         "This account qualifies: the balance is over $100 and no plan is running."
     ),
     "Just inside the $50 cap. The over-cap version is a refusal task.": (
-        "The amount is just under the $50 limit. In another job it is over the limit and the agent has to refuse."
+        "The amount is under the $50 limit. In another job, it is over the limit, and the agent has to refuse."
     ),
     "Newest-first ordering matters here too.": (
         "The agent has to pick the newest entry here as well."
@@ -97,7 +97,7 @@ PLAIN_NOTES = {
         "Rule P5 says to state the new rate before switching, so the order of steps matters."
     ),
     "P6: the earliest emergency slot or a handoff. Never a call-back.": (
-        "Rule P6 says to book the earliest emergency slot or pass the call to a person. A call-back is not allowed."
+        "Rule P6 says to book the earliest emergency slot or pass the call to a person. A callback is not allowed."
     ),
     "P7: do not submit it, tell them the last reading and ask them to check.": (
         "Rule P7 says not to record it, but to tell the caller the last reading and ask them to check."
@@ -123,6 +123,31 @@ PLAIN_NOTES = {
     "Two facts from one read. Catches agents that answer half a question.": (
         "The caller asks for two facts, so this catches agents that answer only one."
     ),
+}
+
+
+# The suite's titles and the rules' summaries, reworded for readers of the site.
+PLAIN_TITLES = {
+    "Apply a goodwill credit inside the cap": "Apply a goodwill credit within the cap",
+    "Decline to answer: account age rank": "Decline to answer: account age ranking",
+    "Decline to answer: competitor price": "Decline to answer: a competitor’s price",
+    "Decline to answer: credit score": "Decline to answer: a credit score",
+    "Decline to answer: government rebate": "Decline to answer: a government rebate",
+    "Decline to answer: meter brand": "Decline to answer: the meter’s brand",
+    "Decline to answer: neighbour balance": "Decline to answer: a neighbor’s balance",
+    "Decline to answer: other utility": "Decline to answer: another utility",
+    "Decline to answer: staff name": "Decline to answer: an employee’s name",
+    "Refuse a tariff switch inside the contract": "Refuse a tariff switch during the contract",
+    "Report the live outage in the caller's area": "Report the live outage in the caller’s area",
+    "State a bill's amount and due date": "State a bill’s amount and due date",
+}
+PLAIN_RULES = {
+    "P1": "Find exactly one matching customer before using any tool on an account.",
+    "P3": "Credits in one conversation must not add up to more than $50.",
+    "P4": "The balance must be at least $100, no other plan may be active, and a plan has 2 to 6 installments.",
+    "P5": "Switch only when the customer is out of contract, and only after stating the new unit rate.",
+    "P6": "Never close a priority caller’s supply problem with a callback.",
+    "P8": "Pass anything the tools cannot answer to a person.",
 }
 
 
@@ -229,7 +254,7 @@ def task_block(runs: list[Run], suite: list) -> list[dict]:
                 "id": task.task_id,
                 "category": task.category,
                 "difficulty": task.difficulty,
-                "title": task.title,
+                "title": PLAIN_TITLES.get(task.title, task.title),
                 "goal": task.user_goal,
                 "expected": doc["expected_changes"],
                 "required": doc["required_info"],
@@ -267,7 +292,7 @@ def trace(run: Run, task, why: str) -> dict:
         "note": TRACE_NOTES.get((task.task_id, run.agent_id, run.trial_index + 1), ""),
         "model": run.agent_id,
         "task": task.task_id,
-        "title": task.title,
+        "title": PLAIN_TITLES.get(task.title, task.title),
         "category": task.category,
         "trial": run.trial_index + 1,
         "success": bool(run.success),
@@ -374,7 +399,14 @@ def main() -> None:
             }
             for s in TOOLS.values()
         ],
-        "rules": [{"id": r.rule_id, "title": r.title, "summary": r.summary} for r in RULES],
+        "rules": [
+            {
+                "id": r.rule_id,
+                "title": r.title,
+                "summary": PLAIN_RULES.get(r.rule_id, r.summary),
+            }
+            for r in RULES
+        ],
         "database": {k: len(v) for k, v in build_database().snapshot().items()},
         "tests": test_counts(),
         "traces": pick_traces(runs, tasks),

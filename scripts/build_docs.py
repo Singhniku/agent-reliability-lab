@@ -146,7 +146,7 @@ def banner(data: dict) -> str:
             f"{start + 2}%,94%{{opacity:1}}100%{{opacity:0}}}}"
         )
     body += text(
-        968, 145, f"One job, five real tries: right {sum(outcomes)} times", 14, SOFT, 500, "end"
+        968, 145, f"One job, five real tries: {sum(outcomes)} right", 14, SOFT, 500, "end"
     )
     return svg(
         1000,
@@ -227,7 +227,7 @@ def heatmap_picture(data: dict) -> str:
 def gate_picture(data: dict) -> str:
     """AUC of the hand-over score, from the steps alone."""
     body = text(32, 44, "Can the first steps warn of a failure?", 22, INK, 800)
-    body += text(32, 68, "AUC from the steps alone, with 95% range. 0.5 is a coin toss.", 14, SOFT)
+    body += text(32, 68, "AUC from the steps alone, with 95% ranges. 0.5 is a coin toss.", 14, SOFT)
 
     def x(v: float) -> float:
         return 250 + (v - 0.2) / 0.8 * 580
@@ -246,7 +246,7 @@ def gate_picture(data: dict) -> str:
         y += 30
     body += text(x(0.5), y + 22, "coin toss", 13, INK, 700, "middle")
     body += text(
-        32, y + 48, "Filled dot: beats a coin. Hollow dot: cannot be told from one.", 13, SOFT
+        32, y + 48, "Filled dot: better than a coin toss. Hollow dot: cannot be told apart from one.", 13, SOFT
     )
     return svg(880, y + 68, "Three of six early warning scores beat a coin toss", body)
 

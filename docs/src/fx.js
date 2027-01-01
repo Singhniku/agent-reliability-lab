@@ -1,15 +1,15 @@
 /* The reading bar, arrow keys, a hint on every page and the guided tour. */
 
 const HINTS = {
-  overview: 'Watch the five lamps, then press “Try another job”. Every character is a button.',
+  overview: 'Watch the five lamps, then press “Try another job.” Every character is a button.',
   idea: 'Move the two sliders, then send current through the switches.',
   pipeline: 'Press any box to see what it does.',
-  company: 'Press a rule to see which model broke it most.',
+  company: 'Press a rule to see which model broke it most often.',
   tasks: 'Drag the globe to spin it. Press a dot to open that job.',
   replay: 'Pick a call and watch it play. The robot’s face shows how it ended.',
   grading: 'Switch between the examples and watch the owl.',
-  passk: 'Press a lamp to flip it, then press “Draw”.',
-  bootstrap: 'Watch the range build, then try “Difference between two”.',
+  passk: 'Press a lamp to flip it, then press “Draw.”',
+  bootstrap: 'Watch the range build, then try “Difference between two.”',
   results: 'Point at the chart to read the values.',
   failures: 'Press a label, then watch a real example of it.',
   gate: 'Drag the slider to hand more calls to a person.',
@@ -18,7 +18,7 @@ const HINTS = {
   export: 'Press a box to see its fields.',
   testing: 'Open the table to see the same numbers.',
   limits: 'Each card ends with what could be done next.',
-  diary: 'Read from the top, oldest entry first.',
+  diary: 'Start at the top, with the oldest entry.',
   glossary: 'Type a word to find it.',
 };
 

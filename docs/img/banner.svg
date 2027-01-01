@@ -39,5 +39,5 @@
 <rect x="921" y="46.8" width="14" height="9" rx="2" fill="#a9bfa0"/>
 <path d="M920 55.8C903 68.8 912 93.8 928 93.8C944 93.8 953 68.8 936 55.8Z" fill="#efe4d4" stroke="#cdb8a1" stroke-width="2.5"/>
 <g class="l4"><path d="M920 55.8C903 68.8 912 93.8 928 93.8C944 93.8 953 68.8 936 55.8Z" fill="#bd3826"/><path transform="translate(928 75.8)" d="M-6 -6l12 12M6 -6l-12 12" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none"/></g>
-<text x="968" y="145" font-size="14" fill="#66523f" font-weight="500" text-anchor="end">One job, five real tries: right 4 times</text>
+<text x="968" y="145" font-size="14" fill="#66523f" font-weight="500" text-anchor="end">One job, five real tries: 4 right</text>
 </svg>

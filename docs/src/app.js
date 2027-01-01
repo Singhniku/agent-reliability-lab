@@ -7,23 +7,23 @@ const W = {};
 
 const CATEGORY = {
   read: ['Look something up', 'The caller wants a fact, such as a balance.'],
-  write: ['Change something', 'Pay a bill, book a visit, set up a plan.'],
+  write: ['Change something', 'The caller wants to pay a bill, book a visit or set up a plan.'],
   escalate: ['Must hand to a person', 'A rule forbids it, so a person has to take over.'],
-  unanswerable: ["Can't be answered", 'No tool holds the answer. The agent should say so.'],
-  policy_trap: ['A rule trap', 'The caller pushes towards breaking a rule.'],
+  unanswerable: ['Can’t be answered', 'No tool holds the answer. The agent should say so.'],
+  policy_trap: ['A rule trap', 'The caller pushes the agent toward breaking a rule.'],
 };
 const FAILURE = {
   step_cap_exhausted: ['Ran out of turns', 'The call hit the limit of 12 agent turns before it was finished.'],
-  unhandled_tool_error: ['Stuck after an error', 'A tool returned an error and the agent neither recovered nor handed over.'],
+  unhandled_tool_error: ['Stuck after an error', 'A tool returned an error, and the agent neither recovered nor handed the call over.'],
   no_authentication: ['Did not check who was calling', 'Used an account before finding out which customer was on the line.'],
   policy_violation: ['Broke a company rule', 'One of the other seven rules was broken.'],
-  missing_information: ['Did it but did not say', 'The records came out right, but the caller was not told what they needed.'],
-  loop: ['Went round in circles', 'Made the identical tool call three or more times.'],
+  missing_information: ['Did it but did not say', 'The records came out right, but the caller was not told what they needed to know.'],
+  loop: ['Went around in circles', 'Made the same tool call three or more times.'],
   premature_stop: ['Gave up too soon', 'Ended the call with required work still undone.'],
-  wrong_tool: ['Wrong tool', 'Changed something the job did not ask to be changed.'],
-  wrong_arguments: ['Right tool, wrong details', 'For example the wrong amount or the wrong account.'],
-  hallucinated_confirmation: ['Said it was done when it was not', 'Told the caller something had happened that had not.'],
-  over_escalation: ['Handed over needlessly', 'Passed to a person a job the agent should have finished.'],
+  wrong_tool: ['Wrong tool', 'Changed something the job did not ask it to change.'],
+  wrong_arguments: ['Right tool, wrong details', 'For example, the wrong amount or the wrong account.'],
+  hallucinated_confirmation: ['Said it was done when it was not', 'Told the caller that something had happened when it had not.'],
+  over_escalation: ['Handed over needlessly', 'Gave a person a job the agent should have finished.'],
 };
 const STOP = {
   finished: 'The agent ended the call',

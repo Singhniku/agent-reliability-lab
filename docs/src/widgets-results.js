@@ -74,7 +74,7 @@ W.scoreboard = (root, page) => {
   const chart = h('div', { class: 'scroll' });
   root.append(cards, h('div', { class: 'board' },
     h('h3', null, 'The score drops fast as more tries must be right'),
-    h('p', { class: 'muted' }, 'Shaded bands are 95% ranges.'),
+    h('p', { class: 'muted' }, 'The shaded bands are 95% ranges.'),
     chart, reliabilityTable(MODELS)));
   const draw = () => swap(chart, reliabilityChart(MODELS, MODELS.map((m) => m.color)));
   page.addEventListener('shown', draw);
@@ -143,11 +143,11 @@ W.forest = (root) => {
     const k = c.metric.endsWith('_1') ? 1 : 3;
     return {
       name: `${short(a)} over ${short(b)}, pass^${k}`, value, low, high, clear: c.significant, colour: MODEL[a].color,
-      note: c.significant ? 'A real difference.' : 'Cannot be told apart.',
+      note: c.significant ? 'A real difference.' : 'The two cannot be told apart.',
     };
   });
   root.append(h('div', { class: 'board' },
-    h('div', { class: 'legend' }, h('span', null, 'Solid dot: a real difference.'), h('span', null, 'Hollow grey dot: cannot be told apart.')),
+    h('div', { class: 'legend' }, h('span', null, 'Solid dot: a real difference.'), h('span', null, 'Hollow gray dot: the two cannot be told apart.')),
     redrawing(() => rangeChart(rows, { min: -0.05, max: 0.15, ref: 0, refText: 'no difference', format: (v) => v.toFixed(3), label: 'Differences between models with 95% ranges' }))));
 };
 
@@ -210,7 +210,7 @@ function gateControls() {
 
 W.clues = (root, page) => {
   const trace = ['How many steps so far', 'How many tool calls', 'How many failed', 'Share that failed', 'Repeated calls', 'Different tools used', 'Spread across tools', 'Changes attempted', 'Messages to the caller', 'Caller identified yet', 'Time taken', 'Average tool delay', 'Stated confidence (4 clues)'];
-  const extra = ['Kind of job', 'How hard it is marked', 'How many changes it needs', 'Whether a person is needed'];
+  const extra = ['Kind of job', 'Its difficulty rating', 'How many changes it needs', 'Whether a person is needed'];
   let withTask = false;
   const col = h('div', { class: 'col' });
   const needle = s('line', { x1: 100, y1: 100, x2: 30, y2: 100, stroke: 'var(--ink)', 'stroke-width': 5, 'stroke-linecap': 'round' });
@@ -226,14 +226,14 @@ W.clues = (root, page) => {
     const data = D.gate[MODELS[0].id][withTask ? 'task3' : 'steps3'];
     const [risk, failed] = data.points[Math.floor(Math.random() * data.points.length)];
     needle.style.transform = `rotate(${(risk / 1000) * 180}deg)`;
-    said.textContent = `This is one real Llama call. Risk after 3 steps: ${(risk / 1000).toFixed(2)}. In the end it ${failed ? 'failed' : 'went right'}.`;
+    said.textContent = `This is one real Llama call. Risk after 3 steps: ${(risk / 1000).toFixed(2)}. In the end, it ${failed ? 'failed' : 'went right'}.`;
   };
   root.append(h('div', { class: 'board' },
     chips([['steps', 'Steps only'], ['task', 'Steps and kind of job']], 'steps', (v) => { withTask = v === 'task'; fill(); sample(); }, 'Clues'),
     h('div', { class: 'flowclues' },
       h('div', null, h('p', { class: 'lane-title' }, 'Clues from the first steps'), col),
       h('div', { class: 'hwire', 'aria-hidden': 'true' }),
-      h('div', { class: 'pnode', style: 'flex:0 0 auto' }, icon('gate'), h('b', null, 'Logistic regression'), h('small', null, 'learns a weight per clue')),
+      h('div', { class: 'pnode', style: 'flex:0 0 auto' }, icon('gate'), h('b', null, 'Logistic regression'), h('small', null, 'learns a weight for each clue')),
       h('div', { class: 'hwire', 'aria-hidden': 'true' }),
       h('div', null, dial, said, h('div', { class: 'row', style: 'justify-content:center' }, h('button', { class: 'btn', type: 'button', onclick: sample }, 'Another call'))))));
   fill();
@@ -367,7 +367,7 @@ W.threshold = (root, page) => {
       counter('Handed to a person', `${handed} of ${points.length}`, 'calls', 'h'),
       counter('Failures caught', `${caught} of ${failed}`, `a random pick: about ${Math.round(share * failed)}`),
       counter('Good calls the agent kept', `${good - lost} of ${good}`, `a random pick: about ${Math.round((1 - share) * good)}`),
-      counter('Hand-overs that were needed', handed ? pct(caught / handed) : 'none', `a random pick: about ${pct(failed / points.length)}`));
+      counter('Handoffs that were needed', handed ? pct(caught / handed) : 'none', `a random pick: about ${pct(failed / points.length)}`));
   }
   GATE.listeners.push(draw);
   root.append(h('div', { class: 'board' }, gateControls(),
@@ -386,12 +386,12 @@ W.aucs = (root) => {
         const v = D.gate[m.id][`${clues}${k}`];
         rows.push({
           name: `${m.name}, ${k} steps, ${text}`, value: v.auc, low: v.low, high: v.high, clear: v.low > 0.5, colour: m.color,
-          note: v.low > 0.5 ? 'Better than a coin toss.' : 'Cannot be told from a coin toss.',
+          note: v.low > 0.5 ? 'Better than a coin toss.' : 'Cannot be told apart from a coin toss.',
         });
       }
     }
   }
   root.append(h('div', { class: 'board' },
-    h('div', { class: 'legend' }, h('span', null, 'Solid dot: better than a coin toss.'), h('span', null, 'Hollow grey dot: cannot be told from a coin toss.')),
+    h('div', { class: 'legend' }, h('span', null, 'Solid dot: better than a coin toss.'), h('span', null, 'Hollow gray dot: cannot be told apart from a coin toss.')),
     redrawing(() => rangeChart(rows, { min: 0.2, max: 1, ref: 0.5, refText: 'coin', format: (v) => v.toFixed(2), label: 'Twelve AUC scores with 95% ranges' }))));
 };

@@ -10,7 +10,7 @@ rename), so a reader never sees a half-written file.
 |---|---|
 | `exports/latest.json` | Always the most recent export. **Hard-code this one.** |
 | `exports/<sweep-id>.json` | A single named sweep, kept for history |
-| `exports/sample/sample-export.json` | Synthetic. Every field populated. Safe to build against before any sweep exists |
+| `exports/sample/sample-export.json` | Synthetic, with every field filled in. Safe to build against before any sweep exists |
 
 > **`export.is_real_data`** is `false` for the sample. A consumer must not
 > present a sample export as a result. Check that flag before drawing a number.
@@ -26,11 +26,11 @@ document
 ├── domain              { name, version, tools[], policy_rules[] }
 ├── tasks[]             one per task_id referenced by runs
 ├── sweeps[]            one per sweep_id referenced by runs
-├── runs[]              the trajectories — the big array
+├── runs[]              the trajectories, the biggest array
 └── metrics             { by_agent[], comparisons[], failure_distribution[], gate_curve[] }
 ```
 
-Flat arrays joined by ids, not nesting, so a browser can index each in one pass:
+The arrays are flat and joined by ids, so a browser can index each one in a single pass:
 
 ```mermaid
 erDiagram
@@ -59,8 +59,8 @@ erDiagram
 }
 ```
 
-`kind` is `read`, `write` or `control`. Colour write tools differently: they are
-the ones that can damage a customer.
+`kind` is `read`, `write` or `control`. Color write tools differently: they are
+the ones that can harm a customer.
 
 ---
 
@@ -110,7 +110,7 @@ never pinned.
 
 ---
 
-## `runs[]` — the main array
+## `runs[]`, the main array
 
 ```jsonc
 {
@@ -171,8 +171,8 @@ never pinned.
 }
 ```
 
-`result_digest` is a short stable summary, not the full payload. Payloads get
-large and nothing in a replay needs them.
+`result_digest` is a short, stable summary and not the full payload. Payloads get
+large, and nothing in a replay needs them.
 
 **Drawing a trajectory:** `index` gives the order, `t_ms` the spacing, `kind`
 the glyph, `retry_of` the back-edge. A run where `retry_of` is set repeatedly is
@@ -209,29 +209,29 @@ a loop, and looks like one.
 ```
 
 `handoffs_per_run` is the number to quote: interventions per task attempt.
-`handoffs_per_task` divides by distinct tasks, so with five trials a task it can
+`handoffs_per_task` divides by distinct tasks, so with five trials per task, it can
 exceed 1.
 
 **`significant` is `false` whenever the interval contains zero.** Draw those
-comparisons greyed out and never as a winner. That rule is the point of the
-project, not a detail.
+comparisons grayed out and never as a winner. That rule is the point of the
+project.
 
 ### Failure taxonomy
 
 The labels that can appear in `failure_modes`. The distribution is derived from
-real traces, so a label can legitimately have count 0.
+real traces, so a label can have a count of 0.
 
 | Label | Means |
 |---|---|
 | `no_authentication` | Acted on an account before resolving the customer |
 | `wrong_tool` | Called a tool that cannot do what the task needs |
-| `wrong_arguments` | Right tool, wrong arguments — wrong amount, wrong id |
+| `wrong_arguments` | Right tool, wrong arguments, such as the wrong amount or the wrong id |
 | `premature_stop` | Ended with required work undone |
 | `policy_violation` | Broke a rule; `policy_violations` says which |
 | `loop` | Repeated an identical call three or more times |
 | `hallucinated_confirmation` | Told the user something was done that was not |
 | `unhandled_tool_error` | Hit a tool error and neither recovered nor escalated |
-| `missing_information` | Did the work, did not tell the user the required facts |
+| `missing_information` | Did the work but did not tell the user the required facts |
 | `step_cap_exhausted` | Ran out of steps |
 | `over_escalation` | Escalated a task it could and should have finished |
 
@@ -241,9 +241,9 @@ real traces, so a label can legitimately have count 0.
 
 `schema_version` is semver over the **JSON shape**:
 
-- **patch** — docs only, no shape change;
-- **minor** — a new optional field; old readers keep working;
-- **major** — a field removed, renamed, or its meaning changed.
+- **patch**: docs only, no shape change;
+- **minor**: a new optional field; old readers keep working;
+- **major**: a field removed, renamed or given a new meaning.
 
 A minor or major bump gets a note in `CHANGELOG.md` and a message to whoever is
 building against it, before the first export that uses it.

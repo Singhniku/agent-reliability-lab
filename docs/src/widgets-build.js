@@ -13,7 +13,7 @@ const STEPS = [
   ['Run it all', 'Three scripted agents, then the scores',
     ['make run', 'make metrics'],
     'stub-careful  (465 runs)\n   k   pass^k              95% CI\n   1    0.903  [ 0.875,  0.929]\n   2    0.817  [ 0.767,  0.867]\n   3    0.742  [ 0.671,  0.810]\n   4    0.677  [ 0.587,  0.761]\n   5    0.624  [ 0.527,  0.720]'],
-  ['Test the warning', 'The hand-over model and the data file',
+  ['Test the warning', 'The handoff model and the data file',
     ['python -m arlab gate --k 5 --no-task-features', 'make export'],
     'stub-hasty  k=5  task features off\n  runs 465 over 93 tasks, failure base rate 0.370\n  AUC 0.835 (chance 0.5)\n  -> At k=5, handing off on p_fail >= 0.45 caught 62% of failing runs\n     for 0.25 interventions per task attempt, keeping 98% of the successes.'],
 ];
@@ -120,7 +120,7 @@ const CODE = [
   ['scripts/build_docs.py', 'Builds these pages and the README pictures.'],
   ['tests/', 'The automatic tests.'],
   ['tests/test_domain.py', 'The company, its database and tools.'],
-  ['tests/test_harness.py', 'Running, resuming, and every job solvable.'],
+  ['tests/test_harness.py', 'Running and resuming, and a check that every job can be solved.'],
   ['tests/test_policy_and_grading.py', 'Each rule and the marking.'],
   ['tests/test_metrics.py', 'The scores and their ranges.'],
   ['tests/test_gate_and_export.py', 'The warning score and the data file.'],
@@ -164,22 +164,22 @@ W.commands = (root) => {
     ['lab status', 'Lists sweeps and how far they got.'],
     ['lab metrics', 'Reliability scores and comparisons.'],
     ['lab taxonomy', 'Counts the failure labels.'],
-    ['lab gate --k 3', 'Fits and reports the hand-over score.'],
+    ['lab gate --k 3', 'Fits and reports the handoff score.'],
     ['lab cost', 'Estimates the price of a paid model.'],
     ['lab export', 'Writes the data file.'],
   ];
   root.append(h('div', { class: 'cmds' }, list.map(([command, about]) => h('div', { class: 'cmd' }, h('code', null, command), h('p', null, about)))),
-    h('p', { class: 'muted' }, 'Without installing, write PYTHONPATH=src python -m arlab in place of lab.'));
+    h('p', { class: 'muted' }, 'If you have not installed the lab, write PYTHONPATH=src python -m arlab in place of lab.'));
 };
 
 W.schema = (root) => {
   const parts = {
     export: ['about the file', [['created_at', 'When it was written'], ['source', 'stub, live, mixed or sample'], ['is_real_data', 'False for the made-up sample'], ['counts', 'How many jobs, sweeps and runs']]],
-    domain: ['the company', [['tools', 'Name, kind, inputs'], ['policy_rules', 'Id, title, summary']]],
+    domain: ['the company', [['tools', 'Name, kind and inputs'], ['policy_rules', 'ID, title and summary']]],
     tasks: ['the jobs', [['task_id', 'Name of the job'], ['category', 'Which of the five kinds'], ['user_goal', 'What the caller says first'], ['expected_changes', 'How the records should end up'], ['required_info', 'What must be said'], ['must_escalate', 'Whether a person has to take over']]],
-    sweeps: ['one agent, all jobs', [['sweep_id', 'The same settings always give the same id'], ['agent_config', 'Model and temperature'], ['trials_per_task', 'Tries of each job'], ['step_cap', 'Turn limit'], ['cost_cap_usd', 'Spending limit']]],
+    sweeps: ['one agent, all jobs', [['sweep_id', 'The same settings always give the same ID'], ['agent_config', 'Model and temperature'], ['trials_per_task', 'Tries at each job'], ['step_cap', 'Turn limit'], ['cost_cap_usd', 'Spending limit']]],
     runs: ['one call each', [['run_id', 'Sweep, job and try number'], ['reward', 'db, comm, policy and total'], ['failure_modes', 'Labels, empty if right'], ['stop_reason', 'Why the call ended'], ['db_diff', 'What changed in the records'], ['gate', 'Risk score, if it was stored']]],
-    steps: ['inside a call', [['kind', 'thought, tool_call, message or escalate'], ['tool_call', 'Name, inputs, worked or not'], ['text', 'What was said'], ['retry_of', 'Which earlier step it repeats'], ['t_ms', 'When it happened']]],
+    steps: ['inside a call', [['kind', 'thought, tool_call, message or escalate'], ['tool_call', 'Name, inputs and whether it worked'], ['text', 'What was said'], ['retry_of', 'Which earlier step it repeats'], ['t_ms', 'When it happened']]],
     metrics: ['the scores', [['by_agent', 'pass^k with ranges'], ['comparisons', 'Differences, and whether they are real'], ['failure_distribution', 'Label counts'], ['gate_curve', 'What each limit would have done']]],
   };
   const out = h('div', { class: 'panel-info scroll', 'aria-live': 'polite' });
@@ -197,7 +197,7 @@ W.tests = (root) => {
   const about = {
     'tests/test_domain.py': 'The company, its database and tools',
     'tests/test_gate_and_export.py': 'The warning score and the data file',
-    'tests/test_harness.py': 'Running, resuming, and every job solvable',
+    'tests/test_harness.py': 'Running and resuming, and a check that every job can be solved',
     'tests/test_llm_agent.py': 'Talking to a model, with a fake server',
     'tests/test_metrics.py': 'The scores and their ranges',
     'tests/test_policy_and_grading.py': 'Each rule and the marking',
@@ -218,18 +218,18 @@ W.scripted = (root, page) => {
   const chart = h('div', { class: 'scroll' });
   const gate = D.scripted_gate;
   root.append(h('div', { class: 'board' }, chart, reliabilityTable(D.scripted),
-    h('p', null, `I checked the warning score here too. For the hasty script it reaches ${gate['stub-hasty'].steps5.auc.toFixed(3)} after 5 steps. For the careful script it is ${gate['stub-careful'].steps3.auc.toFixed(3)} after 3, no better than a coin toss, because that script's mistakes come at the end of a call.`)));
+    h('p', null, `I checked the warning score here too. For the hasty script, it reaches ${gate['stub-hasty'].steps5.auc.toFixed(3)} after 5 steps. For the careful script, it is ${gate['stub-careful'].steps3.auc.toFixed(3)} after 3, no better than a coin toss, because that script’s mistakes come at the end of a call.`)));
   page.addEventListener('shown', () => swap(chart, reliabilityChart(D.scripted, ['var(--m1)', 'var(--m2)', 'var(--m3)'])));
 };
 
 W.limits = (root) => {
   const items = [
     ['caller', 'The caller is scripted', 'A simple program plays the customer and is sometimes unhelpful.', 'Next: let a second model play the caller.'],
-    ['labels', 'Words are matched exactly', 'A right answer phrased differently can be marked wrong. A wrong statement can also pass, if the wanted words appear too.', 'Next: a model as judge of what was said.'],
-    ['runner', 'The turn limit is tight', 'At 12 turns the 3B Qwen was cut off in 82% of calls.', 'Next: run again with a higher limit.'],
+    ['labels', 'Words are matched exactly', 'A right answer phrased differently can be marked wrong. A wrong statement can also pass if the expected words appear in it.', 'Next: let a model judge what was said.'],
+    ['runner', 'The turn limit is tight', 'At 12 turns, the 3B Qwen was cut off in 82% of calls.', 'Next: run again with a higher limit.'],
     ['agent', 'Three small models', 'One setting each, on one laptop. Larger models may behave differently.', 'Next: add an adapter for a larger model.'],
-    ['gate', 'The warning is simple', 'It uses a few counts from the first steps. Its ranges may be a little narrow.', 'Next: use the words the agent says as clues.'],
-    ['db', 'An invented world', 'One pretend company and 93 jobs. Real customers are messier.', 'Next: more kinds of jobs.'],
+    ['gate', 'The warning is simple', 'It uses a few counts from the first steps. Its ranges may be a little too narrow.', 'Next: use the words the agent says as clues.'],
+    ['db', 'An invented world', 'One pretend company and 93 jobs. Real customers are messier.', 'Next: add more kinds of jobs.'],
   ];
   root.append(h('div', { class: 'limits' }, items.map(([shape, title, text, next]) => h('div', { class: 'limit' }, icon(shape), h('h3', null, title), h('p', null, text), h('p', { class: 'next' }, next)))));
 };
@@ -260,19 +260,19 @@ W.glossary = (root) => {
     ['Try or trial', 'One attempt at a job. Each job gets five.'],
     ['Run', 'One call: one agent, one job, one try.'],
     ['Sweep', 'All the runs of one agent: 93 jobs times 5 tries.'],
-    ['pass^k', 'The chance that k tries of a job are all right, averaged over jobs.'],
+    ['pass^k', 'The chance that k tries at a job are all right, averaged over jobs.'],
     ['95% range', 'Where the score would mostly fall if the jobs were drawn again. Also called a confidence interval.'],
     ['Bootstrap', 'Redrawing the jobs many times, with repeats, to find that range.'],
     ['Paired comparison', 'Comparing two agents job by job on the same redraws.'],
     ['Failure label', 'A short name for what went wrong in a call.'],
     ['Policy rule', 'Something the agent must or must not do, checked after the call.'],
-    ['Turn or step limit', 'The most moves an agent gets in one call. Here 12.'],
-    ['Hand-over, or gate', 'Passing a risky call to a person before it fails.'],
+    ['Turn or step limit', 'The most moves an agent gets in one call. Here it is 12.'],
+    ['Handoff, or gate', 'Passing a risky call to a person before it fails.'],
     ['Logistic regression', 'A simple model that adds up weighted clues into a chance between 0 and 1.'],
-    ['AUC', 'How often a failed call is ranked riskier than a good one. 0.5 is a coin toss and 1 is perfect.'],
+    ['AUC', 'How often a failed call is ranked riskier than a good one. A score of 0.5 is a coin toss, and 1 is perfect.'],
     ['Open-weight model', 'A model you can download and run yourself.'],
     ['Ollama', 'A free program that runs such models on your own computer.'],
-    ['Scripted agent', 'A program that follows the answer key and makes set mistakes. Used to test the lab.'],
+    ['Scripted agent', 'A program that follows the answer key and makes mistakes at set rates. I use it to test the lab.'],
     ['tau-bench', 'A published test of tool-using agents. The reliability score comes from it.'],
   ];
   const grid = h('div', { class: 'gloss' }, terms.map(([term, text]) => h('div', null, h('h3', null, term), h('p', null, text))));

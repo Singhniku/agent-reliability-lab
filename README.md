@@ -16,8 +16,7 @@ if you'd rather open it from a clone.
 | [The idea](https://singhniku.github.io/agent-reliability-lab/#idea) | [Watch a real call](https://singhniku.github.io/agent-reliability-lab/#replay) | [Results](https://singhniku.github.io/agent-reliability-lab/#results) | [Run it](https://singhniku.github.io/agent-reliability-lab/#quickstart) |
 |---|---|---|---|
 
-All of it is made up for this project: the company, the data, the jobs and the
-rules.
+The company, the data, the jobs and the rules are all made up for this project.
 
 ## What I found
 
@@ -45,7 +44,7 @@ and then ask one practical question:
 flowchart LR
     subgraph DOM["Acme Utilities (made up)"]
         DB[(seeded database<br/>held in memory)]
-        T["13 mock tools<br/>5 read, 7 change, 1 hand-over"]
+        T["13 mock tools<br/>5 read, 7 change, 1 handoff"]
         P["policy.md<br/>8 rules, 8 checks"]
     end
 
@@ -84,12 +83,12 @@ laptop, so the runner has to cope with three things:
 
 ### The reliability score, `pass^k`
 
-`pass^k` is the chance that all `k` tries of a job succeed, averaged over jobs.
+`pass^k` is the chance that all `k` tries at a job succeed, averaged over jobs.
 It comes from τ-bench ([arXiv 2406.12045](https://arxiv.org/abs/2406.12045)):
 `pass^k = E_task[ C(c,k) / C(n,k) ]`, where a job succeeded `c` times in `n`
 tries.
 
-I get the 95% ranges by resampling whole jobs, because five tries of one job are
+I get the 95% ranges by resampling whole jobs, because five tries at one job are
 related. Resampling single runs would treat 465 results as independent. On my
 results, that would have made the `pass^1` ranges up to about a third narrower.
 
@@ -123,7 +122,7 @@ stub-stubborn beats stub-hasty   on pass^3 by 0.260 [+0.195, +0.328]
 Each failure label is a check on the record of a run, and all eleven have turned
 up in at least one run. A run can have several labels, so the shares add up to
 more than 100%. I also count the failed runs that get no label, because that
-shows whether the list is missing something. It is 0 of 294 failed runs for the
+shows whether the list is missing something. That count is 0 of 294 failed runs for the
 scripted agents, and 0 for the real models too.
 
 <details>
@@ -155,8 +154,8 @@ The handoff gate looks at the first `k` steps of a run and estimates the chance
 that the run will fail. It is a ridge logistic regression over things like failed
 calls, retries, how varied the tool use is, whether the caller has been
 identified, the time spent and the agent's own stated confidence. Each run is
-scored by a model that never saw any try of that job. With a random split it
-could recognise a job it had already seen, and the score would look better than
+scored by a model that never saw any try at that job. With a random split, it
+could recognize a job it had already seen, and the score would look better than
 it is.
 
 <details>
@@ -164,10 +163,10 @@ it is.
 
 | agent | k | AUC, steps only | AUC, with the kind of job | one setting, with the kind of job |
 |---|---|---|---|---|
-| stub-hasty | 2 | 0.743 | 0.802 | catches 63% of failures, 0.34 hand-overs per try, keeps 83% of successes |
-| stub-hasty | 5 | 0.835 | 0.865 | catches 69% of failures, 0.30 hand-overs per try, keeps 92% |
-| stub-stubborn | 5 | 0.687 | 0.775 | catches 38% of failures, 0.10 hand-overs per try, keeps 95% |
-| stub-careful | 3 | 0.481 | 0.698 | catches 71% of failures, 0.38 hand-overs per try, keeps 66% |
+| stub-hasty | 2 | 0.743 | 0.802 | catches 63% of failures, 0.34 handoffs per try, keeps 83% of successes |
+| stub-hasty | 5 | 0.835 | 0.865 | catches 69% of failures, 0.30 handoffs per try, keeps 92% |
+| stub-stubborn | 5 | 0.687 | 0.775 | catches 38% of failures, 0.10 handoffs per try, keeps 95% |
+| stub-careful | 3 | 0.481 | 0.698 | catches 71% of failures, 0.38 handoffs per try, keeps 66% |
 
 </details>
 
@@ -279,7 +278,7 @@ PYTHONPATH=src python scripts/gate_interval.py --db runs/local.sqlite3
 
 ## Limits
 
-- Every number outside the real-model section comes from scripted agents. Each
+- Every number outside the real-model results comes from scripted agents. Each
   one works out a correct plan from the job's answer sheet, which no real agent
   can see, and then makes mistakes at set rates. Those numbers show that the
   pipeline works. They say nothing about how good any agent is.
@@ -290,7 +289,7 @@ PYTHONPATH=src python scripts/gate_interval.py --db runs/local.sqlite3
 - The check on what the agent says (`comm`) looks for matching text after tidying
   it up, as τ-bench v1 did. An agent that says "one hundred and twenty-eight
   dollars fifty" is marked wrong. A wrong statement can also pass: in one passing
-  Qwen 7B run the agent told the caller the balance was $125 when the account
+  Qwen 7B run, the agent told the caller the balance was $125 when the account
   held $231.90, and the check only looked for the monthly figure, 77.30. A grader
   that judges meaning would do better, and it would cost money.
 - The caller is scripted. Having a model play the caller is where most of the
@@ -373,7 +372,7 @@ The suite checks itself: a test requires a perfect solver to pass all 93 jobs
 (`tests/test_harness.py::TestSuite`). The first time it ran, it found five real
 bugs. It also means that a job nobody could pass never gets into a sweep.
 
-## Licence
+## License
 
 MIT. I built it on an M3 MacBook with 16 GB of memory. The lab itself needs no
 graphics card. The model runs used the laptop's built-in graphics through Ollama.

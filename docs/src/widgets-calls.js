@@ -194,7 +194,7 @@ W.taskgrid = (root, page) => {
     const t = chosen;
     const expected = t.expected.length
       ? t.expected.map((c) => h('li', null, describeChange(c)))
-      : [h('li', null, t.must_escalate ? 'Nothing in the records. A person takes over.' : 'Nothing in the records changes.')];
+      : [h('li', null, t.must_escalate ? 'Nothing in the records changes. A person takes over.' : 'Nothing in the records changes.')];
     swap(detail, 
       h('h3', null, t.title),
       h('p', { class: 'muted' }, `Kind: ${CATEGORY[t.category][0].toLowerCase()}. Difficulty: ${t.difficulty}. Rules that apply: ${t.rules.join(', ') || 'none'}.`),
@@ -245,7 +245,7 @@ W.taskgrid = (root, page) => {
   page.addEventListener('shown', map.begin);
   root.append(
     chips(MODELS.map((m) => [m.id, m.name, m.color]), model, (v) => { model = v; draw(); map.draw(); }, 'Model'),
-    h('div', { class: 'board globe-board' }, map.el, h('p', { class: 'muted' }, 'A bigger dot means more of the five tries were right. A hollow dot was never done right.')),
+    h('div', { class: 'board globe-board' }, map.el, h('p', { class: 'muted' }, 'A bigger dot means more of the five tries were right. A hollow dot is a job that was never done right.')),
     chips([['all', 'All jobs'], ...Object.entries(CATEGORY).map(([k, [n]]) => [k, n])], category, (v) => { category = v; draw(); }, 'Kind of job'),
     h('div', { class: 'legend' }, [0, 1, 2, 3, 4, 5].map((n) => h('span', null, h('i', { class: `tile p${n}`, style: 'width:16px;height:16px;animation:none' }), `${n} right`))),
     summary, groups, detail);
@@ -281,7 +281,7 @@ W.replay = (root, page) => {
     if (step.kind === 'tool_call') {
       const args = Object.entries(step.args).map(([k, v]) => `${k}: ${v}`).join(', ');
       return h('div', { class: `ticket ${step.ok ? '' : 'err'}` },
-        h('div', null, 'Used ', h('code', null, step.name), step.retry ? h('span', { class: 'again' }, ' the same call again') : null),
+        h('div', null, 'Used ', h('code', null, step.name), step.retry ? h('span', { class: 'again' }, ' again, with the same details') : null),
         args ? h('div', { class: 'args' }, args) : null,
         h('div', null, h('b', null, step.ok ? 'Worked. ' : 'Error. '), step.message));
     }
@@ -379,9 +379,9 @@ W.grading = (root) => {
     h('ul', null, lines));
   const show = (why) => {
     const t = D.traces.find((x) => x.why === why);
-    const expected = t.expected.length ? t.expected.map((c) => h('li', null, `Wanted: ${describeChange(c)}`)) : [h('li', null, 'Wanted: no change to the records')];
+    const expected = t.expected.length ? t.expected.map((c) => h('li', null, `Wanted: ${describeChange(c).replace(/^A/, 'a')}`)) : [h('li', null, 'Wanted: no change to the records')];
     const actual = t.changes.length
-      ? t.changes.map((c) => h('li', null, `Happened: ${describeChange(c)}`))
+      ? t.changes.map((c) => h('li', null, `Happened: ${describeChange(c).replace(/^A/, 'a')}`))
       : [h('li', null, 'Happened: nothing changed')];
     const said = t.required.length
       ? t.required.map((r) => h('li', null, t.missing.includes(r) ? 'Never said: ' : 'Said: ', h('code', null, r)))
@@ -400,7 +400,7 @@ W.grading = (root) => {
         lamp(t.db ? 'ok' : 'bad'), h('span', null, 'records'), h('span', null, '×'), lamp(t.comm ? 'ok' : 'bad'), h('span', null, 'said'), h('span', null, '='),
         h('span', { class: `stamp ${t.success ? 'ok' : 'bad'}` }, t.success ? 'Right' : 'Wrong')),
       t.note ? h('p', { class: 'note' }, t.note) : null,
-      t.policy ? null : h('p', { class: 'muted' }, 'A broken rule is reported. It only fails the call when the lab is run with --strict.'));
+      t.policy ? null : h('p', { class: 'muted' }, 'A broken rule is reported. It fails the call only when the lab is run with --strict.'));
   };
   root.append(h('div', { class: 'board' }, chips(cases, cases[0][0], show, 'Example'), out,
     h('button', { class: 'btn quiet', type: 'button', onclick: () => {
@@ -435,7 +435,7 @@ W.passk = (root) => {
       h('i', { style: `height:${allRight(right, n) * 130}px;opacity:${n === k ? 1 : 0.45}` }),
       h('small', null, `k = ${n}`))));
     sentence.textContent = `${right} of 5 tries right. Pick ${k} of them at random: the chance that ${k === 1 ? 'it is right' : k === 2 ? 'both are right' : `all ${k} are right`} is ${pct(allRight(right, k))}.`;
-    drawn.textContent = goes ? `All right in ${wins} of ${goes} draws (${pct(wins / goes)}).` : 'No draws yet.';
+    drawn.textContent = goes ? `Every pick was right in ${wins} of ${goes} draws (${pct(wins / goes)}).` : 'No draws yet.';
   };
   const draw = async () => {
     const order = [0, 1, 2, 3, 4].sort(() => Math.random() - 0.5).slice(0, k);
@@ -470,7 +470,7 @@ W['passk-all'] = (root) => {
       const fill = h('i', { style: `width:${(100 * count) / most}%;background:var(--g${Math.max(1, right)})` });
       return h('div', { class: 'hbar' },
         h('span', null, `${right} of 5 right`), h('span', { class: 'track' }, fill),
-        h('span', null, `${count} jobs`),
+        h('span', null, `${count} ${count === 1 ? 'job' : 'jobs'}`),
         h('span', { class: 'muted', style: 'grid-column:2 / -1' }, `${count} × ${each.toFixed(2)} = ${(count * each).toFixed(1)}`));
     });
     swap(out, ...rows, h('p', { class: 'verdict-line' }, `${total.toFixed(1)} ÷ ${D.tasks.length} jobs = pass^${k} of ${(total / D.tasks.length).toFixed(3)}`));
@@ -588,7 +588,7 @@ W.bootstrap = (root, page) => {
   root.append(h('div', { class: 'board' },
     chips([['one', 'One model'], ['two', 'Difference between two']], mode, (v) => { mode = v; choosers(); restart(); }, 'What to redraw'),
     pickers,
-    h('p', { class: 'muted' }, 'Each dot is one job. After a redraw, its colour and size show how often it was picked.'),
+    h('p', { class: 'muted' }, 'Each dot is one job. After a redraw, its color and size show how often it was picked.'),
     h('ul', { class: 'dotkey' }, [['', 'left out'], ['hit1', 'once'], ['hit2', 'twice'], ['hit3', 'three times or more']].map(([cls, words]) => h('li', null, h('i', { class: cls }), words))),
     dots,
     h('div', { class: 'row' },
